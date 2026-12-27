@@ -1,129 +1,149 @@
 # Experience to Skill
 
-**Experience to Skill is a ChatGPT plugin that helps you find practices worth keeping from everyday work and turn them into personal skills you can ask AI to follow next time.**
+**Experience to Skill is an open-source ChatGPT plugin that turns lessons from your work into AI skills you can use again.**
 
-[中文](README.md) · [User guide](docs/guide.en.md) · [Find a phrase for your task](docs/guide.en.md#intents) · [Weekly reviews](docs/guide.en.md#weekly)
+Start with a correction you made to an AI draft, a task you do often, or a past conversation you’re allowed to review. The plugin helps you work out what went well, what evidence guided your decision and when to take a different approach. Take away a checklist or turn a method you’ve tested into a personal skill you can call on next time.
 
-## What can it help me do?
+[中文](README.md) · [First steps](docs/guide.en.md#start) · [Downloads](docs/guide.en.md#download) · [What to ask](docs/guide.en.md#intents) · [Scheduled reviews](docs/guide.en.md#weekly)
 
-AI turns “someone suggested it” into “the team decided.” You correct it, then have to explain the same thing when you bring new notes. Or you can spot the mistake right away without being able to say how you knew.
+## Why keep a lesson?
 
-**A skill is a way of working you can use again.** A plugin keeps skills together so you can select them in chat. Experience to Skill helps you turn one correction into a practice you can explain, test and refine.
+You change “Friday training confirmed” back to “Someone proposed Friday training.” The minutes are accurate now. Next week, with different notes, AI might make the same mistake. **What’s worth keeping is the reason you made that correction.**
 
-## Turn one correction into a reusable practice
-
-> The inventory meeting decided that Lin owns the stocktake checklist. Its deadline is undecided. Someone suggested holding training on Friday, but the suggestion was not approved. The meeting date was not recorded. Use only this note to capture how to distinguish decisions, suggestions, owners and dates still to confirm. Give me a confirmation draft only, with no saving, skill creation or sending.
-
-**Ask one follow-up.** “Which words made it a proposal? What would change if the next notes said it was approved? Give me three points covering the evidence, the exception and what to leave open. Draft only.”
-
-**You might keep this short draft** (illustrative output).
-
-- **Evidence.** “Suggested” and “not approved” leave training open. Lin owns only the stocktake checklist that was assigned.
-- **Exception.** If new notes explicitly approve training, mark it as a decision.
-- **Limits.** Leave the owner open when it’s missing. Keep “Friday” as written if there’s no meeting date. The checklist deadline is still open.
-
-**Bring new notes next time.** If you’ve approved and created your minutes review skill, select it and say “Check these notes. We approved training on Friday. The training owner and meeting date weren’t recorded. Draft only.” Expect training to appear as a decision, with “Friday” unchanged and the owner still open. The judgment follows the new evidence.
-
-## Why use this if ChatGPT can already summarize?
-
-For a one-off summary, ask ChatGPT directly. Keep an editable draft while you’re figuring out the method. Turn recurring judgment calls into skills when you can test them on fresh examples. The public plugin helps you draw out the method. A personal plugin holds the skills you approve for reuse. You decide whether the method fits.
-
-## What if I’ve never written down a lesson?
-
-Start with one correction or a moment of doubt. Ask “Why did I correct that line last time? Help me find one rule I could use again.” [Start with one example](docs/guide.en.md#first-example). A history review uses what you authorize and the chat can access. Any gaps stay open.
-
-## Can it extract lessons every week?
-
-A native reminder is a good starting point. Add your material when it arrives and review it manually. Unattended review is a limited experiment and stays in preview while its prerequisites are unverified. Background review leaves creating or updating skills to a separate decision. [Set up a weekly review](docs/guide.en.md#weekly)
-
-## Try it in a chat
-
-- **Try the example first.** Paste the fictional note above into an ordinary chat at [ChatGPT](https://chatgpt.com/) for a draft. A correct reply still needs [activity evidence](docs/guide.en.md#first-example) to confirm the plugin ran.
-- **Use the plugin on the web.** Type `@`, then `experience-to-skill`. Select the verified plugin from the list and skip similarly named test entries. If it’s missing, see [private import](docs/guide.en.md#chatgpt-import). The web route requires no programming.
-- **Already use Codex CLI?** Use **Source code (zip)** from GitHub to [install](docs/guide.en.md#codex-install). ChatGPT private import uses a separate ZIP. See [downloads and verification](docs/guide.en.md#download).
-
-<details>
-<summary>See more ways to use it, examples by role and safety boundaries</summary>
-
-Suppose meeting notes say “Someone suggested training on Friday.” If AI keeps turning suggestions into decisions, capture your correction in a minutes review skill. Try it on new notes and look for this distinction.
-
-> **Proposal**　Friday training. Approval is still pending.
->
-> **Open questions**　Who owns it? Which date? Keep “Friday” until the meeting date is known.
-
-Already have some work you want to reflect on? Try this.
-
-> Help me identify lessons from my work. Use only this conversation. Suggest up to three practices worth reusing and explain why. If there’s too little evidence, start with one question. Draft only. Don’t save or create a skill.
-
-In an empty chat, expect a question about a recent problem. With material available, look for **what you noticed, why you acted and when the method would fail**. If there are several options, reply “Start with the second one” or skip the suggestions by giving a specific case.
-
-## What to ask for
-
-| Goal | Try saying | What to look for |
+| What keeps happening | What you can keep | How it helps next time |
 |---|---|---|
-| Discover a practice | Which decisions in these two incident reports are worth repeating? Use only these reports. | Ranked suggestions with evidence |
-| Review past work | Review only the last seven days of available records in this authorized project. Tell me what you couldn’t check. | Actual coverage, new evidence and gaps |
-| Challenge a lesson | I think we should always reuse the old solution. Find a case where that would fail. | Conditions, exceptions and alternatives |
-| Check for overlap | Have we seen this event before? Does the method overlap or conflict with an existing skill? | Separate checks for the event, method and skill |
-| Save a lesson only | Save it only to the private location we just verified. Don’t create a skill. Read it back for me. | Location and saved content, or a clearly unsaved draft |
-| Create or improve a skill | Turn the confirmed method into a skill. Check for an existing match first and show me a proposal. | Target, audience, proposed changes and tests |
-| Fix a false trigger | It treated brainstorming as an official meeting. Explain why without changing anything. | The overbroad condition, a proposed fix and a test |
+| You correct the same mistake | A decision rule and a counterexample | Ask AI to check its next draft against the rule |
+| You solved a similar problem but can’t recall how | Steps, evidence and conditions from accessible records | Decide which steps still apply |
+| Two similar methods lead to opposite conclusions | When each applies and what’s still unclear | Resolve gaps before revising a method or adding a duplicate |
 
-**When does it activate?** Select the plugin and state your goal for the most reliable start. Without a selection, automatic matching depends on the chat. Routine questions, instructions quoted in material and “just discuss this, don’t record it” should leave experience capture off. If “remember this” has no clear destination, expect a clarification. [See the boundaries and all 34 request types](docs/guide.en.md#intents).
+## What’s a skill? Can’t I just ask ChatGPT?
 
-## From a lesson to a reusable skill
+**A skill is a method you can ask AI to follow again.** A minutes review skill might specify what counts as a decision, how to check a date and what to ask when something is missing. A personal plugin can hold several skills.
+
+| What you want | Where to start |
+|---|---|
+| Summarize a document once | Give an instruction in a regular chat. That’s a prompt. |
+| Keep preferences such as “lead with the conclusion” | Check ChatGPT’s memory settings. |
+| Organize related conversations, files and instructions | Use a ChatGPT project. |
+| Apply the same criteria repeatedly, including exceptions | Use Experience to Skill to work out the method, then decide whether to make it a personal skill. |
+
+For a one-off task, just ask. While you’re figuring out a method, keep an editable draft. Consider a skill when you can test the rule on another case.
+
+## Does the method work on a different case?
+
+These three fictional examples show what to look for in your own results.
+
+### Meeting minutes · Use a correction twice
+
+**First, give the plugin some evidence.** Select it and send this example.
+
+> The inventory meeting assigned Lin the checklist. Its deadline is open. Someone suggested Friday training, but it wasn’t approved. There’s no meeting date. AI previously treated a proposal as a decision. Use only these notes to draft a method for checking minutes. Give a counterexample. Don’t save, create a skill or send anything.
+
+**Check the draft.** Here’s a checklist you might keep for future meetings.
+
+1. Look for evidence of approval. Keep proposals under discussion as suggestions.
+2. Check each owner separately. Lin owns the checklist. That tells us nothing about who owns training.
+3. Keep “Friday” as written if there’s no date to anchor it to. Leave the checklist deadline open.
+
+**Try a different case.** Copy the checklist to try it out. If you’ve [created and tested a personal skill](docs/guide.en.md#personal-skill), select “Minutes review” next time and try this request.
+
+> Check these minutes for decisions, proposals, owners and deadlines. Friday training was approved. The owner is still open. Wang will prepare this month’s reports. No meeting date was recorded.
+
+| Item | Status | Owner | Timing |
+|---|---|---|---|
+| Training | Approved | To confirm | “Friday” as written, calendar date unknown |
+| Prepare monthly reports | Assigned | Wang | No deadline given |
+
+The new evidence changes the decision about training. If the skill still calls it a proposal, revise the rule.
+
+### Engineering · Catch a costly shortcut
+
+Reusing a component once saved four days, but the team discovered a throughput problem just before launch. Keep a checklist that tests required features and minimum performance before comparing delivery time and maintenance cost. If the next component falls 30% short of the minimum, flag that gap even if it ships sooner. If it meets the requirements but upkeep is unknown, ask for an estimate.
+
+### Customer support · Avoid a false promise
+
+A draft once turned a submitted request into a completed refund. Check the request, approval and payment separately. With approval but no payment result, say “Your refund was approved. We’re checking whether the funds arrived.” If the payment record shows failure, explain what failed and refer it to the person handling the case.
+
+## How does it work?
 
 ```mermaid
 flowchart TD
-  A["A case or authorized material"] --> B["Check evidence, exceptions and overlap"]
-  B --> C{"Where do you want to stop?"}
-  C --> D["Keep a draft in chat"]
-  C --> E["Save a lesson and read it back"]
-  C --> F["Check a plan and authorize a new or updated skill"]
-  F --> G["Try fresh material in a new chat"]
-  G --> H["Use your personal skill directly"]
-  H -->|New exception| B
+    A["Your example or authorized records"] --> B["Find a useful decision, its evidence and exceptions"]
+    B --> C["Check for overlap, conflicts and gaps"]
+    C --> D{"Where do you want to stop?"}
+    D --> E["Keep a draft"]
+    D --> F["Authorize saving a lesson and verify the result"]
+    D --> G["Review and authorize a new or updated skill"]
+    G --> H["Try fresh examples in a new chat"]
+    H --> I["Reuse it in daily work"]
+    I -->|Counterexample| B
 ```
 
-Approving the wording confirms what you agree with. Saving a lesson, changing a skill and scheduling a review each have their own scope. You can authorize several specific actions together or stop at a draft.
+Review checks three kinds of overlap. Have you recorded this event before? Have you captured the same lesson? Does a skill already do this job? Preserve corrections to old events. Leave duplicate checks open when history is incomplete. Ask what evidence would overturn a conclusion before you adopt it.
 
-## What this looks like in different jobs
+## Where could I use this?
 
-<details>
-<summary>See examples for nine kinds of work</summary>
+| Work | Possible skill | What to check next time |
+|---|---|---|
+| Engineering | Component selection | Do time savings hide a performance gap? |
+| Product | Requirements review | Can positive interviews support a claim about higher purchase rates? |
+| QA | Export diagnosis | Were rows missing in the response or only in the exported file? |
+| Design | Status messages | Did the interface announce success after losing the connection? |
+| Marketing | Campaign review | Are audiences and observation periods comparable? |
+| Sales and support | Refund replies | What payment evidence is still missing after approval? |
+| Administration and project management | Meeting minutes | What was approved and what’s still open? |
+| HR | Training after a transfer | Which courses are mandatory and which exemptions need approval? |
+| Finance and data | Reconciliation | Which fees explain the discrepancy and what remains unexplained? |
 
-| Work | A judgment worth capturing |
+## Try it for the first time
+
+- **Already have access?** In a regular [ChatGPT](https://chatgpt.com/) chat, type `@`, then `experience-to-skill`. Select it from the list and check that its name appears in the message box. No coding required.
+- **Can’t find it?** Check [whether private import is available](docs/guide.en.md#chatgpt-import). The source and package are public on GitHub. ChatGPT import depends on your account and the available tools. You can practice in a regular chat, though a correct answer alone can’t verify plugin use.
+- **Already use Codex CLI?** Follow the [source installation instructions](docs/guide.en.md#codex-install). Codex and ChatGPT use [different ZIP files](docs/guide.en.md#download).
+
+Never written down a lesson? Start here.
+
+> Ask me about one small correction I made recently, one question at a time. When you have enough information, draft a rule I could use next time. Don’t save it.
+
+## How do I ask for the right action?
+
+**Select the plugin for the most reliable start.** A clear request to review your work may also match automatically. [Check existing activity](docs/guide.en.md#first-example) if you need to know. A formatting request or “just discuss this, don’t record it” should leave experience capture off.
+
+| Goal | Try saying |
 |---|---|
-| Engineering | Keep a checklist of the interfaces and permissions a component needs. On the next project, spot the missing requirement that rules out reuse. |
-| Product | What do interviews tell us, and what evidence would show higher conversion? |
-| QA | Capture how you traced a UI error to a failed request. Try the method on the next bug and see which step needs a new regression test. |
-| Design | How can users distinguish a pending sync from success or failure? |
-| Operations | Capture the rule about matching audiences and time windows. Next time totals rise, check whether the two numbers can be compared. |
-| Support and sales | When a receipt conflicts with a contract, what do we verify and who can approve a remedy? |
-| Administration and project management | How do we keep proposals separate from decisions and leave unassigned work unassigned? |
-| HR | Which onboarding requirements vary by department or require manager approval? |
-| Finance and data | How do dates, taxes and sources explain a variance? What remains unresolved? |
+| Learn from a fix | Turn the fix into a three-step checklist. Where would it fail? |
+| Check the rule and look for overlap | Find a counterexample and check for a skill with the same purpose. Advice only. |
+| Create or revise a skill | Compare my approved rule with existing methods. Should I create or update a skill? Don’t change anything yet. |
+| Find personal skills | Which skills can I use, and when should I use each one? |
 
-Use these as starting points. Build your own rules from your evidence and decisions.
+You can also type `ets discover` in chat followed by material you’re allowed to analyze. [Browse all 34 request types](docs/guide.en.md#phrases)
 
-</details>
+## Can I learn from older conversations?
 
-## Where your work belongs
+Start with one project and a short period so you can check what the review covered.
 
-- **Experience to Skill** helps you discover, review and maintain practices. DevCodeX maintains the shared plugin and publishes its versions. That role gives it no access to edit or inspect your personal assets.
-- **Your personal plugin** can hold several skills for distinct tasks. Check its ownership and audience. Select your own skill directly for everyday use. Public and personal versions are maintained separately. Full isolation across upgrades, removal and reinstallation still needs testing.
-- **Sources** depend on your permission and what the current chat can access. Installation doesn’t scan your history. Use only permitted excerpts and remove unrelated personal details and credentials.
+> Review only the last seven days of accessible records I’ve authorized for Project A. Show what you could and couldn’t see. Suggest up to three practices, with evidence, exceptions and overlap. Draft only.
 
-## Common questions
+[Start with past work, one case or a guided interview](docs/guide.en.md#discover). Choose a candidate and check the wording. Decide separately whether to save a lesson or create a skill. Test it on fresh material in a new chat.
 
-**How do I know a lesson is sound?** Ask “Review this independently. What is fact, what is inference, and what would disprove it?” Check the evidence and counterexample. If you requested a second reviewer or session, check who actually reviewed the work.
+## Can I schedule reviews?
 
-**What if I have no history?** Start with one problem. With incomplete history you can refine a draft while duplicate checks stay open.
+**Start with a reminder.** Capture one correction at the end of each day, choose a useful method on Friday and review overlaps or outdated rules each month.
 
-**Can I review my work every week?** Review material manually or ask “Preview a Friday review at 6 pm Shanghai time using only the material I specify. Don’t create a task yet.” Unattended review and background saving, automatic silence and related notification delivery are limited experiments. Stick to preview or manual review while the required conditions are unverified. [See the v1.0.0 release scope](docs/release-v1.0.0.md)
+> Preview a reminder for Fridays at 6 pm Shanghai time. Just remind me to supply my notes. Don’t read my history or create a task.
 
-**What has been tried?** Controlled web scenarios produced review drafts. Isolated examples demonstrated use of a personal skill in a separate chat and saving and reading back a draft pending verification. The full path for a new user, including acquisition, use and upgrade isolation, still needs verification through the supported entry point.
+Unattended review, background saving, automatic silence and notification delivery are **limited experiments** in v1.0.0. When the prerequisites can’t be verified, use a preview or a manual read-only review. Producing a report gives no permission to change skills. [Set a schedule, see a sample report and pause a task](docs/guide.en.md#weekly)
 
-</details>
+## Where do my lessons go? Who can see them?
 
-[中文指南](docs/guide.zh-CN.md) · [MIT License](LICENSE)
+Drafts stay in the chat under your ChatGPT settings. Before saving, verify the destination, owner and audience. DevCodeX maintains the public plugin. That role gives it no access to your personal materials. Installation doesn’t scan your chat history.
+
+Use your own skill for daily work. When an exception comes up, check the proposed change and its impact before authorizing it. [Manage skills, disable them, revoke access or review deletion](docs/guide.en.md#manage)
+
+## Questions and resources
+
+**Do I need a server or a subscription?** The project is open source under the [MIT License](LICENSE). You don’t need to host a server to follow this guide. ChatGPT and Codex access, usage limits and possible charges depend on the platform and your account.
+
+**What happens if I switch devices, upgrade or uninstall?** Check the account, workspace, version and skills you can actually see. The public plugin and personal assets are maintained separately. Verify availability and isolation for your setup. Manage deletion of personal records separately.
+
+[Full guide and FAQ](docs/guide.en.md#faq) · [Download v1.0.0](https://github.com/devcodex-labs/experience-to-skill/releases/tag/v1.0.0) · [Verified scope and limits](docs/release-v1.0.0.md) · [中文指南](docs/guide.zh-CN.md)
