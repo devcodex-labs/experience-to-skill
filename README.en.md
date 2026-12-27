@@ -4,7 +4,44 @@
 
 Start with a correction you made to an AI draft, a task you do often, or a past conversation you’re allowed to review. The plugin helps you work out what went well, what evidence guided your decision and when to take a different approach. Take away a checklist or turn a method you’ve tested into a personal skill you can call on next time.
 
-[中文](README.md) · [First steps](docs/guide.en.md#start) · [Downloads](docs/guide.en.md#download) · [What to ask](docs/guide.en.md#intents) · [Scheduled reviews](docs/guide.en.md#weekly)
+**Use this week’s corrections to improve next week’s work.** [See what happens in a scheduled review](#review-cycle) to learn what AI can propose and which changes you control.
+
+[中文](README.md) · [Quick start](#start) · [Downloads](docs/guide.en.md#download) · [Full guide](docs/guide.en.md) · [Release](https://github.com/devcodex-labs/experience-to-skill/releases/tag/v1.0.0)
+
+<a id="contents"></a>
+
+**Contents**
+
+| Keep improving | Explore | Get started |
+|---|---|---|
+| [Scheduled reviews and updates](#review-cycle) | [Why use it?](#why) | [First steps](#start) |
+| [Review past work](#discover) | [What’s a skill?](#skills) | [How to ask](#intents) |
+| [Test a change](docs/guide.en.md#iteration) | [Worked examples](#examples) | [Create a skill](docs/guide.en.md#personal-skill) |
+| [Skills and privacy](#privacy) | [How it works](#workflow) · [Roles](#roles) | [FAQ](#faq) |
+
+<a id="review-cycle"></a>
+
+## Scheduled reviews and skill updates
+
+Suppose you already use a Minutes review skill. Last week it misread “training proposed for approval” as “training approved.” The most useful result of Friday’s review might be a single recommendation. **Add that phrase as a counterexample so the next review catches the mistake.**
+
+| When | What to look for |
+|---|---|
+| End of day | Capture one correction and the evidence. For example, the proposal still needs a vote. |
+| Friday | Compare authorized records with existing skills. Separate new lessons, corrections to earlier conclusions and proposed rule changes. Count repeated material once. |
+| Monthly | Test revised rules on old and new cases. Find gaps, overlap and outdated advice. Decide which version to keep. |
+
+**Choose how to start.** A native reminder lets you supply the notes yourself. Unattended review, background saving, automatic silence and notification delivery are **limited experiments** in v1.0.0. If run identity, continuing permission, revocation behavior or notification requirements can’t be verified, stick to preview or manual read-only review.
+
+> Preview a Friday 6 pm Shanghai time review of my authorized work records from the past seven days. Look for repeated corrections. Compare them with existing skills and show the old rule, a counterexample, the proposed change and a test. List gaps separately. Draft only. Don’t schedule, save or edit anything.
+
+A report can propose changes. **You decide whether to authorize a specific edit to a verified version.** Check the saved rule afterward, then test it on old and new cases.
+
+[Set a daily, weekly or monthly schedule](docs/guide.en.md#weekly) · [Follow a complete revision](docs/guide.en.md#iteration) · [Pause or cancel](docs/guide.en.md#schedule-controls)
+
+[↑ Back to contents](#contents)
+
+<a id="why"></a>
 
 ## Why keep a lesson?
 
@@ -15,6 +52,8 @@ You change “Friday training confirmed” back to “Someone proposed Friday tr
 | You correct the same mistake | A decision rule and a counterexample | Ask AI to check its next draft against the rule |
 | You solved a similar problem but can’t recall how | Steps, evidence and conditions from accessible records | Decide which steps still apply |
 | Two similar methods lead to opposite conclusions | When each applies and what’s still unclear | Resolve gaps before revising a method or adding a duplicate |
+
+<a id="skills"></a>
 
 ## What’s a skill? Can’t I just ask ChatGPT?
 
@@ -28,6 +67,8 @@ You change “Friday training confirmed” back to “Someone proposed Friday tr
 | Apply the same criteria repeatedly, including exceptions | Use Experience to Skill to work out the method, then decide whether to make it a personal skill. |
 
 For a one-off task, just ask. While you’re figuring out a method, keep an editable draft. Consider a skill when you can test the rule on another case.
+
+<a id="examples"></a>
 
 ## Does the method work on a different case?
 
@@ -64,6 +105,10 @@ Reusing a component once saved four days, but the team discovered a throughput p
 
 A draft once turned a submitted request into a completed refund. Check the request, approval and payment separately. With approval but no payment result, say “Your refund was approved. We’re checking whether the funds arrived.” If the payment record shows failure, explain what failed and refer it to the person handling the case.
 
+[↑ Back to contents](#contents)
+
+<a id="workflow"></a>
+
 ## How does it work?
 
 ```mermaid
@@ -81,6 +126,8 @@ flowchart TD
 
 Review checks three kinds of overlap. Have you recorded this event before? Have you captured the same lesson? Does a skill already do this job? Preserve corrections to old events. Leave duplicate checks open when history is incomplete. Ask what evidence would overturn a conclusion before you adopt it.
 
+<a id="roles"></a>
+
 ## Where could I use this?
 
 | Work | Possible skill | What to check next time |
@@ -95,6 +142,8 @@ Review checks three kinds of overlap. Have you recorded this event before? Have 
 | HR | Training after a transfer | Which courses are mandatory and which exemptions need approval? |
 | Finance and data | Reconciliation | Which fees explain the discrepancy and what remains unexplained? |
 
+<a id="start"></a>
+
 ## Try it for the first time
 
 - **Already have access?** In a regular [ChatGPT](https://chatgpt.com/) chat, type `@`, then `experience-to-skill`. Select it from the list and check that its name appears in the message box. No coding required.
@@ -104,6 +153,8 @@ Review checks three kinds of overlap. Have you recorded this event before? Have 
 Never written down a lesson? Start here.
 
 > Ask me about one small correction I made recently, one question at a time. When you have enough information, draft a rule I could use next time. Don’t save it.
+
+<a id="intents"></a>
 
 ## How do I ask for the right action?
 
@@ -118,6 +169,10 @@ Never written down a lesson? Start here.
 
 You can also type `ets discover` in chat followed by material you’re allowed to analyze. [Browse all 34 request types](docs/guide.en.md#phrases)
 
+[↑ Back to contents](#contents)
+
+<a id="discover"></a>
+
 ## Can I learn from older conversations?
 
 Start with one project and a short period so you can check what the review covered.
@@ -126,19 +181,15 @@ Start with one project and a short period so you can check what the review cover
 
 [Start with past work, one case or a guided interview](docs/guide.en.md#discover). Choose a candidate and check the wording. Decide separately whether to save a lesson or create a skill. Test it on fresh material in a new chat.
 
-## Can I schedule reviews?
-
-**Start with a reminder.** Capture one correction at the end of each day, choose a useful method on Friday and review overlaps or outdated rules each month.
-
-> Preview a reminder for Fridays at 6 pm Shanghai time. Just remind me to supply my notes. Don’t read my history or create a task.
-
-Unattended review, background saving, automatic silence and notification delivery are **limited experiments** in v1.0.0. When the prerequisites can’t be verified, use a preview or a manual read-only review. Producing a report gives no permission to change skills. [Set a schedule, see a sample report and pause a task](docs/guide.en.md#weekly)
+<a id="privacy"></a>
 
 ## Where do my lessons go? Who can see them?
 
 Drafts stay in the chat under your ChatGPT settings. Before saving, verify the destination, owner and audience. DevCodeX maintains the public plugin. That role gives it no access to your personal materials. Installation doesn’t scan your chat history.
 
 Use your own skill for daily work. When an exception comes up, check the proposed change and its impact before authorizing it. [Manage skills, disable them, revoke access or review deletion](docs/guide.en.md#manage)
+
+<a id="faq"></a>
 
 ## Questions and resources
 
@@ -147,3 +198,5 @@ Use your own skill for daily work. When an exception comes up, check the propose
 **What happens if I switch devices, upgrade or uninstall?** Check the account, workspace, version and skills you can actually see. The public plugin and personal assets are maintained separately. Verify availability and isolation for your setup. Manage deletion of personal records separately.
 
 [Full guide and FAQ](docs/guide.en.md#faq) · [Download v1.0.0](https://github.com/devcodex-labs/experience-to-skill/releases/tag/v1.0.0) · [Verified scope and limits](docs/release-v1.0.0.md) · [中文指南](docs/guide.zh-CN.md)
+
+[↑ Back to contents](#contents)

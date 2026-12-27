@@ -2,7 +2,7 @@
 
 Try a fictional meeting first. See whether you can turn the reason for a correction into a rule you can use next time. If you use ChatGPT on the web, skip the terminal commands.
 
-[中文](guide.zh-CN.md) · [Introduction](../README.en.md) · [Choose a route](#start) · [Import](#chatgpt-import) · [Downloads](#download) · [Find a lesson](#discover) · [Create a skill](#personal-skill) · [How to ask](#intents) · [Scheduled reviews](#weekly) · [FAQ](#faq) · [34 request types](#phrases)
+[中文](guide.zh-CN.md) · [Introduction](../README.en.md) · [Choose a route](#start) · [Import](#chatgpt-import) · [Downloads](#download) · [Find a lesson](#discover) · [Create a skill](#personal-skill) · [How to ask](#intents) · [Scheduled reviews](#weekly) · [Improve a skill](#iteration) · [FAQ](#faq) · [34 request types](#phrases)
 
 <a id="start"></a>
 
@@ -192,13 +192,17 @@ This conversation is fictional. Base your own practice on evidence. If the same 
 
 <a id="weekly"></a>
 
-## 8. Schedule daily, weekly or monthly reviews
+## 8. Schedule reviews and improve your skills over time
+
+[Choose a schedule](#cadence) · [Turn findings into a proposed change](#iteration) · [Manage the task](#schedule-controls)
 
 | Mode | Who supplies the material? | When to use it |
 |---|---|---|
 | Manual, read-only | You provide notes or specify accessible sources now | Try a review immediately or work without scheduling |
 | Native reminder | You supply notes after the reminder | Build a habit with a simple first schedule |
 | Unattended review | A background run uses only specified sources it can access with continuing permission | Limited experiment, only when all conditions are verified |
+
+<a id="cadence"></a>
 
 ### Choose a time and scope
 
@@ -239,6 +243,35 @@ Creation establishes the schedule. Check execution, report availability, saving 
 | Candidate practice | Use the latest valid approval record to identify a decision. Leave a missing owner open. |
 | Recommendation | Minutes review already distinguishes proposals from decisions. Test a later approval with no owner assigned. |
 | Actual effects | Draft only. No lesson saved, no skill changed. Notification delivery unverified. |
+
+<a id="iteration"></a>
+
+### From a weekly report to a better skill
+
+**New evidence can change a past decision. Consider revising the rule when the method itself leads to mistakes.** Here’s a fictional example over four weeks.
+
+| What came in | What to do |
+|---|---|
+| Week 1. Training was proposed. The team requires evidence of approval. | Keep training as a proposal. The skill handles this example correctly. |
+| Week 2. The same training was later approved. Two reports cite the same approval. | One event, one correction. Keep the initial judgment and the later evidence. Avoid duplicate records or a new skill. |
+| Week 3. Another meeting says “purchase proposed for approval, vote pending.” The skill reports a decision. | Check which skill and rule ran. If it just looks for the word “approval,” suggest narrowing the rule. |
+| Week 4. The same notes from week 3 arrive again. | If confirmed records cover them and no evidence changed, skip the duplicate proposal. If history is unclear, flag it for review. |
+
+**1. Ask for a specific proposal.** Add this to a weekly review request or supply the last approved rule and this week’s corrections manually.
+
+> Use only permitted material. Separate new lessons, corrections to records, proposed skill changes, duplicates and unresolved items. For each skill change, show the name and current version, old rule, sentence that exposed the problem, proposed replacement, what stays unchanged and examples to test. Don’t guess. Proposal only. Don’t save or edit skills.
+
+**2. Decide whether to accept it.** Suppose the old rule says “Mark any mention of approval as a decision.” A better version might say “Require explicit evidence that the proposal passed. Neither ‘proposed for approval’ nor ‘not yet approved’ establishes approval.” Keep the checks for owners and dates. If the rule already does this, check whether the wrong skill ran or part of the input was missed.
+
+**3. Authorize one change.** Check the personal plugin, skill, version, exact wording before and after, impact and recovery options. Send this only if you want the edit and the tool supports it.
+
+> I authorize only the approval check change in Minutes review for the version and proposal we verified. Leave all other rules and skills alone. If the version changes, permission is unclear or the outcome is unknown, stop and inspect without writing. Read back the actual version and rule afterward.
+
+**4. Test again in a new chat.** Select the updated personal skill and try “Purchase proposed for approval, vote pending” and “Purchase approved, owner pending” separately. The first still needs a decision. The second is approved with no confirmed owner. If either fails, keep the example and check the cause and recovery options.
+
+At your next review, compare against verified records. If you didn’t authorize saving, keep a copy of the draft and supply it next time. Approving one edit gives the scheduled task no permission to change future versions.
+
+<a id="schedule-controls"></a>
 
 ### Inspect, change or stop a task
 
