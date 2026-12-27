@@ -1,0 +1,1 @@
+{"name":"devcodex-labs","interface":{"displayName":"DevCodeX Labs"},"plugins":[{"name":"experience-to-skill","source":{"source":"local","path":"./plugin"},"policy":{"installation":"AVAILABLE","authentication":"ON_INSTALL"},"category":"Productivity"}]}
