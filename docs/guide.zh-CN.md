@@ -14,6 +14,8 @@
 
 <a id="first-example"></a>
 
+插件名称和描述显示为英文。直接用中文提问即可，命令是可选的。
+
 ### 用同一份纪要试三次
 
 **1. 明确选用。** 从列表选中插件，复制这段首练。先只要草稿。没有插件也可以试着提问，但普通回答无法证明插件已安装或运行。
@@ -34,19 +36,19 @@
 
 <a id="download"></a>
 
-### 下载 v1.1.0
+### 下载 v1.1.1
 
-打开 [v1.1.0 发行页](https://github.com/devcodex-labs/experience-to-skill/releases/tag/v1.1.0)，或使用下表直达文件。查看更新版本请到[最新稳定版](https://github.com/devcodex-labs/experience-to-skill/releases/latest)，校验文件和安装包要来自同一版本。
+打开 [v1.1.1 发行页](https://github.com/devcodex-labs/experience-to-skill/releases/tag/v1.1.1)，或使用下表直达文件。查看更新版本请到[最新稳定版](https://github.com/devcodex-labs/experience-to-skill/releases/latest)，校验文件和安装包要来自同一版本。
 
 | 使用方式 | 需要的文件 |
 |---|---|
-| ChatGPT 支持私有导入 | [experience-to-skill-1.1.0.zip](https://github.com/devcodex-labs/experience-to-skill/releases/download/v1.1.0/experience-to-skill-1.1.0.zip)，保持压缩 |
-| 校验插件包 | [同名 SHA-256 文件](https://github.com/devcodex-labs/experience-to-skill/releases/download/v1.1.0/experience-to-skill-1.1.0.zip.sha256) |
-| Codex CLI 安装 | [Source code (zip)](https://github.com/devcodex-labs/experience-to-skill/archive/refs/tags/v1.1.0.zip)，解压源码并保留隐藏目录 |
+| ChatGPT 支持私有导入 | [experience-to-skill-1.1.1.zip](https://github.com/devcodex-labs/experience-to-skill/releases/download/v1.1.1/experience-to-skill-1.1.1.zip)，保持压缩 |
+| 校验插件包 | [同名 SHA-256 文件](https://github.com/devcodex-labs/experience-to-skill/releases/download/v1.1.1/experience-to-skill-1.1.1.zip.sha256) |
+| Codex CLI 安装 | [Source code (zip)](https://github.com/devcodex-labs/experience-to-skill/archive/refs/tags/v1.1.1.zip)，解压源码并保留隐藏目录 |
 
 用可信的本地工具计算插件 ZIP 的 SHA-256。也可以只提供这个公开安装包，请助手“只计算附件实际字节的 SHA-256，给完整 64 位结果，不上传到其他服务、不安装”。无法计算就保留待核实。结果与同版校验文件不一致时停止安装。
 
-v1.1.0 插件 ZIP 的 SHA-256 为 `81823b604d34adbde46bc22e3425d8e15140388b02b928d358d6318edd82ff9b`。
+v1.1.1 插件 ZIP 的 SHA-256 为 `ba08751a53f7993eb5dc2bd9a085e1a64388afd1534842281124fee84a702562`。
 
 <a id="chatgpt-import"></a>
 
@@ -71,7 +73,7 @@ codex plugin add experience-to-skill@devcodex-labs
 codex plugin list --marketplace devcodex-labs
 ```
 
-注册后第一次列表里出现 `experience-to-skill`，可能仍是 `not installed`。执行安装后，确认状态为 `installed, enabled`，版本与所选源码一致，本版为 `1.1.0`。如果一开始就已安装并启用同一版本，可跳过再次安装。保留注册时使用的源码目录。要试用，请在已获准使用模型的 Codex 中打开新会话，选择该插件提供的技能，发送[会议示例](#first-example)。要卸载，用 `codex plugin remove experience-to-skill@devcodex-labs`。这是 Codex 的原生安装，ChatGPT 的入口和权限需单独核对。
+注册后第一次列表里出现 `experience-to-skill`，可能仍是 `not installed`。执行安装后，确认状态为 `installed, enabled`，版本与所选源码一致，本版为 `1.1.1`。如果一开始就已安装并启用同一版本，可跳过再次安装。保留注册时使用的源码目录。要试用，请在已获准使用模型的 Codex 中打开新会话，选择该插件提供的技能，发送[会议示例](#first-example)。要卸载，用 `codex plugin remove experience-to-skill@devcodex-labs`。这是 Codex 的原生安装，ChatGPT 的入口和权限需单独核对。
 
 <a id="discover"></a>
 
@@ -214,6 +216,8 @@ codex plugin list --marketplace devcodex-labs
 
 定时复盘想覆盖整周，可以用上周五 18 点（含）至这周五 18 点（不含）作为范围。上周三的工单今天才收到更正？按原日期补看那件事，保留原决定并列出变化。只有查全范围且事件、证据、决定和进度都没变化时，才能判定没有变化。
 
+每次都按同一套规则复盘。如果任务在 17:57 启动，只查到了 17:57，就把最后三分钟列为待查。即使上周的回复打不开，也可以根据获准读取的处理记录判重。找到相似技能只能说明有方法可复用，无法证明这件事已经处理过。
+
 ### 路线 A　先设提醒，自己决定分享什么
 
 > 预演每周五北京时间 18 点提醒我回答三个问题。我纠正了什么？凭什么判断？下次什么情况不适用？只提醒，不读取历史。先检查有没有同用途提醒，告诉我下次时间、提醒方式和暂停办法，先别创建。
@@ -242,6 +246,8 @@ codex plugin list --marketplace devcodex-labs
 5. **随时停。** 在原生任务详情暂停该任务，核对在途动作。到期、撤权或权限无法核实时停止相关访问、使用、披露和待执行写入。已完成的变更不会自动撤销。
 
 **预演一个限定选择。** “只看我指定的导出案例。比较三个选项：保留原样、增加逐编号次数检查、增加快照一致性检查。说明哪项有证据，列出反例、影响版本和恢复方法。仅预演，不创建任务，不授权写入。” 要启用时另行限定资料范围、目标技能和版本、允许的逐项差异、使用次数、到期时间和撤权途径。发现新情况不在清单里时，只给建议。
+
+已有每周任务时，只需[调整原任务的复盘要求](../README.md#review-cycle)。原报告缺失时先核对获准的处理记录。如果报告本身是必要证据，就保留对应缺口。
 
 ### 拿到第一份报告后，怎样改进旧方法？
 
@@ -321,7 +327,7 @@ codex plugin list --marketplace devcodex-labs
 
 **需要服务器或额外付费吗？** 使用本项目无需自建服务器。代码按 [MIT 许可证](../LICENSE) 开源，账号权限、额度和费用以所用平台为准。
 
-**验证到了哪一步？** 此前版本的受控网页案例验证了复盘草稿、合成个人技能在另一聊天中的调用，以及私有位置的草稿保存和读回。不同账号的完整导入与升级流程需分别核实。[查看 v1.1.0 发布范围](release-v1.1.0.md)
+**验证到了哪一步？** 一次隔离的 ChatGPT 原生任务已用随任务提供的虚构纪要和勘误，先核对并复用个人技能，再生成只读建议。它没有访问真实历史，也没有改写技能。此前版本的受控网页案例验证了复盘草稿、合成个人技能在另一聊天中的调用，以及私有位置的草稿保存和读回。不同账号的完整导入与升级流程需分别核实。[查看 v1.1.1 发布范围](release-v1.1.1.md)
 
 <a id="phrases"></a>
 

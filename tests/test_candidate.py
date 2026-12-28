@@ -100,10 +100,18 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(set(manifest), {"$schema", "name", "version", "description", "author"})
         self.assertEqual(manifest["$schema"], SCHEMA)
         self.assertEqual(manifest["name"], SKILL.parent.name)
-        self.assertEqual(manifest["version"], "1.1.0")
+        self.assertEqual(manifest["version"], "1.1.1")
         self.assertIsInstance(manifest["description"], str)
         self.assertTrue(manifest["description"].strip())
         self.assertEqual(manifest["author"]["name"], "DevCodeX")
+
+    def test_english_instructions_with_localized_examples(self):
+        for path in sorted(PLUGIN_FILES):
+            for line in (PLUGIN / path).read_text(encoding="utf8").splitlines():
+                if path.name == "contract.md" and re.match(r"^\| I\d{2} ", line):
+                    fields = line.split("|")
+                    line = "|".join(fields[:2] + fields[3:])
+                self.assertNotRegex(line, r"[\u4e00-\u9fff]", path.as_posix())
 
     def test_local_marketplace_uses_the_standard_plugin_root(self):
         marketplace = json.loads(read(".agents/plugins/marketplace.json"))

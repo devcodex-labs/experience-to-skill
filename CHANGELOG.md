@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.1.1
+
+- Keep descriptions and operating instructions in English, with 34 paired Chinese and English intent examples. Reply in the user's language.
+- Use one review method across early and late starts. Keep incomplete intervals open and distinguish reusable methods from verified event history.
+- Allow an authorized fictional preview without an exposed run ID. Keep all checks on protected access, revocation, approvals and writes.
+- Add first-use examples, a capability table and copyable scheduling prompts in both languages. See the [release notes](docs/release-v1.1.1.md).
+
 ## v1.1.0
 
 - Offer five starting points and short drafts. A separate opt-in can append one new de-identified counterexample under an existing rule in a designated private section.

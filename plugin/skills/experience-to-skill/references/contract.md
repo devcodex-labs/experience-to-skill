@@ -1,6 +1,6 @@
-# Interaction contract / 交互契约
+# Interaction contract
 
-自然语言优先。Use the current or requested language for answers, confirmations, errors and capability limits. Preserve literal names, IDs, links, versions, source limits and authorization across languages. An optional command is text: `ets <action> [key=value ...]` or “经验：动作，参数……”. Match action words case-insensitively and preserve literal values. Allow quoted values, lists, synonyms and current-list selections. Resolve English or Chinese text to the same action and permission outcome. When literal parameters and prose disagree or a selection is stale, complete any unambiguous read-only work and ask for the missing decision.
+Prefer natural language. Use the current or requested language for answers, confirmations, errors and capability limits. Preserve literal names, IDs, links, versions, source limits and authorization across languages. An optional command is text: `ets <action> [key=value ...]` or the equivalent Chinese command with a localized experience prefix, action and parameters. Match action words case-insensitively and preserve literal values. Allow quoted values, lists, synonyms and current-list selections. Resolve English or Chinese text to the same action and permission outcome. When literal parameters and prose disagree or a selection is stale, complete any unambiguous read-only work and ask for the missing decision.
 
 Group for navigation only. Discovery covers I01–I04, extraction I05–I07 and I10–I11, saving or improving skills I12–I16, I30 and I34, review I08–I09 and I26–I29, management and recovery I17–I25 and I31–I33. Confirm, pause, cancel and resume across paths. Start with the expressed goal.
 
@@ -8,7 +8,7 @@ Group for navigation only. Discovery covers I01–I04, extraction I05–I07 and 
 
 The examples are user text. Effects in the last column require the applicable permission below. A valid request for actual execution proceeds when all prerequisites hold.
 
-| ID and text action | 中文自然语言 | English natural language | Minimum input, default and observable result |
+| ID and text action | Chinese example | English natural language | Minimum input, default and observable result |
 |---|---|---|---|
 | I01 `help` | 怎么用？ | How do I use this? | No input required. Explain the actual entry and limits. No discovery, history or initialization. |
 | I02 `init` | 带我入门。 | Help me get started. | Give actual source options, private plugin state if known, evidence-based directions or a short interview. Skip onboarding when intent is clear. No asset creation. |

@@ -12,6 +12,8 @@ Try a fictional meeting first. See whether you can turn the reason for a correct
 - **Can’t find it?** See [official private import](#chatgpt-import), or try the fictional example in an ordinary chat. The exercise requires no installation or upload.
 - **Already use Codex CLI?** Go to [Codex installation](#codex-install). You can skip the terminal if you’re using ChatGPT on the web.
 
+Plugin and skill descriptions are in English. You can ask in Chinese or English. Commands are optional.
+
 <a id="first-example"></a>
 
 ### Try the same meeting notes three ways
@@ -34,19 +36,19 @@ Align audiences, periods and order definitions. Check other explanations. Daily 
 
 <a id="download"></a>
 
-### Download v1.1.0
+### Download v1.1.1
 
-Open the [v1.1.0 release](https://github.com/devcodex-labs/experience-to-skill/releases/tag/v1.1.0) or follow a direct link below. For newer versions, see the [latest stable release](https://github.com/devcodex-labs/experience-to-skill/releases/latest). Always match the installer and checksum versions.
+Open the [v1.1.1 release](https://github.com/devcodex-labs/experience-to-skill/releases/tag/v1.1.1) or follow a direct link below. For newer versions, see the [latest stable release](https://github.com/devcodex-labs/experience-to-skill/releases/latest). Always match the installer and checksum versions.
 
 | Use | File |
 |---|---|
-| Supported ChatGPT private import | [experience-to-skill-1.1.0.zip](https://github.com/devcodex-labs/experience-to-skill/releases/download/v1.1.0/experience-to-skill-1.1.0.zip), kept zipped |
-| Check the plugin ZIP | [Matching SHA-256 file](https://github.com/devcodex-labs/experience-to-skill/releases/download/v1.1.0/experience-to-skill-1.1.0.zip.sha256) |
-| Codex CLI installation | [Source code (zip)](https://github.com/devcodex-labs/experience-to-skill/archive/refs/tags/v1.1.0.zip), extracted with hidden folders intact |
+| Supported ChatGPT private import | [experience-to-skill-1.1.1.zip](https://github.com/devcodex-labs/experience-to-skill/releases/download/v1.1.1/experience-to-skill-1.1.1.zip), kept zipped |
+| Check the plugin ZIP | [Matching SHA-256 file](https://github.com/devcodex-labs/experience-to-skill/releases/download/v1.1.1/experience-to-skill-1.1.1.zip.sha256) |
+| Codex CLI installation | [Source code (zip)](https://github.com/devcodex-labs/experience-to-skill/archive/refs/tags/v1.1.1.zip), extracted with hidden folders intact |
 
 Use a trusted local tool to compute the plugin ZIP’s SHA-256. Alternatively, supply only this public installer and ask “Compute the full 64-character SHA-256 of the attachment bytes without installing or uploading it to another service.” Treat an unavailable calculation as unverified. Stop if the value differs from the matching checksum.
 
-The v1.1.0 plugin ZIP has SHA-256 `81823b604d34adbde46bc22e3425d8e15140388b02b928d358d6318edd82ff9b`.
+The v1.1.1 plugin ZIP has SHA-256 `ba08751a53f7993eb5dc2bd9a085e1a64388afd1534842281124fee84a702562`.
 
 <a id="chatgpt-import"></a>
 
@@ -71,7 +73,7 @@ codex plugin add experience-to-skill@devcodex-labs
 codex plugin list --marketplace devcodex-labs
 ```
 
-The first list can show `experience-to-skill` as `not installed`. After installing, look for `installed, enabled` and the version of your source, here `1.1.0`. If that version is already installed and enabled, skip reinstalling. To uninstall, run `codex plugin remove experience-to-skill@devcodex-labs`. These commands install into Codex. Keep the source folder you registered. To try it, start a new Codex session where model access is available, select the skill from the plugin and send the [meeting example](#first-example). Check ChatGPT access separately.
+The first list can show `experience-to-skill` as `not installed`. After installing, look for `installed, enabled` and the version of your source, here `1.1.1`. If that version is already installed and enabled, skip reinstalling. To uninstall, run `codex plugin remove experience-to-skill@devcodex-labs`. These commands install into Codex. Keep the source folder you registered. To try it, start a new Codex session where model access is available, select the skill from the plugin and send the [meeting example](#first-example). Check ChatGPT access separately.
 
 <a id="discover"></a>
 
@@ -215,6 +217,8 @@ These examples request previews only. Use Shanghai time (Asia/Shanghai) for thes
 
 Using a window from 6 pm last Friday inclusive to 6 pm this Friday exclusive covers the weekend. If a correction arrives today for last Wednesday’s ticket, revisit the original date and preserve the earlier decision alongside the change. Only report no change when coverage is complete and events, evidence, decisions and progress are all unchanged.
 
+Use the same review each time. If the task starts at 5:57 pm and records are available only up to that point, flag the last three minutes as unchecked. If last week's reply is missing, an authorized processing record can still identify a repeat. A matching skill may help you reuse a method, but it cannot prove that you processed this event.
+
 ### Option A · Start with a reminder and choose what to share
 
 > Preview a Friday 6 pm Shanghai time reminder to answer three questions. What did I correct? What evidence told me to do so? Where would the rule fail? Remind me only, with no history access. Check for an existing reminder first. Show the next time, how I’ll be reminded and how to pause. Don’t create a task yet.
@@ -243,6 +247,8 @@ After checking the details, if reminders are supported, say “Create only the r
 5. **Stop when needed.** Pause the native task and check in-flight work. Expired, revoked or uncertain permission stops affected access, use, disclosure and pending writes. Completed edits are not automatically undone.
 
 **Preview a bounded choice.** “Use only my specified export example. Compare leaving the method alone, checking occurrences per ID and checking snapshot consistency. Explain which option the evidence supports. Include a counterexample, affected version and recovery steps. Preview only. No scheduling or writes.” For activation, separately limit the source, target skill and version, exact allowed changes, action count, expiry and revocation route. New situations outside that scope remain proposals.
+
+For an existing weekly task, [change its review instructions in place](../README.en.md#review-cycle). If a reply is missing, check the authorized processing record. Keep the gap open if the report itself is required evidence.
 
 ### How can a report improve an existing method?
 
@@ -324,7 +330,7 @@ Use the task name and verified ID to identify one target. Resolve duplicate name
 
 **Will I need a server or pay extra?** You don’t need your own server. The code uses the [MIT License](../LICENSE). Account access, usage limits and charges depend on the host.
 
-**What’s been verified?** Earlier controlled web examples demonstrated review drafts, use of a synthetic personal skill in a separate chat, and saving and reading back a draft in a private destination. Full import and upgrade paths need verification for each account. [See the v1.1.0 release scope](release-v1.1.0.md)
+**What’s been verified?** One native ChatGPT task used supplied fictional minutes and a correction to reuse a personal skill and produce a read-only suggestion. It neither accessed real history nor changed skills. Earlier controlled web examples demonstrated review drafts, use of a synthetic personal skill in a separate chat, and saving and reading back a draft in a private destination. Full import and upgrade paths need verification for each account. [See the v1.1.1 release scope](release-v1.1.1.md)
 
 <a id="phrases"></a>
 

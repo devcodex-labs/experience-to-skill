@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "experience-to-skill",
-  "version": "1.1.0",
-  "description": "Turn authorized work experience into reusable personal skills. Discover, review, deduplicate, and govern practices with evidence. 从获准使用的工作经验中发现、审查、去重并维护可复用的个人技能。",
+  "version": "1.1.1",
+  "description": "Turn your work experience into reusable AI skills. Discover valuable lessons, refine your methods, and continuously improve your personal skills through regular reviews.",
   "author": { "name": "DevCodeX" }
 }

@@ -14,12 +14,12 @@ Perform a critical pass separate from extraction. Compare claimed necessity and 
 
 | Rule kind | How to preserve it |
 |---|---|
-| Organization policy / 组织制度 | Preserve authorized applicable requirements and the decision authority, with evidence or a permitted reference. Unknown policies remain pending. |
-| Verified professional practice / 已验证专业规则 | Keep the judgment, inputs, prerequisites, alternatives, exceptions and observable result. Avoid unconditional generalization. |
-| Personal preference / 个人偏好 | Describe an adjustable default, respecting the user's current instruction and stricter applicable authority. |
-| Project convention / 项目约定 | Bind method and evidence to the actual project, role and conditions. Withhold restricted specifics elsewhere. |
-| Hypothesis / 待证判断 | Preserve as tentative with an explicit way to verify; do not enforce it. |
-| Temporary detail / 临时细节 | Use for the current input or lawful reference when necessary. Do not turn a date, temporary setting or one-off workaround into a default. |
+| Organization policy | Preserve authorized applicable requirements and the decision authority, with evidence or a permitted reference. Unknown policies remain pending. |
+| Verified professional practice | Keep the judgment, inputs, prerequisites, alternatives, exceptions and observable result. Avoid unconditional generalization. |
+| Personal preference | Describe an adjustable default, respecting the user's current instruction and stricter applicable authority. |
+| Project convention | Bind method and evidence to the actual project, role and conditions. Withhold restricted specifics elsewhere. |
+| Hypothesis | Preserve as tentative with an explicit way to verify; do not enforce it. |
+| Temporary detail | Use for the current input or lawful reference when necessary. Do not turn a date, temporary setting or one-off workaround into a default. |
 
 Compare ordinary ChatGPT, any applicable skill and the proposed change before recommending a new one. A repeated or high-risk judgment may be valuable even at low frequency. Consider actual evidence, measurable quality, consistent decisions and maintenance. When benefit is untested, propose validation. Recommend a **new skill** for a distinct stable goal with credible reusable value, a **minimal update** for a verified existing goal with meaningful new evidence, **record only** for useful evidence without new behavior, **pending** for uncertain identity/history/claims/boundaries, or **no action** for routine, temporary or redundant material. A single event can support several distinct methods; several events can support one. Do not count skills as a measure of success.
 

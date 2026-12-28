@@ -60,9 +60,9 @@ def attribution_hazard(rules):
 
 class ScheduledScope(unittest.TestCase):
     def test_release_requirements_stay_in_record(self):
-        record = (ROOT / "tests/release-v1.1.0.md").read_text(encoding="utf-8")
+        record = (ROOT / "tests/release-v1.1.1.md").read_text(encoding="utf-8")
         for f in REF.glob("*.md"):
-            self.assertNotRegex(f.read_text(encoding="utf-8"), r"G0[46]|v1\.1\.0")
+            self.assertNotRegex(f.read_text(encoding="utf-8"), r"G0[46]|v1\.1\.\d+")
         self.assertEqual(record.count("| G04 "), 4)
         self.assertEqual(record.count("| G06 "), 2)
         self.assertIn("](acceptance.md)", record)
@@ -102,12 +102,12 @@ class ScheduledScope(unittest.TestCase):
             for doc in (readme, guide):
                 self.assertIn(key, doc)
                 self.assertIn("/releases/latest", doc)
-                self.assertIn("/releases/tag/v1.1.0", doc)
+                self.assertIn("/releases/tag/v1.1.1", doc)
                 self.assertIn("受限实验" if zh else "limited experiment", doc.lower())
                 self.assertNotRegex(doc, r"(?i)尚未发布|unreleased|candidate bundle")
-            for asset in ("experience-to-skill-1.1.0.zip)", "experience-to-skill-1.1.0.zip.sha256)"):
-                self.assertIn("/releases/download/v1.1.0/" + asset, guide)
-            self.assertIn("/archive/refs/tags/v1.1.0.zip", guide)
+            for asset in ("experience-to-skill-1.1.1.zip)", "experience-to-skill-1.1.1.zip.sha256)"):
+                self.assertIn("/releases/download/v1.1.1/" + asset, guide)
+            self.assertIn("/archive/refs/tags/v1.1.1.zip", guide)
             for anchor in ("weekly", "schedule-controls", "iteration", "download"):
                 self.assertIn(f'id="{anchor}"', guide)
             if os.environ.get("ETS_RELEASE_ZIP"):
