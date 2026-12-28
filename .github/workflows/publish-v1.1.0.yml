@@ -1,0 +1,56 @@
+name: Publish Experience to Skill v1.1.0
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/publish-v1.1.0.yml]
+
+permissions: {}
+jobs:
+  publish:
+    if: github.repository == 'devcodex-labs/experience-to-skill' && startsWith(github.event.head_commit.message, 'Release Experience to Skill v1.1.0')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Reproduce the accepted archive
+        run: |
+          python3 -B - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+          root = Path('plugin')
+          with ZipFile('experience-to-skill-1.1.0.zip', 'x') as archive:
+              for f in sorted(root.rglob('*')):
+                  if f.is_symlink():
+                      raise ValueError(f)
+                  if not f.is_file():
+                      continue
+                  entry = ZipInfo(f.relative_to(root).as_posix(), (2026, 12, 28, 0, 0, 0))
+                  entry.create_system = 3
+                  entry.external_attr = 0o100644 << 16
+                  archive.writestr(entry, f.read_bytes(), compress_type=ZIP_DEFLATED, compresslevel=9)
+          PY
+          file=experience-to-skill-1.1.0.zip
+          echo "81823b604d34adbde46bc22e3425d8e15140388b02b928d358d6318edd82ff9b  $file" > "$file.sha256"
+          sha256sum --check "$file.sha256"
+          python3 -B tests/check_release.py "$file"
+      - name: Publish this commit and check all three downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          tag=v1.1.0
+          file=experience-to-skill-1.1.0.zip
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$tag" --jq 'length')" = 0
+          gh release create "$tag" --target "$GITHUB_SHA" --title "Experience to Skill $tag" \
+            --notes-file docs/release-v1.1.0.md "$file" "$file.sha256" LICENSE
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" --jq .object.sha)" = "$GITHUB_SHA"
+          mkdir -p "$RUNNER_TEMP/verified"
+          gh release download "$tag" -D "$RUNNER_TEMP/verified"
+          for f in "$file" "$file.sha256" LICENSE; do
+            cmp "$f" "$RUNNER_TEMP/verified/$f"
+          done

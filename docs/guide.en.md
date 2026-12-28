@@ -34,21 +34,19 @@ Align audiences, periods and order definitions. Check other explanations. Daily 
 
 <a id="download"></a>
 
-### Get v1.0.0 from GitHub
+### Download v1.1.0
 
-Go to [GitHub Releases](https://github.com/devcodex-labs/experience-to-skill/releases), open [v1.0.0](https://github.com/devcodex-labs/experience-to-skill/releases/tag/v1.0.0) and expand **Assets**, or use the links below.
+Open the [v1.1.0 release](https://github.com/devcodex-labs/experience-to-skill/releases/tag/v1.1.0) or follow a direct link below. For newer versions, see the [latest stable release](https://github.com/devcodex-labs/experience-to-skill/releases/latest). Always match the installer and checksum versions.
 
-| What you want to do | Which file to download |
+| Use | File |
 |---|---|
-| Import privately through a supported ChatGPT entry | [experience-to-skill-1.0.0.zip](https://github.com/devcodex-labs/experience-to-skill/releases/download/v1.0.0/experience-to-skill-1.0.0.zip). Keep the ZIP intact for upload. |
-| Check the ChatGPT ZIP | [experience-to-skill-1.0.0.zip.sha256](https://github.com/devcodex-labs/experience-to-skill/releases/download/v1.0.0/experience-to-skill-1.0.0.zip.sha256). It contains the checksum and filename for comparison. |
-| Install in Codex CLI | [Source code (zip)](https://github.com/devcodex-labs/experience-to-skill/archive/refs/tags/v1.0.0.zip). Extract it and install from the source root. |
+| Supported ChatGPT private import | [experience-to-skill-1.1.0.zip](https://github.com/devcodex-labs/experience-to-skill/releases/download/v1.1.0/experience-to-skill-1.1.0.zip), kept zipped |
+| Check the plugin ZIP | [Matching SHA-256 file](https://github.com/devcodex-labs/experience-to-skill/releases/download/v1.1.0/experience-to-skill-1.1.0.zip.sha256) |
+| Codex CLI installation | [Source code (zip)](https://github.com/devcodex-labs/experience-to-skill/archive/refs/tags/v1.1.0.zip), extracted with hidden folders intact |
 
-**Check the ZIP without a terminal.** Open GitHub’s `.sha256` file in a text editor. Attach only the public named ZIP to a trusted chat that can compute checksums from files. Ask the following.
+Use a trusted local tool to compute the plugin ZIP’s SHA-256. Alternatively, supply only this public installer and ask “Compute the full 64-character SHA-256 of the attachment bytes without installing or uploading it to another service.” Treat an unavailable calculation as unverified. Stop if the value differs from the matching checksum.
 
-> Compute the SHA-256 of the actual bytes in this ZIP attachment and give me all 64 hexadecimal characters. Don’t extract, interpret or execute its contents, or create anything. If you can’t access the attachment or compute the checksum, say you couldn’t verify it.
-
-Compare every character with GitHub’s full published value. The SHA-256 for the v1.0.0 plugin ZIP is `d876b9f4801eeb60f27b87a6eec25c911c9d9b8f057c87889d5deccb7dd5a041`. Wait if you get no result, an echo of the expected value or any mismatch. If you use a terminal, put the named ZIP and checksum file in the same directory. On Linux with `sha256sum`, run `sha256sum -c experience-to-skill-1.0.0.zip.sha256`. On macOS with `shasum`, run `shasum -a 256 -c experience-to-skill-1.0.0.zip.sha256`. The full MIT license comes with the ZIP and as a separate [LICENSE](https://github.com/devcodex-labs/experience-to-skill/releases/download/v1.0.0/LICENSE) download.
+The v1.1.0 plugin ZIP has SHA-256 `81823b604d34adbde46bc22e3425d8e15140388b02b928d358d6318edd82ff9b`.
 
 <a id="chatgpt-import"></a>
 
@@ -62,7 +60,7 @@ Compare every character with GitHub’s full published value. The SHA-256 for th
 
 ### Install in Codex CLI
 
-Extract [Source code (zip)](https://github.com/devcodex-labs/experience-to-skill/archive/refs/tags/v1.0.0.zip) for v1.0.0. Open the terminal in the folder containing `README.md` and `plugin/`. Show hidden files or run `ls -a` to find `.agents/`. If the root holds only `plugin.json` and `skills/`, you’ve opened the named ChatGPT ZIP. It produces a missing marketplace manifest error. Switch to the source ZIP.
+Extract Source code (zip). Open the terminal in the folder containing `README.md` and `plugin/`. Show hidden files or run `ls -a` to find `.agents/`. If the root holds only `plugin.json` and `skills/`, you’ve opened the named ChatGPT ZIP. It produces a missing marketplace manifest error. Switch to the source ZIP.
 
 Run these commands in a Linux or macOS terminal with a Codex CLI that supports `codex plugin`. Installation needs no model or server configuration.
 
@@ -73,7 +71,7 @@ codex plugin add experience-to-skill@devcodex-labs
 codex plugin list --marketplace devcodex-labs
 ```
 
-The first list can show `experience-to-skill` as `not installed`. After installing, look for `installed, enabled` and version `1.0.0`. If that version is already installed and enabled, skip reinstalling. To uninstall, run `codex plugin remove experience-to-skill@devcodex-labs`. These commands install into Codex. Keep the source folder you registered. To try it, start a new Codex session where model access is available, select the skill from the plugin and send the [meeting example](#first-example). Check ChatGPT access separately.
+The first list can show `experience-to-skill` as `not installed`. After installing, look for `installed, enabled` and the version of your source, here `1.1.0`. If that version is already installed and enabled, skip reinstalling. To uninstall, run `codex plugin remove experience-to-skill@devcodex-labs`. These commands install into Codex. Keep the source folder you registered. To try it, start a new Codex session where model access is available, select the skill from the plugin and send the [meeting example](#first-example). Check ChatGPT access separately.
 
 <a id="discover"></a>
 
@@ -142,7 +140,7 @@ In another chat, leave the skill unselected and ask “Check decisions, suggesti
 
 ## 6. Maintain skills and protect your data
 
-Select your own skill for daily work. Before revising it, ask “List only the skills you have permission to check. Show versions, conditions and overlap. No changes yet.”
+Select your own skill for daily work. Before revising it, ask “Check this skill and only relevant alternatives. Suggest changes without editing.” For a typo, prefer an authorized native editor, preserve the old version and reopen to check. Authorize a full inventory only for a broader review.
 
 | Goal | Next step |
 |---|---|
@@ -194,13 +192,16 @@ This conversation is fictional. Base your own practice on evidence. If the same 
 
 ## 8. Schedule reviews and improve your skills over time
 
+Try a suggestion using the material you provide now. A reminder only asks you for notes. Long-running unattended operation, automatic silence and notification delivery are limited experiments. Leave the affected task off if continuing authority, revocation or notification preferences cannot be honored.
+
+
 [Choose a schedule](#cadence) · [Turn findings into a proposed change](#iteration) · [Manage the task](#schedule-controls)
 
 | Mode | Who supplies the material? | When to use it |
 |---|---|---|
 | Manual, read-only | You provide notes or specify accessible sources now | Try a review immediately or work without scheduling |
 | Native reminder | You supply notes after the reminder | Build a habit with a simple first schedule |
-| Unattended review | A background run uses only specified sources it can access with continuing permission | Limited experiment, only when all conditions are verified |
+| Scheduled review | Named, accessible sources with continuing permission | Start with suggestions when your entry supports that scope |
 
 <a id="cadence"></a>
 
@@ -220,13 +221,36 @@ Using a window from 6 pm last Friday inclusive to 6 pm this Friday exclusive cov
 
 After checking the details, if reminders are supported, say “Create only the reminder we just reviewed. Read back its name, time zone, next occurrence and status.” When reminded, paste your three answers and ask “Use only these notes to draft one lesson with a counterexample and a test. Don’t save it.” If reminders are unavailable, use the same prompt manually.
 
-### Option B · Preview unattended review (limited experiment)
+### Option B · Follow one corrections log with one weekly task
 
-> Preview a Friday 6 pm Shanghai time review of the specified Project A reports for the preceding seven days. Use only authorized material. Rank up to three candidates by value, each with a decision, evidence and exceptions. Check for overlap and suggest improvements to existing skills. Don’t save lessons or edit skills. I want alerts only for material changes. First check the background run identity, sources, permission expiry and revocation, notification and stop options. Show a draft report. Don’t create a task.
+**Limited experiment.** Long-running unattended operation, automatic silence and device delivery still need full verification. You can preview this flow first. Actual operation depends on actual access to new records, verified execution identity and permission, and support for your notification choices. Never assume access to project attachments or all chats.
 
-1. **Check the scope first.** Specify sources, time window, frequency, personal destination, allowed actions, expiry, revocation and exception notices. Check that the right task will run, permission will still be valid and revoking it will stop access. Verify that the background run can reach the sources and meet notification requirements from activation onward. Attachments in this chat may be unavailable in the background.
-2. **Stop at preview if anything is unclear.** Unattended review, background writes, silence on unchanged results and delivery to your device are unproven in v1.0.0. When any prerequisite is unknown, don’t create, resume, invoke or edit a task to activate automatic review. Don’t write state. Use Option A or manual read-only review.
-3. **Only if every check passes and you want activation**, say “Create only the automatic review we verified. Stop if there’s a task for the same purpose. Use the approved schedule, access and notifications. Propose candidates only. Don’t edit skills. Check the task ID, the personal destination it’s linked to, its status and next run.” Inspect any uncertain outcome before acting again. Permission to review grants no permission to save lessons or change skills.
+1. **Choose a source and preview.** Specify a minutes corrections log accessible to the background run. Include a stable ID, date, mistake, evidence and correction for each item. Suggestions require no write permission or phone receipt.
+
+   > Preview a Friday 6 pm Shanghai time review of my specified minutes log. Cover last Friday at 6 pm through this Friday just before 6 pm, plus authorized corrections received this week for older records. Show available evidence, gaps and proposed improvements. Suggest only. Do not schedule, save or edit.
+
+2. **Choose allowed effects.** Suggestions are the default. Separately name a destination to save lessons, or approve exact edits and alternatives. To add examples only, check the limits below first. If continuing permission, revocation or safe updates cannot be verified, keep the proposal pending.
+
+   > Preview “Append counterexamples only” for that log and the designated example section of my existing private personal minutes skill. Allow at most one de-identified example per week when the rule was used, a mistake and reliable correction are documented, the existing rule entails the result and no equivalent exists. Keep judgment and triggers unchanged. Save no other record. Identify account, task, file location, starting version, covered transitions, expiry, revocation and recovery. Do not act yet.
+
+3. **Activate only after checking.** Fill in the actual source, expiry and any target needed for your chosen action. Send the following only if the selected mode works and you want activation. Choose “Suggestions only” for advice. An explicit mute applies even to errors.
+
+   > Activate the weekly review with the scope and expiry we verified, in “Suggestions only” mode. Notify only for valuable findings or a first important exception. Keep repeats and unchanged results quiet. Check any matching task first and avoid duplicates. Do not activate if these terms cannot be met. Read back the settings and next run.
+
+   With a separate verified grant, replace “Suggestions only” with “Append counterexamples only within the verified scope”. Stop for required host approval.
+
+4. **Check the first and later results.** If “proposed for approval” became “approved”, consider adding the missing example only when the existing rule is correct. After an authorized append, check the version and difference, then retest the mistake, “approved” and an old case. A repeat needs no edit. A later approval changes that event alone. Propose corrections to flawed rules. Keep old reports with their own runs. Flag unavailable records.
+5. **Stop when needed.** Pause the native task and check in-flight work. Expired, revoked or uncertain permission stops affected access, use, disclosure and pending writes. Completed edits are not automatically undone.
+
+**Preview a bounded choice.** “Use only my specified export example. Compare leaving the method alone, checking occurrences per ID and checking snapshot consistency. Explain which option the evidence supports. Include a counterexample, affected version and recovery steps. Preview only. No scheduling or writes.” For activation, separately limit the source, target skill and version, exact allowed changes, action count, expiry and revocation route. New situations outside that scope remain proposals.
+
+### How can a report improve an existing method?
+
+Suppose a report you can use contains two print quotes. On the first order, A charges 108 including shipping. B quotes 100 plus 15 for shipping. On the second order both include shipping, with A at 120 and B at 112. For the same quantity, specifications and tax treatment, A costs 7 less on the first order and B costs 8 less on the second.
+
+> Read only the report I specify. Show the two quotes you found, then compare them with my current method. What can I keep? Which conditions are missing? What should I do if a charge is unknown? Suggest a change only. Do not save or schedule anything.
+
+Keep the existing comparison and add one check. Compare totals including tax and shipping, and verify unknown charges first. If the rule already exists, check which method ran before adding it again. If the report is inaccessible, ask for a list of gaps and use only the excerpts you supply separately.
 
 ### Did it actually run?
 
@@ -275,6 +299,8 @@ At your next review, compare against verified records. If you didn’t authorize
 
 ### Inspect, change or stop a task
 
+You can inspect or change the schedule in native task details. When asking the assistant to act, first check the target.
+
 Use the task name and verified ID to identify one target. Resolve duplicate names first.
 
 - **Inspect** — “Show this task’s configuration and latest result without running it.”
@@ -298,7 +324,7 @@ Use the task name and verified ID to identify one target. Resolve duplicate name
 
 **Will I need a server or pay extra?** You don’t need your own server. The code uses the [MIT License](../LICENSE). Account access, usage limits and charges depend on the host.
 
-**What’s been verified?** Controlled web examples demonstrated review drafts, use of a synthetic personal skill in a separate chat, and saving and reading back a draft in a private destination. Full import and upgrade paths need verification for each account. [See the v1.0.0 release scope](release-v1.0.0.md)
+**What’s been verified?** Earlier controlled web examples demonstrated review drafts, use of a synthetic personal skill in a separate chat, and saving and reading back a draft in a private destination. Full import and upgrade paths need verification for each account. [See the v1.1.0 release scope](release-v1.1.0.md)
 
 <a id="phrases"></a>
 

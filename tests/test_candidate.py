@@ -34,10 +34,14 @@ def expected_ids(prefix, count):
     return [f"{prefix}{number:02d}" for number in range(1, count + 1)]
 
 
+def identified(source, event):
+    return all(isinstance(value, str) and value.strip() for value in (source, event))
+
+
 def group_known(rows):
     grouped = defaultdict(set)
     for source, event, evidence in rows:
-        if event is not None:
+        if identified(source, event):
             grouped[source, event].add(evidence)
     return grouped
 
@@ -49,10 +53,17 @@ def count_synthetic_rows(case):
     history = group_known(case["history"])
     revised_keys = {tuple(key) for key in case.get("revised_keys", [])}
     requested_history = case.get("requested_history")
-    covered_history = set(case["covered_history"] or ())
-    # An explicit empty request means no history is needed. Omitted or null means unknown.
-    history_complete = requested_history is not None and covered_history.issuperset(requested_history)
-    unknown = sum(event is None for _, event, _ in rows)
+    covered = case.get("covered_history")
+    def valid_scope(items):
+        return isinstance(items, list) and all(isinstance(s, str) and s.strip() for s in items)
+
+    covered_history = set(covered) if valid_scope(covered) else set()
+    # An empty requested list cannot erase the sources actually observed.
+    observed = {source for source, _ in current}
+    history_complete = (valid_scope(requested_history) and valid_scope(covered)
+                        and covered_history.issuperset(requested_history)
+                        and covered_history.issuperset(observed))
+    unknown = sum(not identified(source, event) for source, event, _ in rows)
     additional = len(rows) - unknown - len(current)
     unchanged = revised = new = 0
     for key, evidence in current.items():
@@ -65,14 +76,15 @@ def count_synthetic_rows(case):
             new += 1
         else:
             unknown += 1
-    material_domain_change = any(
-        case.get(field, False)
-        for field in ("candidate_decision_changed", "rule_value_changed", "coverage_changed")
+    # Missing fixture flags default to false. Explicit null is unknown.
+    change_or_uncertainty = any(
+        case.get(field, False) is not False
+        for field in ("candidate_decision_changed", "rule_value_changed", "coverage_changed", "unresolved_save")
     )
     no_material_change = (
-        case["current_coverage_complete"]
+        case.get("current_coverage_complete") is True
         and history_complete
-        and not (revised or new or unknown or material_domain_change)
+        and not (revised or new or unknown or change_or_uncertainty)
     )
     return [len(rows), additional, unchanged, revised, new, unknown, no_material_change]
 
@@ -88,7 +100,7 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(set(manifest), {"$schema", "name", "version", "description", "author"})
         self.assertEqual(manifest["$schema"], SCHEMA)
         self.assertEqual(manifest["name"], SKILL.parent.name)
-        self.assertEqual(manifest["version"], "1.0.0")
+        self.assertEqual(manifest["version"], "1.1.0")
         self.assertIsInstance(manifest["description"], str)
         self.assertTrue(manifest["description"].strip())
         self.assertEqual(manifest["author"]["name"], "DevCodeX")
@@ -179,7 +191,7 @@ class ContractTests(unittest.TestCase):
                 with self.assertRaisesRegex(AssertionError, expected_failure):
                     self.assert_i07_text(altered)
 
-    def test_all_matrix_ids_have_candidate_validation_and_host_status(self):
+    def test_historical_matrix_ids_and_fields(self):
         matrix = read("tests/acceptance.md")
         for prefix, count in ID_COUNTS.items():
             with self.subTest(prefix=prefix):
@@ -189,7 +201,7 @@ class ContractTests(unittest.TestCase):
                 fields = [field.strip() for field in line.strip("|").split("|")]
                 self.assertEqual(len(fields), 5, line)
                 self.assertTrue(all(fields), line)
-                self.assertIn("待", fields[-1], line)
+                self.assertTrue(fields[-1].strip(), line)
 
     def test_intents_have_paired_prompts_and_effects(self):
         contract = (PLUGIN / SKILL.parent / "references/contract.md").read_text(encoding="utf8")
@@ -230,7 +242,7 @@ class ContractTests(unittest.TestCase):
 
     def test_host_remediation_cases_are_present_and_pending(self):
         cases = read("tests/host-acceptance.md")
-        self.assertIn("全部待独立宿主执行", cases)
+        self.assertIn("独立宿主执行", cases)
         self.assertEqual(re.findall(r"^## (RC\d{2})\b", cases, re.M), expected_ids("RC", 7))
 
 
@@ -264,6 +276,32 @@ class SyntheticReviewTests(unittest.TestCase):
 
         no_history_required = fixtures["S15"] | {"requested_history": [], "covered_history": []}
         self.assertEqual(count_synthetic_rows(no_history_required), [0, 0, 0, 0, 0, 0, True])
+
+    def test_unverified_scope_or_state_blocks_no_change(self):
+        duplicate = json.loads(read("tests/review-fixtures.json"))["S02"]
+        for patch in ({"requested_history": [], "covered_history": []},
+                      {"requested_history": ["beta"], "covered_history": ["beta"]},
+                      {"current_coverage_complete": None}, {"coverage_changed": None},
+                      {"candidate_decision_changed": None}, {"rule_value_changed": None},
+                      {"unresolved_save": True}, {"unresolved_save": None}):
+            with self.subTest(patch=patch):
+                self.assertEqual(count_synthetic_rows(duplicate | patch), [4, 1, 3, 0, 0, 0, False])
+
+    def test_unknown_scope_cannot_be_certified_by_matching_bad_data(self):
+        cases = json.loads(read("tests/review-fixtures.json"))
+        for bad in (["alpha", None], ["alpha", " "], "alpha", [["alpha"]]):
+            with self.subTest(scope=bad):
+                row = cases["S02"] | {"covered_history": bad, "requested_history": bad}
+                self.assertIs(count_synthetic_rows(row)[-1], False)
+        empty = cases["S15"] | {"requested_history": [], "covered_history": None}
+        self.assertIs(count_synthetic_rows(empty)[-1], False)
+
+    def test_unidentified_events_are_separate_pending_rows(self):
+        case = json.loads(read("tests/review-fixtures.json"))["S02"]
+        for row in (["alpha", "", "v1"], ["alpha", "  ", "v1"], ["", "1", "v1"], [None, "1", "v1"]):
+            with self.subTest(row=row):
+                self.assertEqual(count_synthetic_rows(case | {"rows": [row, row]}),
+                                 [2, 0, 0, 0, 0, 2, False])
 
     def test_duplicate_rows_can_have_material_domain_changes(self):
         duplicate = json.loads(read("tests/review-fixtures.json"))["S02"]

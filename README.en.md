@@ -4,9 +4,9 @@
 
 Start with a correction you made to an AI draft, a task you do often, or a past conversation you’re allowed to review. The plugin helps you work out what went well, what evidence guided your decision and when to take a different approach. Take away a checklist or turn a method you’ve tested into a personal skill you can call on next time.
 
-**Use this week’s corrections to improve next week’s work.** [See what happens in a scheduled review](#review-cycle) to learn what AI can propose and which changes you control.
+**[v1.1.0](https://github.com/devcodex-labs/experience-to-skill/releases/tag/v1.1.0) Start with a manual review.** Preview the [weekly workflow](#review-cycle) without scheduling it. Long-running unattended reviews, automatic silence and notification delivery are limited experiments. Installation leaves them off.
 
-[中文](README.md) · [Quick start](#start) · [Downloads](docs/guide.en.md#download) · [Full guide](docs/guide.en.md) · [Release](https://github.com/devcodex-labs/experience-to-skill/releases/tag/v1.0.0)
+[中文](README.md) · [Quick start](#start) · [Downloads](docs/guide.en.md#download) · [Full guide](docs/guide.en.md) · [Stable release](https://github.com/devcodex-labs/experience-to-skill/releases/latest)
 
 <a id="contents"></a>
 
@@ -31,11 +31,13 @@ Suppose you already use a Minutes review skill. Last week it misread “training
 | Friday | Compare authorized records with existing skills. Separate new lessons, corrections to earlier conclusions and proposed rule changes. Count repeated material once. |
 | Monthly | Test revised rules on old and new cases. Find gaps, overlap and outdated advice. Decide which version to keep. |
 
-**Choose how to start.** A native reminder lets you supply the notes yourself. Unattended review, background saving, automatic silence and notification delivery are **limited experiments** in v1.0.0. If run identity, continuing permission, revocation behavior or notification requirements can’t be verified, stick to preview or manual read-only review.
+**A weekly review can use one native task.** Start with a corrections log that receives new entries and is actually available to background runs. Installation creates no task. Try this first.
 
-> Preview a Friday 6 pm Shanghai time review of my authorized work records from the past seven days. Look for repeated corrections. Compare them with existing skills and show the old rule, a counterexample, the proposed change and a test. List gaps separately. Draft only. Don’t schedule, save or edit anything.
+> Preview a Friday 6 pm Shanghai time review of my specified minutes corrections log. Separate new errors, later corrections and missing records. Tell me which example to keep. Suggestions only. Do not schedule, save or edit anything.
 
-A report can propose changes. **You decide whether to authorize a specific edit to a verified version.** Check the saved rule afterward, then test it on old and new cases.
+**You decide what can change.** Suggestions are the default. Saving lessons, applying approved edits and “Append counterexamples only” each need permission. The last option is experimental. Only when execution identity, limits, revocation and version can be verified may it add a newly worded, de-identified example to one designated section of an existing private skill. Its rule and triggers stay unchanged. A repeated example needs no edit. A later approval changes that event alone.
+
+If the source, executing identity or authority cannot be verified, stick to a preview or manual review. A request for quiet must be enforceable before activation.
 
 [Set a daily, weekly or monthly schedule](docs/guide.en.md#weekly) · [Follow a complete revision](docs/guide.en.md#iteration) · [Pause or cancel](docs/guide.en.md#schedule-controls)
 
@@ -147,7 +149,7 @@ Review checks three kinds of overlap. Have you recorded this event before? Have 
 ## Try it for the first time
 
 - **Already have access?** In a regular [ChatGPT](https://chatgpt.com/) chat, type `@`, then `experience-to-skill`. Select it from the list and check that its name appears in the message box. No coding required.
-- **Can’t find it?** Check [whether private import is available](docs/guide.en.md#chatgpt-import). The source and package are public on GitHub. ChatGPT import depends on your account and the available tools. You can practice in a regular chat, though a correct answer alone can’t verify plugin use.
+- **Can’t find it?** Check [whether private import is available](docs/guide.en.md#chatgpt-import). GitHub hosts the stable source and package. ChatGPT import depends on your account and the available tools. You can practice in a regular chat, though a correct answer alone can’t verify plugin use.
 - **Already use Codex CLI?** Follow the [source installation instructions](docs/guide.en.md#codex-install). Codex and ChatGPT use [different ZIP files](docs/guide.en.md#download).
 
 Never written down a lesson? Start here.
@@ -160,12 +162,13 @@ Never written down a lesson? Start here.
 
 **Select the plugin for the most reliable start.** A clear request to review your work may also match automatically. [Check existing activity](docs/guide.en.md#first-example) if you need to know. A formatting request or “just discuss this, don’t record it” should leave experience capture off.
 
-| Goal | Try saying |
+| Goal | What to say |
 |---|---|
-| Learn from a fix | Turn the fix into a three-step checklist. Where would it fail? |
-| Check the rule and look for overlap | Find a counterexample and check for a skill with the same purpose. Advice only. |
-| Create or revise a skill | Compare my approved rule with existing methods. Should I create or update a skill? Don’t change anything yet. |
-| Find personal skills | Which skills can I use, and when should I use each one? |
+| Discover a lesson | Which correction from this chat alone is most useful? |
+| Extract a method | Give me a one-sentence rule, its evidence and a counterexample. |
+| Save or improve a skill | Which example is missing from my minutes check? Suggest only. |
+| Review now or on a schedule | Review the log I supplied this week without scheduling anything. |
+| Manage or restore | Show what changed in the last version without restoring it. |
 
 You can also type `ets discover` in chat followed by material you’re allowed to analyze. [Browse all 34 request types](docs/guide.en.md#phrases)
 
@@ -197,6 +200,6 @@ Use your own skill for daily work. When an exception comes up, check the propose
 
 **What happens if I switch devices, upgrade or uninstall?** Check the account, workspace, version and skills you can actually see. The public plugin and personal assets are maintained separately. Verify availability and isolation for your setup. Manage deletion of personal records separately.
 
-[Full guide and FAQ](docs/guide.en.md#faq) · [Download v1.0.0](https://github.com/devcodex-labs/experience-to-skill/releases/tag/v1.0.0) · [Verified scope and limits](docs/release-v1.0.0.md) · [中文指南](docs/guide.zh-CN.md)
+[Full guide and FAQ](docs/guide.en.md#faq) · [Download the stable release](https://github.com/devcodex-labs/experience-to-skill/releases/latest) · [Verified scope and limits](docs/release-v1.1.0.md) · [中文指南](docs/guide.zh-CN.md)
 
 [↑ Back to contents](#contents)

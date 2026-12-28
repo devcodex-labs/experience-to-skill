@@ -2,6 +2,8 @@
 
 自然语言优先。Use the current or requested language for answers, confirmations, errors and capability limits. Preserve literal names, IDs, links, versions, source limits and authorization across languages. An optional command is text: `ets <action> [key=value ...]` or “经验：动作，参数……”. Match action words case-insensitively and preserve literal values. Allow quoted values, lists, synonyms and current-list selections. Resolve English or Chinese text to the same action and permission outcome. When literal parameters and prose disagree or a selection is stale, complete any unambiguous read-only work and ask for the missing decision.
 
+Group for navigation only. Discovery covers I01–I04, extraction I05–I07 and I10–I11, saving or improving skills I12–I16, I30 and I34, review I08–I09 and I26–I29, management and recovery I17–I25 and I31–I33. Confirm, pause, cancel and resume across paths. Start with the expressed goal.
+
 ## Intent, inputs and completion
 
 The examples are user text. Effects in the last column require the applicable permission below. A valid request for actual execution proceeds when all prerequisites hold.
@@ -22,7 +24,7 @@ The examples are user text. Effects in the last column require the applicable pe
 | I12 `plugin status` | 我的个人插件是什么状态？ | What is the status of my personal plugin? | Optional identity. Inspect authorized assets and report actual identity, scope, visibility, audience, rights, children and unknowns. |
 | I13 `plugin ensure` | 用我的现有个人插件。 | Use my existing personal plugin. | Purpose and exact ownership/target. Reuse an identified asset. Create only under a specific plan and authorization with a first usable skill. Verify identity and read-back. |
 | I14 `skill create` | 把确认过的方法做成技能。 | Make this confirmed practice into a skill. | Confirmed experience, goal and private target. Check D3 and show design, tests and impact. With authorization, deliver a genuine packaged child and verify its stages. |
-| I15 `skill update` | 给这个技能补上反例。 | Add this counterexample to the existing skill. | Exact existing target and evidenced change. Plan then apply only the authorized delta under a verified baseline. Read back and regression test. |
+| I15 `skill update` | 给这个技能补上反例。 | Add this counterexample to the existing skill. | Exact existing target and evidenced change. Plan then apply only the authorized delta under a verified baseline. For pre-approved alternatives or independently worded counterexamples, apply only the specific [standing grant](automation.md). Read back and regression test. |
 | I16 `skill verify` | 检验这个技能是否实际可用。 | Verify that this skill works in actual use. | Exact target and selected tests. Record real invocation and results separately for explicit, implicit and unrelated inputs. Respect test permissions. |
 | I17 `skill list` | 列出我授权查看的技能。 | List the skills I authorized you to inspect. | Optional filters. Inventory observed assets and gaps, without guessing actual use. |
 | I18 `skill show` | 这个技能怎么用？ | How do I use this skill? | Exact accessible target. Explain verified content, scenario, version, exceptions and validation. |
@@ -33,8 +35,8 @@ The examples are user text. Effects in the last column require the applicable pe
 | I23 `skill archive` / `skill disable` | 暂停使用它，保留可恢复内容。 | Stop using it and keep it recoverable. | Exact target and intended effect. Distinguish disabled behavior from recoverable archival, validate the actual result and retain recovery. No implied deletion. |
 | I24 `skill history` / `skill restore` | 看历史；按这个恢复点恢复规则。 | Show history. Restore this rule from the chosen version. | History is read-only. Restore requires a specific recovery source, current baseline, delta and authorization, then read-back and regression. |
 | I25 `skill delete` | 永久删除我指定的技能。 | Permanently delete this exact skill. | Exact target, irreversible impact, history and recovery limits, separate explicit confirmation. Verify native effect and non-target preservation. |
-| I26 `task create` | 每周五提醒我总结。 | Remind me to reflect each Friday. | Authorized mode, period, time, zone, source, instructions, target, effects and notifications. Preview then after specific authorization create and verify configuration and separately verify first real run. Manual mode routes to I08. |
-| I27 `task status` | 上一轮复盘运行了吗？ | Did the previous review run? | Exact task. Report six dimensions from actual native evidence, including missing evidence. |
+| I26 `task create` | 每周五提醒我总结。 | Remind me to reflect each Friday. | Authorized mode, period, time, zone, source, instructions, target, effects and notifications. Preview then after specific authorization create and verify configuration and separately verify first real run. Manual mode routes to I08. Scope review, recording and skill changes separately under [continuing authorization](automation.md). |
+| I27 `task status` | 上一轮复盘运行了吗？ | Did the previous review run? | Exact task. Answer the requested status briefly. Keep the six evidence dimensions distinct and expand on request. |
 | I28 `task manage` / `task edit` / `task pause` / `task resume` / `task cancel` | 暂停这项定时任务；只改它的复盘指令。 | Pause this scheduled task. Change only its review instructions. | Actual task, subaction, changed fields and authority. Read back the intended change and preserved fields. Report in-flight effect separately. No skill change. |
 | I29 `task run` | 现在运行这项已启用复盘任务。 | Run this existing enabled review now. | Exact runnable task and permission. Verify actual invocation, its mode, timing and result. Do not implicitly re-enable or create. |
 | I30 `confirm` | 确认按这一个计划执行列明的变更。 | Apply the changes in this one plan. | Resolve one current plan. Verify each affected target, exact action, scope, authorization and baseline/recovery. Proceed with the approved effects when those checks pass. Read back per target. |
@@ -56,7 +58,7 @@ Time windows use the user's IANA zone and half-open bounds (start included, end 
 
 ## Outputs and observable states
 
-Use the smallest presentation that preserves the information below. State failures and unknowns in the current language. Keep status axes independent.
+These are detail and handoff fields, not a mandatory questionnaire. Give the requested result, material gaps, permission risks and actual effects first. Expand when necessary for decisions, authorization, testing or a requested handoff. State failures and unknowns in the current language. Keep status axes independent.
 
 | Output | Required when relevant |
 |---|---|
