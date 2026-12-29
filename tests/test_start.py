@@ -65,22 +65,56 @@ class StarterTests(unittest.TestCase):
                 check_request(prompt.replace(all_items, "top 3"), zh)
 
     def test_full_inventory_and_selectable_subset_in_both_examples(self):
-        # Concrete bilingual walkthrough. These IDs belong only to the example.
-        for name, new, update, covered, pending in (
-            ("README.md", "新建", "补充已有技能", "已有技能覆盖", "待核实"),
-            ("README.en.md", "new skill", "recommended update", "already covered", "needs evidence"),
+        # Verify the actual example rows and choices, not just their presence on the page.
+        for name, divider, labels, accept, priority, custom in (
+            ("README.md", "**仅供核对", ("新建", "补充已有技能", "已有技能覆盖", "待核实", "移除", "归入 02"),
+             "全部采纳", "仅采纳优先推荐", "确认 01、03"),
+            ("README.en.md", "**Four items for information only",
+             ("new skill", "recommended update", "already covered", "needs evidence", "removed", "grouped under 02"),
+             "Accept all", "Recommended only", "Confirm 01 and 03"),
         ):
             doc = (ROOT / name).read_text(encoding="utf8")
             section = doc.split('<a id="quick-start">')[1].split('<a id="support">')[0]
-            rows = re.findall(r"^\| (\d+) \| (.+)$", section.lower(), re.M)
             with self.subTest(name=name):
-                self.assertEqual([k for k, _ in rows], ["01", "02", "03", "04", "05", "06"])
-                listing = dict(rows)
-                for key, label in (("01", new), ("02", update), ("05", covered), ("06", pending)):
+                available, reference = section.split(divider)
+                pattern = r"^\| (\d+) \| (.+)$"
+                rows = re.findall(pattern, available.lower(), re.M)
+                info = re.findall(pattern, reference.lower(), re.M)
+                self.assertEqual([k for k, _ in rows], ["01", "02", "03", "04"])
+                self.assertEqual([k for k, _ in info], ["05", "06", "07", "08"])
+                listing = dict(rows + info)
+                for key, label in zip(("01", "02", "05", "06", "07", "08"), labels):
                     self.assertIn(label, listing[key])
-                self.assertIn("01–04", section)
-                self.assertRegex(section, r"01(?:、| and )02")
-                self.assertRegex(section, r"01(?:、| and )03")
+                self.assertRegex(reference, accept + r"”\*\* ?[（(]01–04[）)]")
+                self.assertRegex(reference, priority + r"”\*\* ?[（(]01(?:、| and )02[）)]")
+                self.assertIn(custom, reference)
+
+    def test_starter_excludes_removed_and_unresolved_matches(self):
+        for name, terms in (
+            ("README.md", ("独立技能", "插件里", "仅供核对", "已移除", "待核实", "编号")),
+            ("README.en.md", ("standalone skills", "skills in plugins", "information only",
+                              "removed", "unverified", "IDs")),
+        ):
+            prompt = starter((ROOT / name).read_text(encoding="utf8"))
+            for term in terms:
+                with self.subTest(name=name, term=term):
+                    self.assertIn(term, prompt)
+
+    def test_native_inventory_and_mixed_selection_instructions(self):
+        for path, terms in (
+            (REF.parent / "SKILL.md", ("standalone skills", "two separate lists")),
+            (REF / "personal-assets.md", ("plugin list alone cannot rule out a standalone skill",
+                                           "missing listing alone means unverified",
+                                           "separate explicit decision for that target")),
+            (REF / "contract.md", ("For information only", "count and exact IDs",
+                                   "Never restore, reactivate or recreate through a selection",
+                                   "all (2: 04, 06)", "recommended (1: 04)",
+                                   "cannot trigger a write or dependent schedule")),
+        ):
+            source = path.read_text(encoding="utf8")
+            for term in terms:
+                with self.subTest(file=path.name, term=term):
+                    self.assertIn(term, source)
 
     def test_runtime_selection_and_no_write_boundaries(self):
         contract = (REF / "contract.md").read_text(encoding="utf8")
@@ -175,7 +209,7 @@ class StarterTests(unittest.TestCase):
 
     def test_first_use_links(self):
         for name in ["README.md", "README.en.md", "docs/guide.zh-CN.md", "docs/guide.en.md",
-                     "docs/start-v1.2.2.md", "docs/release-v1.2.2.md"]:
+                     "docs/start-v1.2.3.md", "docs/release-v1.2.3.md"]:
             src = ROOT / name
             for target in re.findall(r"\]\(([^()]+)\)", src.read_text(encoding="utf8")):
                 prefix = "https://github.com/devcodex-labs/experience-to-skill/blob/main/"

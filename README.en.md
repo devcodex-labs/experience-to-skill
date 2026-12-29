@@ -22,7 +22,7 @@ Open a new regular [ChatGPT](https://chatgpt.com/) chat, type `@` and select `ex
 
 [Latest stable release](https://github.com/devcodex-labs/experience-to-skill/releases/latest) · [Choose a ZIP](docs/guide.en.md#download) · [Check the full workflow](docs/guide.en.md#manual-check) · [Codex CLI installation](docs/guide.en.md#codex-install)
 
-This page describes **v1.2.2**. Check your installed version. The release page identifies the public download. [See the v1.2.2 acceptance status](tests/release-v1.2.2.md).
+This page describes **v1.2.3**. Check your installed version. The release page identifies the public download. [See the v1.2.3 acceptance status](tests/release-v1.2.3.md).
 
 <a id="quick-start"></a>
 
@@ -34,7 +34,9 @@ This page describes **v1.2.2**. Check your installed version. The release page i
 Use Experience to Skill to review my work now.
 You may review what I provide and all accessible ChatGPT work chats with no date limit. Exclude personal matters, sensitive information and credentials.
 
-First list every candidate skill you find. Group them by value, explain what each helps with and why, and let me choose.
+First list every candidate skill you find. Group them by value and explain what each helps with and why.
+Check standalone skills and skills in plugins. Separate selectable actions from information only. Give each item's status and suggested action.
+Show counts and IDs for all selectable items and for recommendations, then let me choose. Exclude covered, grouped, removed, inactive and unverified items from both choices.
 After I confirm, save only the selected lessons privately. Create or improve the selected personal skills as needed and tell me how to use them.
 
 After I confirm, create a daily task at 23:00 local time to review new work chats, corrections and gaps in the same scope until I pause or cancel it.
@@ -43,18 +45,31 @@ Notify me only of new findings, decisions I need to make or new problems. Tell m
 
 ### Choose the practices you want to keep
 
-In this fictional first reply, four skills are available to select, one is covered and one needs evidence. Earlier conversations are only partly accessible.
+This fictional first reply identifies eight possibilities. Earlier conversations are only partly accessible.
+
+**Choose from four actions (01–04), including two recommendations (01 and 02).**
 
 | ID | Skill | How it helps | Suggested action and reason |
 |---|---|---|---|
 | 01 | Minutes review | Separate proposals from decisions | Recommended new skill. Proposals repeatedly became firm decisions. |
-| 02 | Delivery check | Detect missing export rows | Recommended update. The existing skill checks fields but misses totals. |
+| 02 | Delivery check | Detect missing export rows | Recommended update to “Delivery check”. Compare row counts after checking fields. |
 | 03 | Project handoff | Flag open decisions | Create. Several handoffs required a second check. |
 | 04 | Weekly summary | Separate progress, risks and requests | Create. The same sorting recurs each week. |
-| 05 | Invoice duplicates | Identify duplicate invoices | Already covered. Reuse the existing skill. |
-| 06 | Quote review | Check discount conditions | Needs evidence. One temporary discount cannot establish a rule. |
+
+**Four items for information only (05–08). Both choices exclude them.**
+
+| ID | Finding | Status and next step |
+|---|---|---|
+| 05 | Invoice duplicates | Already covered. Use the standalone “Invoice duplicates” skill. |
+| 06 | Quote review | Needs evidence. One temporary discount cannot establish a rule. |
+| 07 | Shift checks | Confirmed removed. Restoring or recreating it requires a separate decision. |
+| 08 | Export row count | Grouped under 02. Both cases detect missing rows, so propose one change. |
+
+In this example, the selected lessons and skills go into your private “Work methods” plugin. After confirmation, reviews run daily at 23:00 local time until paused or cancelled. Look for your own destination and schedule in the actual reply.
 
 Reply **“Accept all”** (01–04), **“Recommended only”** (01 and 02) or **“Confirm 01 and 03.”** “Show me the change to 02” and “Skip for now” leave everything unchanged. Check the destination, proposed changes and schedule before you choose. To get the skills without a schedule, add “Don’t set up daily reviews.”
+
+**What if an old skill is missing?** The plugin list alone cannot establish the status of a standalone skill. Without evidence of removal, its status stays unverified and no duplicate is created.
 
 **What should I get?** For 01 and 03, look for where the two lessons were saved, which skills are ready and whether daily reviews are active. Open the link or look up “Minutes review.” Next time, ask “Check these minutes. What have we decided?” A saved note alone cannot confirm skill creation.
 
@@ -78,7 +93,7 @@ For a single case, say “Use only this conversation. Extract a lesson without s
 | Keep collecting, saving or editing unattended | Limited experiments. Each run needs verifiable access, permission, revocation checks and relevant processing history. A one-time grant ends after that use. |
 | Stay quiet when nothing changes or deliver alerts to a device | Limited experiments. A visible report cannot prove device delivery. |
 
-Installation does not scan your chats, create tasks or edit personal skills. [See the verified scope and limits](docs/release-v1.2.2.md)
+Installation does not scan your chats, create tasks or edit personal skills. [See the verified scope and limits](docs/release-v1.2.3.md)
 
 <a id="review-cycle"></a>
 
@@ -279,6 +294,6 @@ Use your own skill for daily work. When an exception comes up, check the propose
 
 **What happens if I switch devices, upgrade or uninstall?** Check the account, workspace, version and skills you can actually see. The public plugin and personal assets are maintained separately. Verify availability and isolation for your setup. Manage deletion of personal records separately.
 
-[Full guide and FAQ](docs/guide.en.md#faq) · [Download the stable release](https://github.com/devcodex-labs/experience-to-skill/releases/latest) · [Verified scope and limits](docs/release-v1.2.2.md) · [中文指南](docs/guide.zh-CN.md)
+[Full guide and FAQ](docs/guide.en.md#faq) · [Download the stable release](https://github.com/devcodex-labs/experience-to-skill/releases/latest) · [Verified scope and limits](docs/release-v1.2.3.md) · [中文指南](docs/guide.zh-CN.md)
 
 [↑ Back to contents](#contents)

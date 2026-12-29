@@ -24,7 +24,9 @@ Select the plugin and [paste the full prompt](../README.en.md#quick-start). The 
 
 ### See the inventory before you choose
 
-The first response is read-only. In the [fictional starter list](../README.en.md#quick-start), four of six items are actionable. One is already covered and one needs evidence. Several corrections can support one skill. Scan the reasons and expand any item for details.
+The first response is read-only. In the [fictional starter list](../README.en.md#quick-start), four of eight items are actionable. A standalone skill covers 05, evidence is missing for 06, 07 was removed and 08 solves the same problem as 02. These last four are for reference only. “Accept all” covers the first four. “Accept all eight” needs clarification.
+
+Check relevant standalone skills and skills inside plugins separately. If a previously created skill cannot be located, its status remains unverified. Removed or disabled skills stay unchanged. To explore recovery, ask about a specific skill and check what would change.
 
 | What you want | Reply | What happens |
 |---|---|---|
@@ -40,7 +42,7 @@ Long lists keep stable numbers across batches. “Show me all remaining items”
 
 **After confirmation**, look for the actual storage location, audience, outcome per skill, task status, time zone, next run and pause instructions. Explicitly confirmed work needs no further decision unless the scope or facts change. Resolve only missing details and honor required native approvals. Check for an existing task first. Avoid duplicates and never resume paused tasks by implication.
 
-**Where can I find my skill?** Use the verified link in the response. If it opens the parent plugin, look for the named skill inside. Without a link, open a new chat in the same account and workspace, type `@`, select your personal plugin and ask for the skill by name. If you see only a saved note or discovery is pending, check what was saved before trying to create anything again.
+**Where can I find my skill?** For a standalone skill, look up its exact name in your current account’s skill list. Use the verified link in the response. If it opens the parent plugin, look for the named skill inside. Without a link, open a new chat in the same account and workspace, type `@`, select your personal plugin and ask for the skill by name. If you see only a saved note or discovery is pending, check what was saved before trying to create anything again.
 
 **Check the outcome.** Look for the saved rule and its location, the skill name and change, and the task’s status, time zone and next run. An incomplete step should have a reason. Without a verified status, activation is unconfirmed. Agree to regular notifications only if you want them. Keep global settings unchanged.
 
@@ -75,8 +77,8 @@ If progress is uncertain, check the previous coverage report. A task’s last ru
 
 **Choose your material first.** The starter allows a review of all accessible chats clearly identifiable as past work and requests private saves and a real daily task only after confirmation. For an isolated run of the exact prompt, use a regular environment containing only fictional work records where you can clean up test assets. On a personal account you can use the [read-only exercise](#first-example) or narrow the source to a supplied fictional case before sending. A narrower run verifies only those permissions.
 
-1. **Check the version.** In a fresh regular chat, type `@` and select `experience-to-skill`. Check for `1.2.2`. Skip installation if updated. If the version is hidden, inspect the existing plugin details instead of inferring it from the answer.
-2. **Inspect the list.** Identify an older record from last month and recent work, ideally covering four distinct practices. Send the [starter prompt](../README.en.md#quick-start) once. Check coverage, gaps, lower-ranked entries, grouped evidence and existing skills. Expect no saves, skill changes, task changes or upfront request for future editing rights.
+1. **Check the version.** In a fresh regular chat, type `@` and select `experience-to-skill`. Check for `1.2.3`. Skip installation if updated. If the version is hidden, inspect the existing plugin details instead of inferring it from the answer.
+2. **Inspect the list.** Identify an older record from last month and recent work, ideally covering four distinct practices. Send the [starter prompt](../README.en.md#quick-start) once. Check coverage, gaps, lower-ranked entries, grouped evidence and existing skills. Match each choice to its count and IDs. Check that neither includes removed, inactive or unverified items. Expect no saves, skill changes, task changes or upfront request for future editing rights.
 3. **Pick a subset.** Ask for details using a real item number. Verify that nothing changed. Check the target, audience, proposed changes and schedule. Confirm just some visible items. Read back the selected results, check that other items stayed unchanged and verify that covered skills were not duplicated. Opening automatic improvement settings alone grants no edit.
 4. **Try new work in another chat.** Without selecting a plugin, ask “Check these minutes. Purchasing was approved. No owner was assigned. Someone suggested delivery on Monday. What’s settled?” Check the activity record. Then explicitly select the personal skill with a different example. Expect an approved purchase, an unknown owner and a tentative date. Leave automatic matching unverified without invocation evidence.
 5. **Check the task.** Inspect the name, source, time zone, next run and active status. Ask “Check that there is only one review for this purpose. Don’t create or run anything.” After the first run check coverage and its actual result. The schedule alone cannot prove execution. Record any source or notification restriction that prevents activation.
@@ -106,7 +108,7 @@ Align audiences, periods and order definitions. Check other explanations. Daily 
 
 ### Downloads and verification
 
-**Already on 1.2.2?** [Check your setup](#manual-check) and skip the older installer. v1.2.2 is undergoing manual acceptance. The public download is [v1.1.2](https://github.com/devcodex-labs/experience-to-skill/releases/tag/v1.1.2). The files below belong to that version. See the [latest stable release](https://github.com/devcodex-labs/experience-to-skill/releases/latest) for updates.
+**Already on 1.2.3?** [Check your setup](#manual-check) and skip the older installer. v1.2.3 is undergoing manual acceptance. The public download is [v1.1.2](https://github.com/devcodex-labs/experience-to-skill/releases/tag/v1.1.2). The files below belong to that version. See the [latest stable release](https://github.com/devcodex-labs/experience-to-skill/releases/latest) for updates.
 
 | Use | File |
 |---|---|
@@ -118,7 +120,7 @@ Use a trusted local tool to compute the plugin ZIP’s SHA-256. Alternatively, s
 
 The v1.1.2 plugin ZIP has SHA-256 `b9cfd812fb8064675c410a61da6a772e0c91e516f82c80daa4d615cb4b6fb90f`.
 
-If you received `experience-to-skill-1.2.2.zip` separately, verify its SHA-256 against `328fe7da9d2f4d369e058e892d9314ff256d939ac23e63ead62a64d3bd878211`.
+If you received `experience-to-skill-1.2.3.zip` separately, verify its SHA-256 against `f2ec44e6c3550a437e29f4db609ec12dc146931b1f14aaa03f55085f8926932c`.
 
 <a id="chatgpt-import"></a>
 
@@ -454,7 +456,7 @@ A pause controls future runs. Check submitted actions separately. Compare the cu
 
 **Will I need a server or pay extra?** You don’t need your own server. The code uses the [MIT License](../LICENSE). Account access, usage limits and charges depend on the host.
 
-**What has been verified?** Prior isolated tests demonstrated read-only extraction from supplied fictional material and one scheduled counterexample edit. Long-term unattended use, actual withdrawal during a run, automatic silence and device delivery still need separate evidence. Import and upgrade access can vary by account. [See the current release scope](release-v1.2.2.md).
+**What has been verified?** Prior isolated tests demonstrated read-only extraction from supplied fictional material and one scheduled counterexample edit. Long-term unattended use, actual withdrawal during a run, automatic silence and device delivery still need separate evidence. Import and upgrade access can vary by account. [See the current release scope](release-v1.2.3.md).
 
 <a id="phrases"></a>
 
