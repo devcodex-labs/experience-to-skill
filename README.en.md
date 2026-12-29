@@ -22,13 +22,13 @@ Open a new regular [ChatGPT](https://chatgpt.com/) chat, type `@` and select `ex
 
 [Latest stable release](https://github.com/devcodex-labs/experience-to-skill/releases/latest) · [Choose a ZIP](docs/guide.en.md#download) · [Check the full workflow](docs/guide.en.md#manual-check) · [Codex CLI installation](docs/guide.en.md#codex-install)
 
-This page describes **v1.2.3**. Check your installed version. The release page identifies the public download. [See the v1.2.3 acceptance status](tests/release-v1.2.3.md).
+This page describes **v1.2.4**. Check your installed version. The release page identifies the public download. [See the v1.2.4 acceptance status](tests/release-v1.2.4.md).
 
 <a id="quick-start"></a>
 
 ## Copy this prompt to see which skills your work could become
 
-**Select the plugin and send the whole block.** Start with a list of candidates. Choose all, just the recommendations, individual items or more details. Nothing is saved, edited or scheduled before you confirm.
+**Select the plugin and send the full prompt. The first reply is an inventory.** Confirm your choices to save the selected items and schedule daily reviews. This also authorizes future private saves, new skills and updates. For suggestions only, replace the paragraph starting “I authorize” with “Keep daily reviews read-only. Suggest changes without saving lessons or creating or editing skills.”
 
 ```text
 Use Experience to Skill to review my work now.
@@ -40,7 +40,8 @@ Show counts and IDs for all selectable items and for recommendations, then let m
 After I confirm, save only the selected lessons privately. Create or improve the selected personal skills as needed and tell me how to use them.
 
 After I confirm, create a daily task at 23:00 local time to review new work chats, corrections and gaps in the same scope until I pause or cancel it.
-Notify me only of new findings, decisions I need to make or new problems. Tell me whether the task is active.
+I authorize this task for that period to work only in my confirmed private skill library. Automatically save supported new lessons privately, automatically create skills for distinct unmet needs and automatically update existing skills when corrections or additions are justified, without per-item approval. Prefer reuse. Leave unselected items alone. Do not delete or share. Hold only items with unclear evidence, missing permission or a decision for me. Read back each change.
+Notify me only of new findings, material corrections, decisions I need to make or new problems. Read back the task and tell me whether the task is active, what it can do automatically and when it will run next. Check for an existing review first. Do not duplicate it or change prior permissions without approval.
 ```
 
 ### Choose the practices you want to keep
@@ -65,7 +66,7 @@ This fictional first reply identifies eight possibilities. Earlier conversations
 | 07 | Shift checks | Confirmed removed. Restoring or recreating it requires a separate decision. |
 | 08 | Export row count | Grouped under 02. Both cases detect missing rows, so propose one change. |
 
-In this example, the selected lessons and skills go into your private “Work methods” plugin. After confirmation, reviews run daily at 23:00 local time until paused or cancelled. Look for your own destination and schedule in the actual reply.
+In this example, selected items go into your private “Work methods” plugin. After confirmation, the daily 23:00 local review can save lessons and create or improve skills there until you pause, cancel or withdraw permission. Check the actual library, proposed changes and continuing permission before choosing.
 
 Reply **“Accept all”** (01–04), **“Recommended only”** (01 and 02) or **“Confirm 01 and 03.”** “Show me the change to 02” and “Skip for now” leave everything unchanged. Check the destination, proposed changes and schedule before you choose. To get the skills without a schedule, add “Don’t set up daily reviews.”
 
@@ -73,7 +74,7 @@ Reply **“Accept all”** (01–04), **“Recommended only”** (01 and 02) or 
 
 **What should I get?** For 01 and 03, look for where the two lessons were saved, which skills are ready and whether daily reviews are active. Open the link or look up “Minutes review.” Next time, ask “Check these minutes. What have we decided?” A saved note alone cannot confirm skill creation.
 
-**Will reviews change my skills automatically?** By default, they find changes and suggest improvements. You can [set up automatic improvements](#auto-improve) separately.
+**Will I need to approve edits tomorrow?** Once you confirm the full request above, routine changes within scope can proceed. An update saying “example added” needs no reply. Conflicting rules may still need your decision. Native access and approval requirements still apply. [Change a read-only task](#review-cycle)
 
 **How far back does it go?** Last year’s corrections count too. Larger reviews can proceed in batches. Check what was covered and what’s missing. A partial search can’t establish full coverage. [Already reviewed just the last few days?](docs/guide.en.md#resume-history)
 
@@ -93,7 +94,7 @@ For a single case, say “Use only this conversation. Extract a lesson without s
 | Keep collecting, saving or editing unattended | Limited experiments. Each run needs verifiable access, permission, revocation checks and relevant processing history. A one-time grant ends after that use. |
 | Stay quiet when nothing changes or deliver alerts to a device | Limited experiments. A visible report cannot prove device delivery. |
 
-Installation does not scan your chats, create tasks or edit personal skills. [See the verified scope and limits](docs/release-v1.2.3.md)
+Installation does not scan your chats, create tasks or edit personal skills. [See the verified scope and limits](docs/release-v1.2.4.md)
 
 <a id="review-cycle"></a>
 
@@ -101,27 +102,28 @@ Installation does not scan your chats, create tasks or edit personal skills. [Se
 
 After you confirm your selection, the [starter prompt](#quick-start) requests daily reviews at 23:00 local time. You can change the time. **Once the task is active, you don’t need to repeat the prompt.** Each review checks new work, corrections and gaps left by earlier reviews. It skips verified work that hasn’t changed. Reviews continue until you pause or cancel the task. An earlier permission expiry stops the affected work.
 
-**Is it active?** Look for a name, active status, time zone and next run. Pause it in Scheduled or say “Pause the daily work review you just created. Keep my skills.” A proposal alone does not establish activation.
+**Is it active?** Check the name, status, time zone and next run. Inspect the saved instructions for automatic private saves, new skills and updates. If every edit still needs approval, automatic maintenance is not configured. Check actual changes after the first run. Pause it in Scheduled or say “Pause my daily review. Keep my skills.”
 
 **Will it see tomorrow’s work?** Scheduled runs may have less access. If necessary, choose an accessible [corrections log](docs/guide.en.md#weekly-log). If quiet runs cannot be guaranteed, decide whether to accept regular task notifications. Today's review and authorized saves can continue. Choose a [reminder](docs/guide.en.md#weekly) only if that's what you want.
 
 ### How do I keep an existing skill useful?
 
-Once you have a “Minutes review” skill and a review task, you can say the following.
+**Already have a read-only task?** Upgrading preserves existing permissions. To change that task, select it and send this request.
 
-> Update the review task we just discussed to check my “Minutes review” skill too. Keep the same source, timing, end conditions and notifications. Separate changes in facts from changes needed in the rules. Suggest the smallest edit and a counterexample. Wait for my approval before editing the skill.
+> Update only this daily review. Keep the sources, timing, term and notifications. For the existing term I authorize automatic private saves, new skills and minimal updates in my confirmed private library without per-item approval. Never delete or share. Hold only affected items on conflict or missing permission. Check each write. Read back the settings. Do not create or run another task.
 
 | What the review finds | What to do |
 |---|---|
 | A proposal has since been approved | Revise the conclusion about this event. Keep the original evidence. The rule still works. |
 | Two records disagree on the meeting date | Keep “this Friday” until the meeting date is confirmed. Leave a rule that already covers this case alone. |
-| AI repeatedly reads “proposed for approval” as “approved” | Check whether the right skill actually ran. If the rule is sound but lacks an example, suggest one and test it against an actual approval. |
+| AI repeatedly reads “proposed for approval” as “approved” | Check which rule ran. For an authorized, verified gap, add an example and test both a proposal and an approval. |
+| A reusable contract review method emerges | Check existing skills. If it fills a distinct gap and permission covers it, create and verify a new skill in the same private library. |
 
 <a id="auto-improve"></a>
 
 ### When will a skill change?
 
-If “Minutes review” turns “purchase proposed for approval” into “purchase approved,” the review first checks why. If the rule is at fault, it might suggest “purchase pending approval.” When a decision is needed, you can reply in plain language.
+For suggestions only or changes outside the grant, compare how “Minutes review” would classify a purchase proposed for approval. If the old rule reports an approval, consider the correction to “pending approval” before choosing.
 
 - **Save this improvement.** The new rule stays in the skill for future use. Other changes need separate permission.
 - **Keep the current skill.** Leave it unchanged. Active independent reviews continue.
@@ -131,7 +133,7 @@ To explore setup yourself, send this request.
 
 > Help me set up automatic improvements for my personal skills. Use an actual skill to show what needs approval each time, when you can add examples and when you can apply changes I approved in advance. Explain the scope and expiry. Wait for my approval before enabling anything.
 
-[Compare the three options with examples](docs/guide.en.md#permissions). Long-term unattended editing remains a limited experiment.
+[Compare permissions with examples](docs/guide.en.md#permissions). Long-term unattended editing remains a limited experiment.
 
 ### Can I allow one new example?
 
@@ -226,7 +228,9 @@ flowchart TD
     E --> G["Activate the authorized review"]
     F --> H["Apply it to new work"]
     H -->|An exception| B
-    G -->|New evidence and corrections| B
+    G -->|New evidence and corrections| J["Check overlap, evidence and permissions"]
+    J -->|Material change in scope| F
+    J -->|Conflict| K["Ask only for the decision needed"]
 ```
 
 Review checks three kinds of overlap. Have you recorded this event before? Have you captured the same lesson? Does a skill already do this job? Preserve corrections to old events. Leave duplicate checks open when history is incomplete. Ask what evidence would overturn a conclusion before you adopt it.
@@ -294,6 +298,6 @@ Use your own skill for daily work. When an exception comes up, check the propose
 
 **What happens if I switch devices, upgrade or uninstall?** Check the account, workspace, version and skills you can actually see. The public plugin and personal assets are maintained separately. Verify availability and isolation for your setup. Manage deletion of personal records separately.
 
-[Full guide and FAQ](docs/guide.en.md#faq) · [Download the stable release](https://github.com/devcodex-labs/experience-to-skill/releases/latest) · [Verified scope and limits](docs/release-v1.2.3.md) · [中文指南](docs/guide.zh-CN.md)
+[Full guide and FAQ](docs/guide.en.md#faq) · [Download the stable release](https://github.com/devcodex-labs/experience-to-skill/releases/latest) · [Verified scope and limits](docs/release-v1.2.4.md) · [中文指南](docs/guide.zh-CN.md)
 
 [↑ Back to contents](#contents)

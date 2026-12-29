@@ -36,8 +36,21 @@ def check_request(prompt, zh):
         _, found, remaining = remaining.partition(step)
         if not found:
             raise ValueError("Selection must precede delivery and scheduling")
-    if re.search(r"自动修[改订]|自动改技能|automatic edits|automatically edit", prompt, re.I):
-        raise ValueError("Upfront permission request in the starter prompt")
+    # The initial selection and the recurring grant have distinct scopes.
+    required = (("我授权这条任务", "本次确认的本人私有技能库", "自动私有保存", "自动新增",
+                 "自动更新", "无须逐项确认", "不处理本次未选项", "不删除、不共享",
+                 "只暂停相关项", "写入后读回复核", "请读回任务", "不重复创建")
+                if zh else ("i authorize this task", "only in my confirmed private skill library",
+                            "automatically save", "automatically create", "automatically update",
+                            "without per-item approval", "leave unselected items alone",
+                            "do not delete or share", "hold only items", "read back each change",
+                            "read back the task", "do not duplicate"))
+    for phrase in required:
+        if phrase not in remaining:
+            raise ValueError("Incomplete continuing grant: " + phrase)
+    if re.search(r"是否允许自动修改|每次等我确认|仅提出建议|只读复盘|permission for future automatic edits|"
+                 r"wait for approval every time|read.only review|ask before each edit", prompt, re.I):
+        raise ValueError("Contradictory permission in the starter prompt")
     if re.search(r"(?:最近|近|过去)\s*[\d一二三四五六七八九十百]+\s*(?:天|周|个月|年)|"
                  r"\b(?:last|past)\s+(?:\d+|seven|thirty)\s+(?:days|weeks|months|years)\b",
                  prompt, re.I):
@@ -63,6 +76,45 @@ class StarterTests(unittest.TestCase):
                     check_request(prompt[:at] + prompt[at + len(guard):], zh)
             with self.assertRaises(ValueError):
                 check_request(prompt.replace(all_items, "top 3"), zh)
+
+    def test_schedule_and_notifications_do_not_replace_the_grant(self):
+        for zh, file, required, conflict in (
+            (True, "README.md", ("我授权这条任务", "自动私有保存", "自动新增", "自动更新",
+                                 "无须逐项确认", "不删除、不共享", "请读回任务"), "每次等我确认"),
+            (False, "README.en.md", ("I authorize this task", "Automatically save",
+                                     "automatically create", "automatically update",
+                                     "without per-item approval", "Do not delete or share",
+                                     "Read back the task"), "Ask before each edit"),
+        ):
+            prompt = starter((ROOT / file).read_text())
+            grant, = [line for line in prompt.splitlines() if line.startswith(required[0])]
+            for altered in [prompt.replace(grant, ""), prompt + "\n" + conflict,
+                            grant + "\n" + prompt.replace(grant, "")] + [
+                                prompt.replace(term, "") for term in required]:
+                with self.subTest(file=file, change=altered), self.assertRaises(ValueError):
+                    check_request(altered, zh)
+
+    def test_continuing_authority_is_scoped_and_read_back(self):
+        for file, clauses in (
+            ("automation.md", ("Never upgrade a read-only task", "update the exact task in place",
+                               "missing operation, wrong target, inactive task",
+                               "conflicting requirement to wait for every edit fails",
+                               "never claim automatic maintenance is enabled",
+                               "create new child skills and minimally update existing ones",
+                               "without per-item confirmation", "unselected items out of scope",
+                               "Save evidence alone", "No new plugin", "No material change means unchanged",
+                               "Stop on changed instructions", "Never repeat the write")),
+            ("contract.md", ("Selection alone covers only this batch",
+                             "Notification preferences alone grant no edits")),
+            ("personal-assets.md", ("continuing maintenance or counterexample grant",)),
+        ):
+            source = (REF / file).read_text()
+            for clause in clauses:
+                with self.subTest(file=file, clause=clause):
+                    self.assertIn(clause, source)
+        rules = (REF / "automation.md").read_text()
+        self.assertNotIn("Show newly discovered skills for selection", rules)
+        self.assertNotIn("Save only a separately approved delta", rules)
 
     def test_full_inventory_and_selectable_subset_in_both_examples(self):
         # Verify the actual example rows and choices, not just their presence on the page.
@@ -159,7 +211,7 @@ class StarterTests(unittest.TestCase):
 
     def test_review_rules_live_in_the_skill(self):
         expected = {
-            REF.parent / "SKILL.md": ("Never ask about hypothetical future edits", "Review and suggest by default"),
+            REF.parent / "SKILL.md": ("Never ask about hypothetical future edits", "Review and suggest by default only for effects without a grant"),
             REF / "experience.md": ("no date cutoff", "in batches", "verified coverage",
                                     "skip unchanged records", "fill earlier gaps", "without permission"),
             REF / "contract.md": ("Reuse what works", "same example before and after",
@@ -209,7 +261,7 @@ class StarterTests(unittest.TestCase):
 
     def test_first_use_links(self):
         for name in ["README.md", "README.en.md", "docs/guide.zh-CN.md", "docs/guide.en.md",
-                     "docs/start-v1.2.3.md", "docs/release-v1.2.3.md"]:
+                     "docs/start-v1.2.4.md", "docs/release-v1.2.4.md"]:
             src = ROOT / name
             for target in re.findall(r"\]\(([^()]+)\)", src.read_text(encoding="utf8")):
                 prefix = "https://github.com/devcodex-labs/experience-to-skill/blob/main/"

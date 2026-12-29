@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.2.4
+
+- Fix the daily review starter in both languages. After the first selection, the full request explicitly authorizes private saves, new skills and minimal updates in the confirmed library.
+- Check the actual task instructions for missing or conflicting permissions. Keep existing read-only tasks and narrower grants unchanged unless explicitly revised.
+- Separate notifications from decisions. See [usage and limits](docs/release-v1.2.4.md) and [verification](tests/release-v1.2.4.md).
+
 ## v1.2.3
 
 - Check standalone and plugin skills separately. Keep covered, grouped, removed, inactive and unverified entries outside all selection options. Show counts and IDs for eligible actions. Restoring a specific removed skill requires its own decision.

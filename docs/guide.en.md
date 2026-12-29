@@ -30,7 +30,7 @@ Check relevant standalone skills and skills inside plugins separately. If a prev
 
 | What you want | Reply | What happens |
 |---|---|---|
-| All actionable items | Accept all | Process the disclosed items 01–04 only. Later discoveries stay out. |
+| All actionable items | Accept all | Only 01–04 in this batch. Later discoveries follow the explicit daily permissions. |
 | Recommended items | Recommended only | Create 01 and apply the described improvement to 02. |
 | Pick your own | Confirm 01 and 03. No daily task. | Work only on these two. Leave tasks alone. |
 | Inspect first | Show me the change to 02 | See the evidence, exception and expected difference without a write. |
@@ -44,7 +44,7 @@ Long lists keep stable numbers across batches. “Show me all remaining items”
 
 **Where can I find my skill?** For a standalone skill, look up its exact name in your current account’s skill list. Use the verified link in the response. If it opens the parent plugin, look for the named skill inside. Without a link, open a new chat in the same account and workspace, type `@`, select your personal plugin and ask for the skill by name. If you see only a saved note or discovery is pending, check what was saved before trying to create anything again.
 
-**Check the outcome.** Look for the saved rule and its location, the skill name and change, and the task’s status, time zone and next run. An incomplete step should have a reason. Without a verified status, activation is unconfirmed. Agree to regular notifications only if you want them. Keep global settings unchanged.
+**Check continuing permission.** The starter prompt asks the task to save new lessons privately and create or update skills when needed. Look for these effects and the library name before choosing. Upgrades preserve existing read-only tasks. [How to change one](../README.en.md#review-cycle)
 
 **No skills yet?** If needed, approve the private plugin name, its audience and its first useful skill together. Reuse a skill that already works. A save-only request without a safe destination leaves you copyable text and creates no empty plugin.
 
@@ -55,7 +55,8 @@ Long lists keep stable numbers across batches. “Show me all remaining items”
 | What happened next | Expected result |
 |---|---|
 | Friday is approved and the approval appears twice | Update the fact once. Keep the rule. |
-| An older rule misreads “proposed for approval” as approved | Propose changing the decision. Permission to add an example cannot change the rule. |
+| An older rule misreads “proposed for approval” as approved | With verified evidence and maintenance rights, fix the condition, read it back and test it. Example-only access cannot change a rule. |
+| A distinct method for checking contract renewals emerges | Check both kinds of skills. Create one in the authorized library if no method covers it. Hold uncertain matches. |
 | Only morning records are visible | Report the gap and keep the prior checkpoint. No all-day conclusion. |
 | A header was blue for one screenshot | Skip this one-off choice. |
 
@@ -77,11 +78,11 @@ If progress is uncertain, check the previous coverage report. A task’s last ru
 
 **Choose your material first.** The starter allows a review of all accessible chats clearly identifiable as past work and requests private saves and a real daily task only after confirmation. For an isolated run of the exact prompt, use a regular environment containing only fictional work records where you can clean up test assets. On a personal account you can use the [read-only exercise](#first-example) or narrow the source to a supplied fictional case before sending. A narrower run verifies only those permissions.
 
-1. **Check the version.** In a fresh regular chat, type `@` and select `experience-to-skill`. Check for `1.2.3`. Skip installation if updated. If the version is hidden, inspect the existing plugin details instead of inferring it from the answer.
-2. **Inspect the list.** Identify an older record from last month and recent work, ideally covering four distinct practices. Send the [starter prompt](../README.en.md#quick-start) once. Check coverage, gaps, lower-ranked entries, grouped evidence and existing skills. Match each choice to its count and IDs. Check that neither includes removed, inactive or unverified items. Expect no saves, skill changes, task changes or upfront request for future editing rights.
+1. **Check the version.** In a fresh regular chat, type `@` and select `experience-to-skill`. Check for `1.2.4`. Skip installation if updated. If the version is hidden, inspect the existing plugin details instead of inferring it from the answer.
+2. **Inspect the list.** Identify an older record from last month and recent work, ideally covering four distinct practices. Send the [starter prompt](../README.en.md#quick-start) once. Check coverage, gaps, lower-ranked entries, grouped evidence and existing skills. Match each choice to its count and IDs. Check that neither includes removed, inactive or unverified items. Expect no saves, skill changes, or task changes. Check that the library and continuing permissions are disclosed before choosing.
 3. **Pick a subset.** Ask for details using a real item number. Verify that nothing changed. Check the target, audience, proposed changes and schedule. Confirm just some visible items. Read back the selected results, check that other items stayed unchanged and verify that covered skills were not duplicated. Opening automatic improvement settings alone grants no edit.
 4. **Try new work in another chat.** Without selecting a plugin, ask “Check these minutes. Purchasing was approved. No owner was assigned. Someone suggested delivery on Monday. What’s settled?” Check the activity record. Then explicitly select the personal skill with a different example. Expect an approved purchase, an unknown owner and a tentative date. Leave automatic matching unverified without invocation evidence.
-5. **Check the task.** Inspect the name, source, time zone, next run and active status. Ask “Check that there is only one review for this purpose. Don’t create or run anything.” After the first run check coverage and its actual result. The schedule alone cannot prove execution. Record any source or notification restriction that prevents activation.
+5. **Check the task.** Inspect without running it. Verify a single matching task, library, sources, time zone, active status and next run. Check automatic saves, creation and updates individually. A conflicting demand for approval on every edit means setup is incomplete. After the first run, check actual coverage and read-back of any changes.
 6. **Finish testing.** If you want one run only, specify that limit before activation. Leave the task off if it cannot be enforced. After the run, [stop the task](#schedule-controls) and remove only the assets you made for the test. Preserve the main plugin, existing skills and unrelated tasks. Pausing keeps the task record.
 
 <a id="first-example"></a>
@@ -108,17 +109,17 @@ Align audiences, periods and order definitions. Check other explanations. Daily 
 
 ### Downloads and verification
 
-**Already on 1.2.3?** [Check your setup](#manual-check). The files below are for [v1.2.3](https://github.com/devcodex-labs/experience-to-skill/releases/tag/v1.2.3). This release has a one-time exception. Review [what remains unverified](release-v1.2.3.md) before enabling writes or scheduled reviews. See the [latest release](https://github.com/devcodex-labs/experience-to-skill/releases/latest) for updates.
+**Already on 1.2.4?** [Check your setup](#manual-check). The files below are for [v1.2.4](https://github.com/devcodex-labs/experience-to-skill/releases/tag/v1.2.4). Review [what remains unverified](release-v1.2.4.md) before enabling writes or scheduled reviews. See the [latest release](https://github.com/devcodex-labs/experience-to-skill/releases/latest) for updates.
 
 | Use | File |
 |---|---|
-| Supported ChatGPT private import | [experience-to-skill-1.2.3.zip](https://github.com/devcodex-labs/experience-to-skill/releases/download/v1.2.3/experience-to-skill-1.2.3.zip), kept zipped |
-| Check the plugin ZIP | [Matching SHA-256 file](https://github.com/devcodex-labs/experience-to-skill/releases/download/v1.2.3/experience-to-skill-1.2.3.zip.sha256) |
-| Codex CLI installation | [Source code (zip)](https://github.com/devcodex-labs/experience-to-skill/archive/refs/tags/v1.2.3.zip), extracted with hidden folders intact |
+| Supported ChatGPT private import | [experience-to-skill-1.2.4.zip](https://github.com/devcodex-labs/experience-to-skill/releases/download/v1.2.4/experience-to-skill-1.2.4.zip), kept zipped |
+| Check the plugin ZIP | [Matching SHA-256 file](https://github.com/devcodex-labs/experience-to-skill/releases/download/v1.2.4/experience-to-skill-1.2.4.zip.sha256) |
+| Codex CLI installation | [Source code (zip)](https://github.com/devcodex-labs/experience-to-skill/archive/refs/tags/v1.2.4.zip), extracted with hidden folders intact |
 
 Use a trusted local tool to compute the plugin ZIP’s SHA-256. Alternatively, supply only this public installer and ask “Compute the full 64-character SHA-256 of the attachment bytes without installing or uploading it to another service.” Treat an unavailable calculation as unverified. Stop if the value differs from the matching checksum.
 
-The v1.2.3 plugin ZIP has SHA-256 `f2ec44e6c3550a437e29f4db609ec12dc146931b1f14aaa03f55085f8926932c`.
+The v1.2.4 plugin ZIP has SHA-256 `b943e5de26b48af87982173c71d039c98999700e428532a178b5125a62b99831`.
 
 <a id="chatgpt-import"></a>
 
@@ -292,7 +293,7 @@ When reminded, supply your answers and ask for a method and a counterexample bas
 
 ### What should I authorize?
 
-**Daily reviews can run on their own.** You can request new findings each day and decide separately whether to save them or edit a skill. You don’t have to decide about future edits before there’s a specific change. You can accept just part of a proposal.
+**The starter prompt names three permissions together.** Once confirmed, daily reviews may save lessons, create skills and update existing ones in the same private library. A schedule or notification preference alone grants no writes. You may authorize just one operation.
 
 **Decide when you see a problem.** Suppose “Minutes review” turns “purchase proposed for approval” into “purchase approved.” The suggested rule would label the same purchase “pending approval.” When the edit needs your permission, you can choose either outcome.
 
@@ -302,15 +303,16 @@ When reminded, supply your answers and ask for a method and a counterexample bas
 
 ### What if I want automatic improvements?
 
-Say “Help me set up automatic improvements for Minutes review. Show me examples first.” You can explore the options without approving any change. If the skill is unavailable or the limits cannot be enforced, stick with suggestions.
+To narrow access, say “Switch my daily review to read-only suggestions. Stop saving lessons and editing skills. Verify the new settings.” Asking about options alone leaves your task unchanged.
 
 | What you can say | What happens next time |
 |---|---|
+| Automatically save, create and update (starter prompt) | Act on sufficient evidence and verify the result. Ask only about conflicts that need a decision. Continue independent authorized changes. |
 | Ask before editing | See the difference and approve it before an edit. If automatic changes were already enabled, check the updated task before relying on the change. |
 | Add examples automatically | Add a de-identified example where allowed when a correct rule lacks an example. The rule stays unchanged. |
 | Use only edits I approved | Choose one exact change you approved. Skip when nothing fits. No new wording. |
 
-Before enabling automatic edits, check the skill, allowed content, conditions, count, expiry and how to withdraw. Check the updated task for the active mode. Saving new lessons on future runs needs separate permission too.
+Check the private library, allowed operations, conditions, term and withdrawal route. One request may cover saving and editing explicitly. A change summary needs no further approval for work already done. Native approvals still apply.
 
 **What does “choose from edits I’ve approved in advance” mean?** Suppose the rules in “Minutes review” are correct. You want it to add an example if it makes a mistake. You’ve reviewed and approved these two possible additions.
 
@@ -358,7 +360,7 @@ Decide whether to switch an existing daily review to weekly. Pick an accessible 
 
 For quiet runs, replace the notification request with “Notify me only of new findings, decisions or new problems. Leave it off if unavailable.” Check coverage after the first run.
 
-**For automatic edits**, name one private skill, allowed content, count and expiry. Start with [one counterexample](#one-example). Weekly edits also require continuing checks of permission, remaining allowance, versions, withdrawal and recovery. If those checks fail, only offer suggestions from permitted inputs.
+**To change this weekly read-only task**, specify the library, allowed actions and term, then check the actual settings. You can authorize just [one counterexample](#one-example). Stop affected writes when authority, withdrawal or version checks fail.
 
 **Preview a bounded choice.** “Use only my specified export example. Compare leaving the method alone, checking occurrences per ID and checking snapshot consistency. Explain which option the evidence supports. Include a counterexample, affected version and recovery steps. Preview only. No scheduling or writes.” For activation, separately limit the source, target skill and version, exact allowed changes, action count, expiry and revocation route. New situations outside that scope remain proposals.
 
@@ -454,7 +456,7 @@ A pause controls future runs. Check submitted actions separately. Compare the cu
 
 **Will I need a server or pay extra?** You don’t need your own server. The code uses the [MIT License](../LICENSE). Account access, usage limits and charges depend on the host.
 
-**What has been verified?** Prior isolated tests demonstrated read-only extraction from supplied fictional material and one scheduled counterexample edit. Long-term unattended use, actual withdrawal during a run, automatic silence and device delivery still need separate evidence. Import and upgrade access can vary by account. [See the current release scope](release-v1.2.3.md).
+**What has been verified?** Prior isolated tests demonstrated read-only extraction from supplied fictional material and one scheduled counterexample edit. Long-term unattended use, actual withdrawal during a run, automatic silence and device delivery still need separate evidence. Import and upgrade access can vary by account. [See the current release scope](release-v1.2.4.md).
 
 <a id="phrases"></a>
 
