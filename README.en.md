@@ -10,7 +10,7 @@ Give the plugin that correction. It helps you turn it into a rule. **Record a de
 - **Reuse a method.** Select your own skill next time to apply the same criteria to new material.
 - **Keep improving.** Compare new cases with your method to separate corrected facts, missing rules and work already handled.
 
-[First steps](#start) · [Install or upgrade](docs/guide.en.md#download) · [Full guide](docs/guide.en.md) · [v1.1.1](https://github.com/devcodex-labs/experience-to-skill/releases/tag/v1.1.1) · [Latest stable release](https://github.com/devcodex-labs/experience-to-skill/releases/latest) · [中文](README.md)
+[First steps](#start) · [Install or upgrade](docs/guide.en.md#download) · [Weekly reviews](#review-cycle) · [Permissions](docs/guide.en.md#permissions) · [Full guide](docs/guide.en.md) · [v1.1.2](https://github.com/devcodex-labs/experience-to-skill/releases/tag/v1.1.2) · [Latest stable release](https://github.com/devcodex-labs/experience-to-skill/releases/latest) · [中文](README.md)
 
 **Try it now.** Select `experience-to-skill` in a regular chat and send this request. [Can't find the plugin?](docs/guide.en.md#chatgpt-import)
 
@@ -38,17 +38,20 @@ Check that the answer distinguishes a request, approval and receipt of money. A 
 | Extract a lesson | Get a rule, counterexample and checklist. Draft only by default. |
 | Create or update a personal skill | Check the target, change and permissions. Apply an authorized change where supported and verify the result. |
 | Detect duplicates and reuse skills | Compare accessible skills and processing records. Flag gaps for review. |
-| Have ChatGPT call skills and extract lessons on a schedule | One isolated native task reviewed fictional material supplied in the task. A personal skill checked the case and the management skill suggested a method. This was read-only. |
-| Keep collecting new material, save progress between runs or edit skills unattended | Limited experiments. A single read-only run cannot verify continuing access and writes. |
+| Extract lessons from a weekly corrections log | Choose a source the scheduled task can read. Ask for suggestions only. A native task has completed a read-only review of supplied fictional material. |
+| Let a task write a new example on its own | One independent scheduled run wrote a counterexample from fictional evidence, appended it to a designated private test skill, read it back and checked three cases. |
+| Keep collecting, saving or editing unattended | Limited experiments. Each run needs verifiable access, permission, revocation checks and relevant processing history. A one-time grant ends after that use. |
 | Stay quiet when nothing changes or deliver alerts to a device | Limited experiments. A visible report cannot prove device delivery. |
 
-Installation does not scan your chats, create tasks or edit personal skills. [See the verified scope and limits](docs/release-v1.1.1.md)
+Installation does not scan your chats, create tasks or edit personal skills. [See the verified scope and limits](docs/release-v1.1.2.md)
 
 <a id="review-cycle"></a>
 
 ## Scheduled reviews and skill updates
 
-If you keep fixing the same mistake, use a log you control to record the source wording, the error and the evidence for your correction. Record a case each day, look for patterns each week and test old and new examples each month. One recurring task can handle the weekly review.
+Record **why you corrected the answer**. For example, the draft said “purchase approved” but the minutes said “proposed for approval” and the vote had yet to take place. Keep the date, original wording, mistake and evidence together. Let ChatGPT look for patterns each week and check the method against new cases.
+
+**Start with a weekly report.** Look for new lessons, corrections to earlier records and gaps in skills you already use. If the task cannot read a log, start with a reminder and paste the material yourself.
 
 ### Preview first, then decide whether to enable it
 
@@ -72,7 +75,13 @@ If you already have a weekly task, update it in place.
 | Two records disagree on the meeting date | Keep “this Friday” until the meeting date is confirmed. Leave a rule that already covers this case alone. |
 | AI repeatedly reads “proposed for approval” as “approved” | Check whether the right skill actually ran. If the rule is sound but lacks an example, suggest one and test it against an actual approval. |
 
-**You decide what can change.** Saving lessons, applying approved edits and “Append counterexamples only” each need permission. The last option is a limited experiment. When the task cannot verify identity, continuing permission or revocation, protected reads and writes stop. If an explicit mute cannot be honored, leave the task off.
+### Can I allow one new example?
+
+Yes, within a specific grant. In a test, the rule required proof of a credit, yet a draft treated “refund approved, still processing” as money received. The task wrote a counterexample from the correction. The updated skill withheld confirmation for a pending refund, confirmed a matched credit and still recognized a rejected request.
+
+**Scheduling, saving lessons and editing a skill are separate choices.** [Check the permissions](docs/guide.en.md#permissions) and select “Append counterexamples only” for one run. This covers new examples under an existing correct rule. Ask for a proposed revision if the rule itself is wrong. If authority or withdrawal cannot be verified, protected access and edits stop.
+
+[Copy a one-time grant](docs/guide.en.md#one-example) · [Set up weekly suggestions](docs/guide.en.md#weekly-log) · [Inspect changes or withdraw](docs/guide.en.md#withdraw)
 
 [Daily, weekly and monthly setup](docs/guide.en.md#weekly) · [Worked revision](docs/guide.en.md#iteration) · [Pause or cancel](docs/guide.en.md#schedule-controls)
 
@@ -236,6 +245,6 @@ Use your own skill for daily work. When an exception comes up, check the propose
 
 **What happens if I switch devices, upgrade or uninstall?** Check the account, workspace, version and skills you can actually see. The public plugin and personal assets are maintained separately. Verify availability and isolation for your setup. Manage deletion of personal records separately.
 
-[Full guide and FAQ](docs/guide.en.md#faq) · [Download the stable release](https://github.com/devcodex-labs/experience-to-skill/releases/latest) · [Verified scope and limits](docs/release-v1.1.1.md) · [中文指南](docs/guide.zh-CN.md)
+[Full guide and FAQ](docs/guide.en.md#faq) · [Download the stable release](https://github.com/devcodex-labs/experience-to-skill/releases/latest) · [Verified scope and limits](docs/release-v1.1.2.md) · [中文指南](docs/guide.zh-CN.md)
 
 [↑ Back to contents](#contents)

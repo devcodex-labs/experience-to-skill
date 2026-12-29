@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.1.2
+
+- Use trusted native execution and account context for a scoped review. Preserve checks for expiry, revocation, limits and conflicts.
+- Check private personal edits against their actual audience. Keep unrelated files intact and verify only the intended change and necessary version bumps.
+- Document a real one-time background append in an isolated skill, with three checked outcomes. Add bilingual weekly review, permission and withdrawal examples. See the [release notes](docs/release-v1.1.2.md) for the limits of continuing access and delivery.
+
 ## v1.1.1
 
 - Keep descriptions and operating instructions in English, with 34 paired Chinese and English intent examples. Reply in the user's language.

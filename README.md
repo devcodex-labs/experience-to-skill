@@ -10,7 +10,7 @@
 - **复用方法**　下次选用自己的技能，让 AI 按同一标准检查新材料。
 - **持续改进**　定期对照新案例，区分事实更正、规则遗漏和已经处理过的内容。
 
-[第一次使用](#start) · [安装或升级](docs/guide.zh-CN.md#download) · [完整指南](docs/guide.zh-CN.md) · [v1.1.1](https://github.com/devcodex-labs/experience-to-skill/releases/tag/v1.1.1) · [最新稳定版](https://github.com/devcodex-labs/experience-to-skill/releases/latest) · [English](README.en.md)
+[第一次使用](#start) · [安装或升级](docs/guide.zh-CN.md#download) · [定时提炼](#review-cycle) · [怎样授权](docs/guide.zh-CN.md#permissions) · [完整指南](docs/guide.zh-CN.md) · [v1.1.2](https://github.com/devcodex-labs/experience-to-skill/releases/tag/v1.1.2) · [最新稳定版](https://github.com/devcodex-labs/experience-to-skill/releases/latest) · [English](README.en.md)
 
 **现在就能试。** 在普通聊天中选中 `experience-to-skill`，发送下面这句话。[找不到插件时看这里](docs/guide.zh-CN.md#chatgpt-import)。
 
@@ -38,17 +38,20 @@
 | 从工作材料中提炼经验 | 可直接生成规则、反例和检查清单，默认只出草稿 |
 | 创建或更新个人技能 | 先核对目标、改动和权限，获准后在支持的入口执行并核对结果 |
 | 查重并复用已有技能 | 依据能读取的技能和处理记录判断。查不全时标明待核实 |
-| 让 ChatGPT 定时调用技能、提炼经验 | 一次隔离的原生任务已用随任务提供的虚构材料完成只读复盘，先用个人技能核对，再由管理技能给出建议 |
-| 持续读取新材料、跨轮自动保存、无人值守修改技能 | 受限实验。一次只读运行无法验证持续访问和写入 |
+| 每周从纠错清单提炼经验 | 先指定后台能读的来源。可以只收建议，原生任务已用随任务提供的虚构材料完成过只读复盘 |
+| 让后台自己写一条新反例 | 已在一次独立定时任务中验证。它根据虚构纠错自行写出一条反例，补进指定的私有测试技能，保存后读回并用三个案例核对 |
+| 长期无人值守，持续读取、保存或修改 | 受限实验。每次都要能核实来源、授权、撤权和此前的处理记录。一次授权到期即止 |
 | 没有变化时静默、通知实际到达设备 | 受限实验。看到任务报告不能证明设备已收到通知 |
 
-安装后不会自动扫描聊天、创建任务或改写技能。[查看已验证范围与限制](docs/release-v1.1.1.md)
+安装后不会自动扫描聊天、创建任务或改写技能。[查看已验证范围与限制](docs/release-v1.1.2.md)
 
 <a id="review-cycle"></a>
 
 ## 定时自动提炼与持续迭代
 
-如果你经常纠正同一类错误，可以在一份自己控制的清单里记下原文、误判和更正依据。每天记一条，每周找规律，每月用新旧案例检查规则是否仍然适用。不必为三个步骤分别建任务。
+最值得记下的是**你为什么把这句话改了**。比如“拟批准采购”被写成“已经批准”，你查到表决还没开始。把原句、误判、更正依据和日期记在同一份清单里。每周让 ChatGPT 从中找出常犯的错误，下次再用新材料检查旧方法是否管用。
+
+**第一次建议只收周报。** 你会看到哪些内容是新的、哪些只需更正旧记录、哪些值得补进已有技能。没有可供后台读取的清单时，可以先设提醒，到时自己贴材料。
 
 ### 先预演，再决定是否启用
 
@@ -72,7 +75,13 @@
 | 两份会议日期记录冲突 | 暂时保留“本周五”，等日期核准后再换算。现有规则已覆盖时无需修改 |
 | 多次把“拟批准”写成“已批准” | 先核对当时是否调用了正确技能。规则正确但缺少例子时，建议补一条反例，再用“已批准”做对照测试 |
 
-**你决定能改什么。** 保存经验、按批准方案改技能和“仅追加反例”分别授权。最后一项属于受限实验。无法核实后台身份、授权或撤权时，不读取受保护的资料，不写入。明确要求静默且无法保证时不启用。
+### 能否授权它自己补一条例子？
+
+可以限定一次。测试中，原规则要求有到账凭证，AI 却把“退款已批准，仍在处理中”说成了“已到账”。后台根据纠错补了一条反例。再试时，处理中不能确认到账，已核对的到账凭证可以确认，申请被拒也不会报成到账。
+
+**设定时间、保存经验、修改技能是三项不同的决定。** [按教程核对授权范围](docs/guide.zh-CN.md#permissions)后，可只允许“仅追加反例”。它只能为正确的旧规则补例子。规则本身有错时，先看修改建议。平台无法核实本次授权或撤权状态时停止相应访问和写入。
+
+[复制一次授权示例](docs/guide.zh-CN.md#one-example) · [设置每周只收建议](docs/guide.zh-CN.md#weekly-log) · [查看改动或撤回授权](docs/guide.zh-CN.md#withdraw)
 
 [每天、每周和每月的设置](docs/guide.zh-CN.md#weekly) · [完整迭代案例](docs/guide.zh-CN.md#iteration) · [暂停或取消](docs/guide.zh-CN.md#schedule-controls)
 
@@ -236,6 +245,6 @@ flowchart TD
 
 **换设备、升级或卸载后怎么办？** 先核对账号、工作区、插件版本和实际可见的个人技能。公共插件和个人资产分开维护，跨设备和完整升级、卸载隔离仍需按实际入口核实。不要用卸载来删除个人经验。
 
-[完整使用指南与常见问题](docs/guide.zh-CN.md#faq) · [下载公开稳定版](https://github.com/devcodex-labs/experience-to-skill/releases/latest) · [已验证范围与限制](docs/release-v1.1.1.md) · [English guide](docs/guide.en.md)
+[完整使用指南与常见问题](docs/guide.zh-CN.md#faq) · [下载公开稳定版](https://github.com/devcodex-labs/experience-to-skill/releases/latest) · [已验证范围与限制](docs/release-v1.1.2.md) · [English guide](docs/guide.en.md)
 
 [↑ 返回目录](#contents)

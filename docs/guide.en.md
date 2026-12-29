@@ -2,7 +2,7 @@
 
 Try a fictional meeting first. See whether you can turn the reason for a correction into a rule you can use next time. If you use ChatGPT on the web, skip the terminal commands.
 
-[中文](guide.zh-CN.md) · [Introduction](../README.en.md) · [Choose a route](#start) · [Import](#chatgpt-import) · [Downloads](#download) · [Find a lesson](#discover) · [Create a skill](#personal-skill) · [How to ask](#intents) · [Scheduled reviews](#weekly) · [Improve a skill](#iteration) · [FAQ](#faq) · [34 request types](#phrases)
+[中文](guide.zh-CN.md) · [Introduction](../README.en.md) · [Choose a route](#start) · [Import](#chatgpt-import) · [Downloads](#download) · [Find a lesson](#discover) · [Create a skill](#personal-skill) · [How to ask](#intents) · [Scheduled reviews](#weekly) · [Permissions](#permissions) · [One example](#one-example) · [Improve a skill](#iteration) · [FAQ](#faq) · [34 request types](#phrases)
 
 <a id="start"></a>
 
@@ -36,19 +36,19 @@ Align audiences, periods and order definitions. Check other explanations. Daily 
 
 <a id="download"></a>
 
-### Download v1.1.1
+### Download v1.1.2
 
-Open the [v1.1.1 release](https://github.com/devcodex-labs/experience-to-skill/releases/tag/v1.1.1) or follow a direct link below. For newer versions, see the [latest stable release](https://github.com/devcodex-labs/experience-to-skill/releases/latest). Always match the installer and checksum versions.
+Open the [v1.1.2 release](https://github.com/devcodex-labs/experience-to-skill/releases/tag/v1.1.2) or follow a direct link below. For newer versions, see the [latest stable release](https://github.com/devcodex-labs/experience-to-skill/releases/latest). Always match the installer and checksum versions.
 
 | Use | File |
 |---|---|
-| Supported ChatGPT private import | [experience-to-skill-1.1.1.zip](https://github.com/devcodex-labs/experience-to-skill/releases/download/v1.1.1/experience-to-skill-1.1.1.zip), kept zipped |
-| Check the plugin ZIP | [Matching SHA-256 file](https://github.com/devcodex-labs/experience-to-skill/releases/download/v1.1.1/experience-to-skill-1.1.1.zip.sha256) |
-| Codex CLI installation | [Source code (zip)](https://github.com/devcodex-labs/experience-to-skill/archive/refs/tags/v1.1.1.zip), extracted with hidden folders intact |
+| Supported ChatGPT private import | [experience-to-skill-1.1.2.zip](https://github.com/devcodex-labs/experience-to-skill/releases/download/v1.1.2/experience-to-skill-1.1.2.zip), kept zipped |
+| Check the plugin ZIP | [Matching SHA-256 file](https://github.com/devcodex-labs/experience-to-skill/releases/download/v1.1.2/experience-to-skill-1.1.2.zip.sha256) |
+| Codex CLI installation | [Source code (zip)](https://github.com/devcodex-labs/experience-to-skill/archive/refs/tags/v1.1.2.zip), extracted with hidden folders intact |
 
 Use a trusted local tool to compute the plugin ZIP’s SHA-256. Alternatively, supply only this public installer and ask “Compute the full 64-character SHA-256 of the attachment bytes without installing or uploading it to another service.” Treat an unavailable calculation as unverified. Stop if the value differs from the matching checksum.
 
-The v1.1.1 plugin ZIP has SHA-256 `ba08751a53f7993eb5dc2bd9a085e1a64388afd1534842281124fee84a702562`.
+The v1.1.2 plugin ZIP has SHA-256 `b9cfd812fb8064675c410a61da6a772e0c91e516f82c80daa4d615cb4b6fb90f`.
 
 <a id="chatgpt-import"></a>
 
@@ -73,7 +73,7 @@ codex plugin add experience-to-skill@devcodex-labs
 codex plugin list --marketplace devcodex-labs
 ```
 
-The first list can show `experience-to-skill` as `not installed`. After installing, look for `installed, enabled` and the version of your source, here `1.1.1`. If that version is already installed and enabled, skip reinstalling. To uninstall, run `codex plugin remove experience-to-skill@devcodex-labs`. These commands install into Codex. Keep the source folder you registered. To try it, start a new Codex session where model access is available, select the skill from the plugin and send the [meeting example](#first-example). Check ChatGPT access separately.
+The first list can show `experience-to-skill` as `not installed`. After installing, look for `installed, enabled` and the version of your source, here `1.1.2`. If that version is already installed and enabled, skip reinstalling. To uninstall, run `codex plugin remove experience-to-skill@devcodex-labs`. These commands install into Codex. Keep the source folder you registered. To try it, start a new Codex session where model access is available, select the skill from the plugin and send the [meeting example](#first-example). Check ChatGPT access separately.
 
 <a id="discover"></a>
 
@@ -196,7 +196,7 @@ This conversation is fictional. Base your own practice on evidence. If the same 
 
 Try a suggestion using the material you provide now. A reminder only asks you for notes. Long-running unattended operation, automatic silence and notification delivery are limited experiments. Leave the affected task off if continuing authority, revocation or notification preferences cannot be honored.
 
-
+[Choose a schedule](#cadence) · [Set up weekly suggestions](#weekly-log) · [Add one example](#one-example) · [Review next week’s changes](#iteration) · [Pause and withdraw](#withdraw)
 [Choose a schedule](#cadence) · [Turn findings into a proposed change](#iteration) · [Manage the task](#schedule-controls)
 
 | Mode | Who supplies the material? | When to use it |
@@ -225,11 +225,44 @@ Use the same review each time. If the task starts at 5:57 pm and records are ava
 
 After checking the details, if reminders are supported, say “Create only the reminder we just reviewed. Read back its name, time zone, next occurrence and status.” When reminded, paste your three answers and ask “Use only these notes to draft one lesson with a counterexample and a test. Don’t save it.” If reminders are unavailable, use the same prompt manually.
 
-### Option B · Follow one corrections log with one weekly task
+<a id="permissions"></a>
+
+### What should I authorize?
+
+Select Experience to Skill in a regular chat. If you only want a weekly report, use the first row. Ask to see the scope before agreeing. Complete any required approval in the native interface. Pasting a prompt cannot give the task access to a file.
+
+| Goal | Permission needed | What to check |
+|---|---|---|
+| Get scheduled suggestions | Read the named source and permitted history for the agreed window, on the agreed schedule, with your notification choice | Check coverage and gaps. Your personal skill version should stay the same. |
+| Remember which cases were handled | Name a private destination, what may be saved and for how long | Check the saved result. Otherwise keep the agreed record yourself and provide it next time. |
+| Apply an edit I reviewed | Approve the exact change once against one version | Stop and compare again if the version changes. |
+| Let the task write a new example | Choose “Append counterexamples only” once for one section in one existing private skill | Check the added line and both versions. Decisions, triggers and other content stay the same. |
+
+<a id="one-example"></a>
+
+### Option B · Let a scheduled task write one counterexample
+
+**Try this fictional correction first.** A support skill required proof of a credit. When used, it described “refund approved, bank still processing” as “money received”. The bank still showed the transfer as pending. Copy that example with this request.
+
+> Use only the fictional correction above. Decide whether the rule is wrong or a useful example is missing. Suggest one line and three checks. Do not access private material, create a task or save anything.
+
+**Set the scope with your own verified case.** [Create and test a personal skill](#personal-skill) first if needed. Replace the brackets and choose a future time with a time zone. Check read access to just this source and target.
+
+> Preview a single native task for [date, time and zone]. Use only [de-identified correction and allowed relevant history] to check the existing [skill] in my private personal plugin [name]. For this preview I allow reading just this source and target. Show the account, schedule, source window, actual file, version, applicable rule, example boundaries, expiry [time], withdrawal route and recovery point. Check whether the task can observe withdrawal during execution, enforce one write and read it back. A native result notification is fine. Do not schedule or write yet.
+
+**Send this only after verifying the scope.** When the host confirms the current task, account and authority, you do not need to find a run number. If approval is required at execution, the edit must wait for it.
+
+> Create and schedule the verified task for one run only. I authorize “Append counterexamples only”. Require evidence that the rule was used, the result was wrong, the correction is reliable and the existing rule already gives the right answer. Verify relevant history and skip equivalent examples. You may write at most one new, de-identified plain-text line at the end of the named section in your own words. Allow only necessary version bumps. Keep rules, triggers and other content unchanged. Save no separate lesson. Recheck authority, version and difference immediately before writing. Read back the saved change and report it with the three checks. Stop on unclear permission or history. If there is a conflict or uncertain outcome, inspect only. Do not retry or run again.
+
+**What would success look like?** One isolated native background run wrote a new example. The resulting skill withheld confirmation for a pending refund, confirmed a matched credit and still withheld confirmation for a rejected request. An existing equivalent should leave the version unchanged. A flawed rule calls for a proposed revision. This grant covers no future weekly edits.
+
+<a id="weekly-log"></a>
+
+### Option C · Follow one corrections log with one weekly task
 
 **Limited experiment.** Long-running unattended operation, automatic silence and device delivery still need full verification. You can preview this flow first. Actual operation depends on actual access to new records, verified execution identity and permission, and support for your notification choices. Never assume access to project attachments or all chats.
 
-1. **Choose a source and preview.** Specify a minutes corrections log accessible to the background run. Include a stable ID, date, mistake, evidence and correction for each item. Suggestions require no write permission or phone receipt.
+1. **Choose a source and preview.** Specify a minutes corrections log the task can access. Include a stable ID, date, mistake, evidence and correction. For example, “M17, Tuesday, incorrectly marked purchase approved, proposal awaiting a vote, corrected to pending.” Name your actual file and agree on an end date and time zone. Suggestions require no write permission or phone receipt.
 
    > Preview a Friday 6 pm Shanghai time review of my specified minutes log. Cover last Friday at 6 pm through this Friday just before 6 pm, plus authorized corrections received this week for older records. Show available evidence, gaps and proposed improvements. Suggest only. Do not schedule, save or edit.
 
@@ -239,9 +272,9 @@ After checking the details, if reminders are supported, say “Create only the r
 
 3. **Activate only after checking.** Fill in the actual source, expiry and any target needed for your chosen action. Send the following only if the selected mode works and you want activation. Choose “Suggestions only” for advice. An explicit mute applies even to errors.
 
-   > Activate the weekly review with the scope and expiry we verified, in “Suggestions only” mode. Notify only for valuable findings or a first important exception. Keep repeats and unchanged results quiet. Check any matching task first and avoid duplicates. Do not activate if these terms cannot be met. Read back the settings and next run.
+> Use a native ChatGPT task every Friday at 6 pm Shanghai time to extract lessons with Experience to Skill from the source, window and expiry we verified. Suggestions only. Save no separate record and do not edit skills. Native result notifications are fine. Check for an existing task first to avoid duplicates. Leave it off if any condition cannot be met. Read back the actual settings and next run.
 
-   With a separate verified grant, replace “Suggestions only” with “Append counterexamples only within the verified scope”. Stop for required host approval.
+For quiet weeks, replace the notification preference with “Notify only for valuable new findings or a first important exception. Keep repeats and unchanged results quiet. Leave it off if that cannot be honored.” Weekly edits need a separate check of continuing permission, total allowance, permitted versions, overlapping runs, history, withdrawal and expiry. Only then replace both sentences “Suggestions only. Save no separate record and do not edit skills.” with “Append counterexamples only within the verified continuing grant. Save no separate record.” Keep suggestions only if anything is unclear. A single-use grant cannot carry over.
 
 4. **Check the first and later results.** If “proposed for approval” became “approved”, consider adding the missing example only when the existing rule is correct. After an authorized append, check the version and difference, then retest the mistake, “approved” and an old case. A repeat needs no edit. A later approval changes that event alone. Propose corrections to flawed rules. Keep old reports with their own runs. Flag unavailable records.
 5. **Stop when needed.** Pause the native task and check in-flight work. Expired, revoked or uncertain permission stops affected access, use, disclosure and pending writes. Completed edits are not automatically undone.
@@ -314,6 +347,14 @@ Use the task name and verified ID to identify one target. Resolve duplicate name
 - **Pause or resume** — “Pause only this task. Check for a next run and any run already in progress.” Check active runs separately. Verify permission and every activation condition again before resuming.
 - **Cancel** — “Explain what I’ll keep if I cancel this task and whether I can restore it. Don’t act yet.” After approval, cancel only that task and verify the schedule. Preserve lessons and skills.
 
+<a id="withdraw"></a>
+
+**Want to stop edits and keep weekly suggestions?** Pause that task in the native task details and withdraw write access where you granted it. You can also ask for a check.
+
+> I withdraw permission for this task to edit personal skills. Keep it paused. Check for ongoing runs or submitted edits and identify confirmed and unknown results. Preserve existing content. Do not roll back or run again. Show proposed settings for suggestions only before resuming.
+
+A pause controls future runs. Check submitted actions separately. Compare the current version with the recovery point before separately authorizing a restore. To stop access to a source, also remove access or sharing at that source.
+
 <a id="faq"></a>
 
 ## 9. Common questions
@@ -330,7 +371,7 @@ Use the task name and verified ID to identify one target. Resolve duplicate name
 
 **Will I need a server or pay extra?** You don’t need your own server. The code uses the [MIT License](../LICENSE). Account access, usage limits and charges depend on the host.
 
-**What’s been verified?** One native ChatGPT task used supplied fictional minutes and a correction to reuse a personal skill and produce a read-only suggestion. It neither accessed real history nor changed skills. Earlier controlled web examples demonstrated review drafts, use of a synthetic personal skill in a separate chat, and saving and reading back a draft in a private destination. Full import and upgrade paths need verification for each account. [See the v1.1.1 release scope](release-v1.1.1.md)
+**What’s been verified?** Separate native tasks demonstrated read-only extraction from supplied fictional material and one independent scheduled run that wrote, saved and read back a new counterexample in an isolated private skill. Long-running unattended use, actual withdrawal during a run, automatic silence and device delivery still need separate evidence. Import and upgrade access can vary by account. [See the v1.1.2 release scope](release-v1.1.2.md)
 
 <a id="phrases"></a>
 

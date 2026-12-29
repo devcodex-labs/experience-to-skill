@@ -16,7 +16,7 @@ SKILL = Path("skills/experience-to-skill/SKILL.md")
 REFERENCE_NAMES = {"contract", "experience", "personal-assets", "automation", "verification"}
 REFERENCES = {SKILL.parent / f"references/{name}.md" for name in REFERENCE_NAMES}
 PLUGIN_FILES = {Path("plugin.json"), SKILL, *REFERENCES}
-ARCHIVE = os.environ.get("ETS_RELEASE_ZIP")
+ARCHIVE = os.environ.get("ETS_RELEASE_ZIP") or os.environ.get("ETS_CANDIDATE_ZIP")
 SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
 ID_COUNTS = {"F": 16, "I": 34, "A": 38, "R": 11, "C": 14, "O": 8, "E": 18,
              "R5-": 9, "J": 9, "BIL": 2, "G": 8}
@@ -100,7 +100,7 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(set(manifest), {"$schema", "name", "version", "description", "author"})
         self.assertEqual(manifest["$schema"], SCHEMA)
         self.assertEqual(manifest["name"], SKILL.parent.name)
-        self.assertEqual(manifest["version"], "1.1.1")
+        self.assertEqual(manifest["version"], "1.1.2")
         self.assertIsInstance(manifest["description"], str)
         self.assertTrue(manifest["description"].strip())
         self.assertEqual(manifest["author"]["name"], "DevCodeX")
@@ -128,7 +128,7 @@ class PackageTests(unittest.TestCase):
 
     def test_archive_inventory_integrity_and_source_bytes(self):
         if ARCHIVE is None:
-            self.skipTest("Source-only checks. Set ETS_RELEASE_ZIP to verify a release ZIP.")
+            self.skipTest("Source-only checks. Set ETS_CANDIDATE_ZIP or ETS_RELEASE_ZIP to compare package bytes.")
         with ZipFile(ARCHIVE) as archive:
             self.assertIsNone(archive.testzip())
             names = archive.namelist()

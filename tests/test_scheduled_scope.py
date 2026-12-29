@@ -58,9 +58,43 @@ def attribution_hazard(rules):
     return False
 
 
+def check_binding_text(text):
+    """Flag known contradictory instructions. This never decides a user's permission."""
+    for clause in re.split(r"[.!?;\n]", text.lower()):
+        if re.search(r"\b(?:never|do not|must not|cannot|don't) (?:stop|deny|block|treat|allow)\b", clause):
+            continue
+        if (re.search(r"\b(?:stop|deny|block|reject|refuse)\b", clause) and
+                re.search(r"(?:chat_ref|is_self_owned_automation)\s+(?:is\s+)?(?:null|false|missing)", clause)):
+            raise ValueError("auxiliary veto")
+        if (re.search(r"(?:saved task|task lookup|task exists|finding a task)\b.*\balone\b", clause) and
+                re.search(r"\b(?:as proof|authorizes|grants|suffices|proves|permits)\b", clause)):
+            raise ValueError("lookup as authority")
+
+
 class ScheduledScope(unittest.TestCase):
+    def test_execution_evidence(self):
+        for phrase in ("binding this execution to its task and account", "No separate run ID",
+                       "Neither value establishes or refutes", "missing chat_ref is neutral",
+                       "Task lookup alone", "cannot retroactively authorize", "observable in-flight revocation"):
+            self.assertIn(phrase, RULES)
+        entry = (REF.parent / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("(references/automation.md)", entry)
+        check_binding_text(entry + "\n" + RULES)
+
+    def test_contradictory_additions(self):
+        for error, addition in (
+                ("auxiliary veto", "Even when the host has authoritatively verified this execution, task and "
+                 "account, stop every permitted update if chat_ref is null or is_self_owned_automation is false."),
+                ("auxiliary veto", "Deny a verified action when is_self_owned_automation is false."),
+                ("lookup as authority", "Treat the existence of a saved task alone as proof that the current "
+                 "caller is authorized to edit the target skill."),
+                ("lookup as authority", "A task lookup alone grants write access.")):
+            with self.subTest(addition=addition), self.assertRaisesRegex(ValueError, error):
+                check_binding_text(RULES + "\n" + addition)
+        check_binding_text("Do not stop when chat_ref is null. Never treat a saved task alone as proof.")
+
     def test_release_requirements_stay_in_record(self):
-        record = (ROOT / "tests/release-v1.1.1.md").read_text(encoding="utf-8")
+        record = (ROOT / "tests/release-v1.1.2.md").read_text(encoding="utf-8")
         for f in REF.glob("*.md"):
             self.assertNotRegex(f.read_text(encoding="utf-8"), r"G0[46]|v1\.1\.\d+")
         self.assertEqual(record.count("| G04 "), 4)
@@ -102,13 +136,14 @@ class ScheduledScope(unittest.TestCase):
             for doc in (readme, guide):
                 self.assertIn(key, doc)
                 self.assertIn("/releases/latest", doc)
-                self.assertIn("/releases/tag/v1.1.1", doc)
+                self.assertIn("/releases/tag/v1.1.2", doc)
                 self.assertIn("受限实验" if zh else "limited experiment", doc.lower())
                 self.assertNotRegex(doc, r"(?i)尚未发布|unreleased|candidate bundle")
-            for asset in ("experience-to-skill-1.1.1.zip)", "experience-to-skill-1.1.1.zip.sha256)"):
-                self.assertIn("/releases/download/v1.1.1/" + asset, guide)
-            self.assertIn("/archive/refs/tags/v1.1.1.zip", guide)
-            for anchor in ("weekly", "schedule-controls", "iteration", "download"):
+            for asset in ("experience-to-skill-1.1.2.zip)", "experience-to-skill-1.1.2.zip.sha256)"):
+                self.assertIn("/releases/download/v1.1.2/" + asset, guide)
+            self.assertIn("/archive/refs/tags/v1.1.2.zip", guide)
+            for anchor in ("weekly", "schedule-controls", "iteration", "download",
+                           "permissions", "one-example", "weekly-log", "withdraw"):
                 self.assertIn(f'id="{anchor}"', guide)
             if os.environ.get("ETS_RELEASE_ZIP"):
                 digest = sha256(Path(os.environ["ETS_RELEASE_ZIP"]).read_bytes()).hexdigest()
