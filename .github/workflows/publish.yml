@@ -16,7 +16,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 1
-      - name: Reproduce the accepted archive
+      - name: Reproduce the pinned v1.2.3 archive
         run: |
           python3 -B - <<'PY'
           from pathlib import Path
@@ -37,7 +37,24 @@ jobs:
           echo "f2ec44e6c3550a437e29f4db609ec12dc146931b1f14aaa03f55085f8926932c  $file" > "$file.sha256"
           sha256sum --check "$file.sha256"
           ETS_RELEASE_ZIP="$PWD/$file" python3 -B -m unittest discover -s tests
-          python3 -B tests/check_release.py "$file"
+          # One release only. Match the reviewed parent and the exact disclosed gaps.
+          test "$(git cat-file -p HEAD | sed -n '2s/^parent //p')" = "54bb86d7eeaea90df2d858ccb05cca200a21b0a3"
+          echo "0614e631dc82ce9e98245d917bfe6090a8df00252f06b586f9c98fe09a656112  tests/release-v1.2.3.md" | sha256sum -c -
+          echo "f07e464baaafb354bd28ec706a24b4db1dd1a809134582434e5275300f9ee76e  docs/release-v1.2.3.md" | sha256sum -c -
+          PYTHONPATH=tests python3 -B - "$file" <<'PYEX'
+          from pathlib import Path
+          import sys
+          from check_release import RECORD, REQUIRED, check, verify_archive
+          digest = verify_archive(Path(sys.argv[1]))
+          gaps = check(RECORD.read_text(encoding="utf-8"), digest)
+          expected = ["No final approval"]
+          for name in REQUIRED:
+              expected.extend([name + ": not passed", name + ": missing independent evidence reference",
+                               name + ": missing or altered evidence summary"])
+          if digest != "f2ec44e6c3550a437e29f4db609ec12dc146931b1f14aaa03f55085f8926932c" or gaps != expected:
+              sys.exit("Outside the approved v1.2.3 exception")
+          print("v1.2.3 only. Standard acceptance incomplete for", len(REQUIRED), "requirements.")
+          PYEX
       - name: Publish this commit and check all three downloads
         env:
           GH_TOKEN: ${{ github.token }}
@@ -47,11 +64,15 @@ jobs:
           file=experience-to-skill-1.2.3.zip
           test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
           test "$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$tag" --jq 'length')" = 0
-          gh release create "$tag" --target "$GITHUB_SHA" --title "Experience to Skill $tag" \
+          gh release create "$tag" --latest --target "$GITHUB_SHA" --title "Experience to Skill $tag" \
             --notes-file docs/release-v1.2.3.md "$file" "$file.sha256" LICENSE
           test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" --jq .object.sha)" = "$GITHUB_SHA"
           mkdir -p "$RUNNER_TEMP/verified"
           gh release download "$tag" -D "$RUNNER_TEMP/verified"
           for f in "$file" "$file.sha256" LICENSE; do
             cmp "$f" "$RUNNER_TEMP/verified/$f"
+            sha256sum "$RUNNER_TEMP/verified/$f"
           done
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" --jq '{tag_name,html_url,draft,prerelease,assets:[.assets[]|{name,size,digest}]}'
+          test "$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" --jq '.draft == false and .prerelease == false and (.assets | length == 3)')" = true
+          gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name

@@ -108,19 +108,17 @@
 
 ### 安装包与校验
 
-**已升级到 1.2.3 的用户**直接[开始验证](#manual-check)，不要导入旧版。v1.2.3 目前处于手动验收阶段，公开下载仍为 [v1.1.2](https://github.com/devcodex-labs/experience-to-skill/releases/tag/v1.1.2)。安装稳定版请使用下表对应文件，更新版本请查[最新稳定版](https://github.com/devcodex-labs/experience-to-skill/releases/latest)。
+**已安装 1.2.3？** 直接[检查使用效果](#manual-check)。下表对应 [v1.2.3](https://github.com/devcodex-labs/experience-to-skill/releases/tag/v1.2.3)。本版按一次性例外发布，启用写入和定时复盘前请查看[尚未验证的范围](release-v1.2.3.md)。更新版本请查[最新稳定版](https://github.com/devcodex-labs/experience-to-skill/releases/latest)。
 
 | 使用方式 | 需要的文件 |
 |---|---|
-| ChatGPT 支持私有导入 | [experience-to-skill-1.1.2.zip](https://github.com/devcodex-labs/experience-to-skill/releases/download/v1.1.2/experience-to-skill-1.1.2.zip)，保持压缩 |
-| 校验插件包 | [同名 SHA-256 文件](https://github.com/devcodex-labs/experience-to-skill/releases/download/v1.1.2/experience-to-skill-1.1.2.zip.sha256) |
-| Codex CLI 安装 | [Source code (zip)](https://github.com/devcodex-labs/experience-to-skill/archive/refs/tags/v1.1.2.zip)，解压源码并保留隐藏目录 |
+| ChatGPT 支持私有导入 | [experience-to-skill-1.2.3.zip](https://github.com/devcodex-labs/experience-to-skill/releases/download/v1.2.3/experience-to-skill-1.2.3.zip)，保持压缩 |
+| 校验插件包 | [同名 SHA-256 文件](https://github.com/devcodex-labs/experience-to-skill/releases/download/v1.2.3/experience-to-skill-1.2.3.zip.sha256) |
+| Codex CLI 安装 | [Source code (zip)](https://github.com/devcodex-labs/experience-to-skill/archive/refs/tags/v1.2.3.zip)，解压源码并保留隐藏目录 |
 
 用可信的本地工具计算插件 ZIP 的 SHA-256。也可以只提供这个公开安装包，请助手“只计算附件实际字节的 SHA-256，给完整 64 位结果，不上传到其他服务、不安装”。无法计算就保留待核实。结果与同版校验文件不一致时停止安装。
 
-v1.1.2 插件 ZIP 的 SHA-256 为 `b9cfd812fb8064675c410a61da6a772e0c91e516f82c80daa4d615cb4b6fb90f`。
-
-单独收到 `experience-to-skill-1.2.3.zip` 时，请核对它的 SHA-256 为 `f2ec44e6c3550a437e29f4db609ec12dc146931b1f14aaa03f55085f8926932c`。
+v1.2.3 插件 ZIP 的 SHA-256 为 `f2ec44e6c3550a437e29f4db609ec12dc146931b1f14aaa03f55085f8926932c`。
 
 <a id="chatgpt-import"></a>
 

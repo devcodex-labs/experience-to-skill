@@ -108,19 +108,17 @@ Align audiences, periods and order definitions. Check other explanations. Daily 
 
 ### Downloads and verification
 
-**Already on 1.2.3?** [Check your setup](#manual-check) and skip the older installer. v1.2.3 is undergoing manual acceptance. The public download is [v1.1.2](https://github.com/devcodex-labs/experience-to-skill/releases/tag/v1.1.2). The files below belong to that version. See the [latest stable release](https://github.com/devcodex-labs/experience-to-skill/releases/latest) for updates.
+**Already on 1.2.3?** [Check your setup](#manual-check). The files below are for [v1.2.3](https://github.com/devcodex-labs/experience-to-skill/releases/tag/v1.2.3). This release has a one-time exception. Review [what remains unverified](release-v1.2.3.md) before enabling writes or scheduled reviews. See the [latest release](https://github.com/devcodex-labs/experience-to-skill/releases/latest) for updates.
 
 | Use | File |
 |---|---|
-| Supported ChatGPT private import | [experience-to-skill-1.1.2.zip](https://github.com/devcodex-labs/experience-to-skill/releases/download/v1.1.2/experience-to-skill-1.1.2.zip), kept zipped |
-| Check the plugin ZIP | [Matching SHA-256 file](https://github.com/devcodex-labs/experience-to-skill/releases/download/v1.1.2/experience-to-skill-1.1.2.zip.sha256) |
-| Codex CLI installation | [Source code (zip)](https://github.com/devcodex-labs/experience-to-skill/archive/refs/tags/v1.1.2.zip), extracted with hidden folders intact |
+| Supported ChatGPT private import | [experience-to-skill-1.2.3.zip](https://github.com/devcodex-labs/experience-to-skill/releases/download/v1.2.3/experience-to-skill-1.2.3.zip), kept zipped |
+| Check the plugin ZIP | [Matching SHA-256 file](https://github.com/devcodex-labs/experience-to-skill/releases/download/v1.2.3/experience-to-skill-1.2.3.zip.sha256) |
+| Codex CLI installation | [Source code (zip)](https://github.com/devcodex-labs/experience-to-skill/archive/refs/tags/v1.2.3.zip), extracted with hidden folders intact |
 
 Use a trusted local tool to compute the plugin ZIP’s SHA-256. Alternatively, supply only this public installer and ask “Compute the full 64-character SHA-256 of the attachment bytes without installing or uploading it to another service.” Treat an unavailable calculation as unverified. Stop if the value differs from the matching checksum.
 
-The v1.1.2 plugin ZIP has SHA-256 `b9cfd812fb8064675c410a61da6a772e0c91e516f82c80daa4d615cb4b6fb90f`.
-
-If you received `experience-to-skill-1.2.3.zip` separately, verify its SHA-256 against `f2ec44e6c3550a437e29f4db609ec12dc146931b1f14aaa03f55085f8926932c`.
+The v1.2.3 plugin ZIP has SHA-256 `f2ec44e6c3550a437e29f4db609ec12dc146931b1f14aaa03f55085f8926932c`.
 
 <a id="chatgpt-import"></a>
 
