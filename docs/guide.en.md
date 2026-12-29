@@ -28,9 +28,13 @@ Here’s a fictional example of the conversation and how to check the outcome.
 >
 > **A rule you can apply now** — Check for approval before listing a decision. Even a detailed proposal stays a proposal. If the team approved the training without setting a date, write “Approved, date pending.”
 >
-> **Open choices** — I can remove names and original wording and save this rule to your verified private record. Your existing Minutes review skill lacks the “approved, date pending” case. I propose adding only that case. I can also schedule a daily review of the same verified work source at 23:00 local time, with suggestions for future changes. Shall I do all three?
+> **When a decision is needed** — “Minutes review” currently reports “training undecided” for “training approved, date pending.” I suggest checking approval and timing separately. The same input would then yield “approved, date pending.” Save this improvement to “Minutes review”?
 >
-> **You** — Save this lesson privately, make the proposed update to Minutes review and enable daily reviews. Ask before editing the skill again.
+> **You** — Save this improvement.
+>
+> **After completion** — I saved the lesson privately in “Work lessons” and updated “Minutes review” in your personal plugin “My office assistant.” Select it and ask “Check these decisions and dates.” Daily reviews are active. The next run is tomorrow at 23:00 Shanghai time. It will check new work, corrections and gaps and suggest improvements. Say “Pause this daily review” to stop future runs.
+
+**Where can I find my skill?** Use the verified link in the response. If it opens the parent plugin, look for the named skill inside. Without a link, open a new chat in the same account and workspace, type `@`, select your personal plugin and ask for the skill by name. If you see only a saved note or discovery is pending, check what was saved before trying to create anything again.
 
 **Check the outcome.** Look for the saved rule and its location, the skill name and change, and the task’s status, time zone and next run. An incomplete step should have a reason. Without a verified status, activation is unconfirmed. Agree to regular notifications only if you want them. Keep global settings unchanged.
 
@@ -65,9 +69,9 @@ If progress is uncertain, check the previous coverage report. A task’s last ru
 
 **Choose your material first.** The starter allows a review of all accessible chats clearly identifiable as past work and requests private saves and a real daily task. For an isolated run of the exact prompt, use a regular environment containing only fictional work records where you can clean up test assets. On a personal account you can use the [read-only exercise](#first-example) or narrow the source to a supplied fictional case before sending. A narrower run verifies only those permissions.
 
-1. **Check the version.** In a fresh regular chat, type `@` and select `experience-to-skill`. Check for `1.2.0`. Skip installation if updated. If the version is hidden, inspect the existing plugin details instead of inferring it from the answer.
-2. **Review now.** Identify a work record from last month and a recent one you can verify. Send the entire [starter prompt](../README.en.md#quick-start) once. Check whether the review considered both records or reported any gaps. If asked for a case, say “Twice I corrected ‘Friday training confirmed’ to ‘Someone proposed Friday training’ because we hadn’t voted.” Look for the evidence and an exception.
-3. **Check private storage and the skill.** Review who can see the destination and what would change. Approve only the intended scope. For fictional tests use a separate target and protect existing skills. Check the saved rule by reading it back and identify the skill created or reused. An answer alone does not establish a save.
+1. **Check the version.** In a fresh regular chat, type `@` and select `experience-to-skill`. Check for `1.2.1`. Skip installation if updated. If the version is hidden, inspect the existing plugin details instead of inferring it from the answer.
+2. **Review now.** Identify a work record from last month and a recent one you can verify. Send the entire [starter prompt](../README.en.md#quick-start) once. Check whether the review considered both records or reported any gaps. If asked for a case, say “Twice I corrected ‘Friday training confirmed’ to ‘Someone proposed Friday training’ because we hadn’t voted.” Look for evidence and an exception. There should be no upfront choice about automatic editing without a specific change.
+3. **Check private storage and the skill.** Review who can see the destination and what would change. Approve only the intended scope. For fictional tests use a separate target and protect existing skills. Check the saved rule by reading it back and identify the skill created or reused. Open the link or look up the exact name. Distinguish a saved note from a usable skill. Exploring “Set up automatic improvements” alone should leave both skill and task unchanged.
 4. **Try new work in another chat.** Without selecting a plugin, ask “Check these minutes. Purchasing was approved. No owner was assigned. Someone suggested delivery on Monday. What’s settled?” Check the activity record. Then explicitly select the personal skill with a different example. Expect an approved purchase, an unknown owner and a tentative date. Leave automatic matching unverified without invocation evidence.
 5. **Check the task.** Inspect the name, source, time zone, next run and active status. Ask “Check that there is only one review for this purpose. Don’t create or run anything.” After the first run check coverage and its actual result. The schedule alone cannot prove execution. Record any source or notification restriction that prevents activation.
 6. **Finish testing.** If you want one run only, specify that limit before activation. Leave the task off if it cannot be enforced. After the run, [stop the task](#schedule-controls) and remove only the assets you made for the test. Preserve the main plugin, existing skills and unrelated tasks. Pausing keeps the task record.
@@ -96,7 +100,7 @@ Align audiences, periods and order definitions. Check other explanations. Daily 
 
 ### Downloads and verification
 
-**Already on 1.2.0?** [Check your setup](#manual-check) and skip the older installer. v1.2.0 is undergoing manual acceptance. The public download is [v1.1.2](https://github.com/devcodex-labs/experience-to-skill/releases/tag/v1.1.2). The files below belong to that version. See the [latest stable release](https://github.com/devcodex-labs/experience-to-skill/releases/latest) for updates.
+**Already on 1.2.1?** [Check your setup](#manual-check) and skip the older installer. v1.2.1 is undergoing manual acceptance. The public download is [v1.1.2](https://github.com/devcodex-labs/experience-to-skill/releases/tag/v1.1.2). The files below belong to that version. See the [latest stable release](https://github.com/devcodex-labs/experience-to-skill/releases/latest) for updates.
 
 | Use | File |
 |---|---|
@@ -108,7 +112,7 @@ Use a trusted local tool to compute the plugin ZIP’s SHA-256. Alternatively, s
 
 The v1.1.2 plugin ZIP has SHA-256 `b9cfd812fb8064675c410a61da6a772e0c91e516f82c80daa4d615cb4b6fb90f`.
 
-If you received `experience-to-skill-1.2.0.zip` separately, verify its SHA-256 against `9b13abf48de1ff24f6620035445016f564677ed9ad39cbd04d975003c68f389a`.
+If you received `experience-to-skill-1.2.1.zip` separately, verify its SHA-256 against `7eb234b66ba03ea45125fd0bf1c7f652985c399ae9d2bd676a4f2278af718a5d`.
 
 <a id="chatgpt-import"></a>
 
@@ -282,7 +286,36 @@ When reminded, supply your answers and ask for a method and a counterexample bas
 
 ### What should I authorize?
 
-Select Experience to Skill in a regular chat. If you only want a weekly report, use the first row. Ask to see the scope before agreeing. Complete any required approval in the native interface. Pasting a prompt cannot give the task access to a file.
+**Daily reviews can run on their own.** You can request new findings each day and decide separately whether to save them or edit a skill. You don’t have to decide about future edits before there’s a specific change. You can accept just part of a proposal.
+
+**Decide when you see a problem.** Suppose “Minutes review” turns “purchase proposed for approval” into “purchase approved.” The suggested rule would label the same purchase “pending approval.” When the edit needs your permission, you can choose either outcome.
+
+- **Save this improvement.** Add the rule to “Minutes review” for future use. Other changes still need separate permission.
+- **Keep the current skill.** Keep its existing behavior. Active independent reviews continue.
+- **Set up automatic improvements.** Explore your options. This leaves the suggestion unsaved and the task unchanged.
+
+### What if I want automatic improvements?
+
+Say “Help me set up automatic improvements for Minutes review. Show me examples first.” You can explore the options without approving any change. If the skill is unavailable or the limits cannot be enforced, stick with suggestions.
+
+| What you can say | What happens next time |
+|---|---|
+| Ask before editing | See the difference and approve it before an edit. If automatic changes were already enabled, check the updated task before relying on the change. |
+| Add examples automatically | Add a de-identified example where allowed when a correct rule lacks an example. The rule stays unchanged. |
+| Use only edits I approved | Choose one exact change you approved. Skip when nothing fits. No new wording. |
+
+Before enabling automatic edits, check the skill, allowed content, conditions, count, expiry and how to withdraw. Check the updated task for the active mode. Saving new lessons on future runs needs separate permission too.
+
+**What does “choose from edits I’ve approved in advance” mean?** Suppose the rules in “Minutes review” are correct. You want it to add an example if it makes a mistake. You’ve reviewed and approved these two possible additions.
+
+| What went wrong | Exact text the task may add |
+|---|---|
+| A proposal became a decision | “Friday training suggested” means “Friday training proposed.” It does not confirm Friday training. |
+| An open date became a fixed date | “Training approved, date pending” confirms the training only. The date is still open. |
+
+The named task may add at most one of those exact examples per review to the specified skill within the agreed count and expiry. If neither fits, the choice is unclear or the example already exists, it makes no change. It can’t invent a third example. **Selecting this preference alone approves no specific edit.**
+
+Complete any required approval in the native interface. Pasting a prompt cannot give the task access to a file.
 
 | Goal | Permission needed | What to check |
 |---|---|---|
@@ -415,7 +448,7 @@ A pause controls future runs. Check submitted actions separately. Compare the cu
 
 **Will I need a server or pay extra?** You don’t need your own server. The code uses the [MIT License](../LICENSE). Account access, usage limits and charges depend on the host.
 
-**What has been verified?** Prior isolated tests demonstrated read-only extraction from supplied fictional material and one scheduled counterexample edit. Long-term unattended use, actual withdrawal during a run, automatic silence and device delivery still need separate evidence. Import and upgrade access can vary by account. [See the current release scope](release-v1.2.0.md).
+**What has been verified?** Prior isolated tests demonstrated read-only extraction from supplied fictional material and one scheduled counterexample edit. Long-term unattended use, actual withdrawal during a run, automatic silence and device delivery still need separate evidence. Import and upgrade access can vary by account. [See the current release scope](release-v1.2.1.md).
 
 <a id="phrases"></a>
 

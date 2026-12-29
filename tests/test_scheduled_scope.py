@@ -94,7 +94,7 @@ class ScheduledScope(unittest.TestCase):
         check_binding_text("Do not stop when chat_ref is null. Never treat a saved task alone as proof.")
 
     def test_release_requirements_stay_in_record(self):
-        record = (ROOT / "tests/release-v1.2.0.md").read_text(encoding="utf-8")
+        record = (ROOT / "tests/release-v1.2.1.md").read_text(encoding="utf-8")
         for f in REF.glob("*.md"):
             self.assertNotRegex(f.read_text(encoding="utf-8"), r"G0[46]|v1\.\d+\.\d+")
         self.assertEqual(record.count("| G04 "), 4)
@@ -130,9 +130,9 @@ class ScheduledScope(unittest.TestCase):
             self.assertTrue(attribution_hazard(RULES + "\n" + bad))
 
     def test_bilingual_navigation_and_opt_in(self):
-        record = (ROOT / "tests/release-v1.2.0.md").read_text(encoding="utf-8")
+        record = (ROOT / "tests/release-v1.2.1.md").read_text(encoding="utf-8")
         pending = "Decision: PENDING" in record.splitlines()
-        download = "1.1.2" if pending else "1.2.0"
+        download = "1.1.2" if pending else "1.2.1"
         for zh, lang, key in [(True, "zh-CN", "仅追加反例"), (False, "en", "Append counterexamples only")]:
             readme = (ROOT / ("README.md" if zh else "README.en.md")).read_text(encoding="utf-8")
             guide = (ROOT / f"docs/guide.{lang}.md").read_text(encoding="utf-8")
@@ -149,8 +149,8 @@ class ScheduledScope(unittest.TestCase):
             self.assertIn(f"/archive/refs/tags/v{download}.zip", guide)
             if pending:
                 for doc in (readme, guide):
-                    self.assertNotIn("/releases/tag/v1.2.0", doc)
-                    self.assertNotIn("/releases/download/v1.2.0/", doc)
+                    self.assertNotIn("/releases/tag/v1.2.1", doc)
+                    self.assertNotIn("/releases/download/v1.2.1/", doc)
                 self.assertIn("b9cfd812fb8064675c410a61da6a772e0c91e516f82c80daa4d615cb4b6fb90f", guide)
             for anchor in ("weekly", "schedule-controls", "iteration", "download",
                            "permissions", "one-example", "weekly-log", "withdraw"):

@@ -36,6 +36,14 @@ For an independently authorized preview, use only fictional input supplied in th
 
 ## Skill changes by explicit grant only
 
+When the user requests automatic improvements or selects setup, use the actual skill and a concrete example. Describe the permitted results in plain language.
+
+- **Ask before editing** keeps reviews running and offers proposals. No new edit permission. Changing an existing task's permissions requires a verified task update.
+- **Add examples automatically** can write a new example of an approved rule, never change the rule. Apply the "Append counterexamples only" limits below.
+- **Use only edits I approved** can choose one exact approved change or skip it. Show the actual alternatives and when each applies. No new wording.
+
+Setup alone grants no write. If there is no verified target or no safe way to enforce a mode, give suggestions and explain the gap. For a requested automatic mode, confirm only unresolved details of the target, allowed changes, conditions, count, expiry and withdrawal together. Verify any task change before saying it is active. Preserve the existing grant unless the user changes it. Future lesson storage is separate.
+
 An exact, one-time approval covers only the reviewed difference at its approved baseline. It permits no new wording or later run. For delegated selection or a newly worded example require enforceable limits and observable in-flight revocation. If either is unavailable, propose only from permitted inputs. For a single append, check this run's grant and remaining allowance. No proof of future renewal, multi-day operation or device delivery is needed. Recurring edits separately require continuing authority over sources, expiry, revocation, concurrency and verified cross-run state. Never carry a grant across an unrelated edit or change of target.
 
 A reviewed plan may offer a finite set of approved alternatives, including doing nothing. For delegated selection bind the task, account, source, window, one existing private skill, exact release, path and insertion, evidence criteria, tested alternatives, transition count, expiry, notification policy and recovery. Choose at most one matching amendment per review, explain the choice and defer ambiguity. Never invent a variant, switch modes or targets, expand access, change triggers, add code, share, delete or create under delegated selection. Keep one-off approvals separate from continuing access.

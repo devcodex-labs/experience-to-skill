@@ -100,7 +100,7 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(set(manifest), {"$schema", "name", "version", "description", "author"})
         self.assertEqual(manifest["$schema"], SCHEMA)
         self.assertEqual(manifest["name"], SKILL.parent.name)
-        self.assertEqual(manifest["version"], "1.2.0")
+        self.assertEqual(manifest["version"], "1.2.1")
         self.assertIsInstance(manifest["description"], str)
         self.assertTrue(manifest["description"].strip())
         self.assertEqual(manifest["author"]["name"], "DevCodeX")

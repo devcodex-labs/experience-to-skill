@@ -10,7 +10,7 @@ For a child with scoped rules or evidence, locate the per-invocation project/con
 
 ## First use and reuse
 
-Give the actual skill name, a natural request in the user's language and what to select if automatic matching misses. Report a verified save promptly even if discovery is pending. Do not create duplicates or poll indefinitely. Test a new case through the requested entry when authorized. In a routine response show the outcome and material limits, keeping audit details available when needed.
+Give the actual skill name, a natural request in the user's language and what to select if automatic matching misses. Link only to a verified user-facing destination. Label a parent plugin link as such and name the skill inside it. Without a verified link, give the exact name and supported selection steps. Never invent a URL or present an internal resource path as a clickable skill link. Report a verified save promptly even if discovery is pending. Do not create duplicates or poll indefinitely. Test a new case through the requested entry when authorized. In a routine response show the outcome and material limits, keeping audit details available when needed.
 
 ## Test the real entry and maintain an evidence chain
 

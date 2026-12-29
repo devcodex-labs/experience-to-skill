@@ -9,9 +9,19 @@ Group for navigation only. Discovery covers I01–I04, extraction I05–I07 and 
 Combine existing intents only when requested. "Help me get started" alone grants no history, save, edit or schedule. A quoted example is not an instruction. A request for a rehearsal remains a rehearsal.
 
 1. Start the requested analysis with permitted evidence now (I04/I06/I08). Give a specific reusable decision and exception or explain why nothing merits saving. If necessary, ask for one correction and its reason. Never make onboarding, a complete history, a new asset or a task a prerequisite for using supplied facts.
-2. Check relevant existing methods, personal targets and same-purpose tasks within scope. Offer the smallest useful change. Name the lesson and its private destination, any exact skill change and effect, the recurring source, local schedule and notifications, and any separately limited future edits. Omit unrelated choices. Ask only for missing decisions together in ordinary language. Let the user accept a subset. Resolve technical details with native tools.
+2. Check relevant existing methods, personal targets and same-purpose tasks within scope. Reuse what works. Name the private destination, any concrete change and its effect, recurring sources, local schedule and notifications as applicable. Ask only for missing decisions together in ordinary language. Let the user accept a subset. Resolve technical details with native tools. Do not ask for a future editing preference at startup. If the user expressly requests automatic changes, use the setup below.
 3. Execute each authorized effect whose prerequisites hold. A single valid instruction can cover the specified save, creation with a first child or update, and native scheduling. Honor restrictions and dependencies: a failed task setup does not undo an authorized save, and a task needing an unavailable skill must wait. On repeat, reconcile the current result first and continue only outstanding work. Never resume a paused task by implication.
-4. Tell the user what was saved and where, what is usable now with a sample request, which task is active with next local time and how to pause it, and any gap with one next action. Distinguish requested, pending and verified effects. Use only relevant fields.
+4. Give a brief result in the user's language. Distinguish lessons saved privately, skills created, updated or reused, and suggestions still pending. If no skill was delivered, say so and why. For each usable skill show its name, benefit, [verified location and example request](verification.md). For a requested task give its verified status, next local time and zone, source coverage, how to pause, and what it can actually save or change without asking. If blocked, explain the missing condition and one next step. Never equate a scheduled run with an observed result.
+
+### When a skill needs improvement
+
+First check that the relevant skill was used and that its behavior needs changing. A new fact alone is not a rule defect. If a specific change to an existing skill needs approval, name the skill, show the proposed difference and compare the same example before and after. Label predictions as expected. Use short choices in the user's language, only where applicable:
+
+- **Save this improvement** applies just the reviewed change to the verified version. It stays in the skill for future use. It grants no later edits.
+- **Keep the current skill** leaves it unchanged and preserves any authorized independent review. Do not repeat the same declined suggestion without new evidence.
+- **Set up automatic improvements** opens [setup](automation.md) only. It does not approve this edit or change a task. Offer this route for a concrete recurring need when feasible, or explain it on request. Never require a choice to continue unrelated work.
+
+For an actual edit request already covered by a valid grant, act within its limits without asking again. A settings inquiry never triggers an edit. A read-only review can explain a finding without offering to write. A background report should leave unresolved decisions for the user without sending an extra alert or assuming approval.
 
 ## Intent, inputs and completion
 

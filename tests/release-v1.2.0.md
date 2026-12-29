@@ -1,31 +1,5 @@
-# v1.2.0 默认使用体验验收
+# v1.2.0
 
-[用户目标、实施与用例](../docs/start-v1.2.0.md) · [原验收矩阵](acceptance.md) · [上版证据](release-v1.1.2.md) · [发布说明](../docs/release-v1.2.0.md)
+本次候选已由 [v1.2.1](release-v1.2.1.md) 接替。原记录保留在[当时的源码](https://github.com/devcodex-labs/experience-to-skill/blob/bec7005b39bdb4ccf9a8e2dfdb644127b9739b70/tests/release-v1.2.0.md)中。
 
-Decision: PENDING
-
-ZIP SHA-256: 9b13abf48de1ff24f6620035445016f564677ed9ad39cbd04d975003c68f389a
-
-README.md SHA-256: 8713139f45d08c381b3206ebfd8b58583503efb6618432a084763dbcd29004eb
-
-README.en.md SHA-256: ef6af7401f1b153d4a0aadc7ec0cd574b992fc8d466e84bdf2ff74a42d708492
-
-| 必验项 | 核对范围 | 状态 | 证据摘要 |
-|---|---|---|---|
-| 首次使用与复用 | 普通新会话中首次回顾不限日期，核对历史覆盖、实际提炼、保存、技能交付和新例复用 | 待验 | — |
-| 真实复盘设置 | 原生定时任务创建、读回、重复请求、停止与清理 | 待验 | — |
-| 首轮运行 | 同一任务的首次后台运行、对应结果、实际来源覆盖和未观察区间 | 待验 | — |
-| 独立复核 | 固定候选、双语说明和实际效果 | 待验 | — |
-| G04 长期无人值守 | 持续取材和跨轮自主更新 | 受限实验 | — |
-| G04 变更边界 | 精确目标、版本和写入后核对 | 待核 | — |
-| G04 跨轮处理 | 新增、更正、重复、历史缺口和中断后的续查 | 待核 | — |
-| G04 授权与撤权 | 提取、存储、定时和未来改动分别授权 | 待核 | — |
-| G06 通知权限 | 严格静默不满足时不启动，不改变全局偏好 | 待核 | — |
-| G06 静默与送达 | 实际静默与设备送达分别验明 | 受限实验 | — |
-| 同版复核 | 候选源码、安装包、主入口和双语指南 | 待核 | — |
-
-[手动验收步骤](../docs/guide.zh-CN.md#manual-check) · [Manual checks](../docs/guide.en.md#manual-check)
-
-本次更新双语启动提示词和手动验收指引，插件 ZIP 保持不变。旧提示词限定日期的结果无法证明本次首次回顾和续查效果。独立复核须以本页所列版本及实际运行证据为准。
-
-仅按实际证据更新。发布前按同一任务核对实际结果和测试资产清理，预约成功、暂停和卸载不能单独证明已运行或已彻底清理。历史版本的独立后台补例证据适用于当时的对象和授权，不构成本次验收。结构校验与合成用例不能证明原生运行。
+The [v1.2.1 candidate](release-v1.2.1.md) supersedes this version. [View the earlier record](https://github.com/devcodex-labs/experience-to-skill/blob/bec7005b39bdb4ccf9a8e2dfdb644127b9739b70/tests/release-v1.2.0.md).

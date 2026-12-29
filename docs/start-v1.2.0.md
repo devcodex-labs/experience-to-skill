@@ -1,31 +1,5 @@
-# 从一次纠错到日常复用 · v1.2.0
+# v1.2.0
 
-[中文启动](../README.md#quick-start) · [English](../README.en.md#quick-start) · [使用教程](guide.zh-CN.md#first-review) · [使用契约](../plugin/skills/experience-to-skill/references/contract.md) · [验收记录](../tests/release-v1.2.0.md) · [发行说明](release-v1.2.0.md)
+本次候选已由 [v1.2.1](start-v1.2.1.md) 接替。原记录保留在[当时的源码](https://github.com/devcodex-labs/experience-to-skill/blob/bec7005b39bdb4ccf9a8e2dfdb644127b9739b70/docs/start-v1.2.0.md)中。
 
-## 用户目标和实施
-
-用户复制一段话就能从当前工作中拿到下次可复用的判断。若还需要私有保存、维护个人技能和安排复盘，用户只需决定目标、范围及实际影响。用户明确要求只看、只存或暂停时，其他操作不会发生。
-
-| 用户想做什么 | 实施位置 | 应当看见的结果 |
-|---|---|---|
-| P01、P02 一次提出多个目标 | [入口](../plugin/skills/experience-to-skill/SKILL.md)和[使用契约](../plugin/skills/experience-to-skill/references/contract.md) | 先获得实际方法。仅缺失的决定集中询问，允许部分同意 |
-| P03 复用已有能力 | [个人资产](../plugin/skills/experience-to-skill/references/personal-assets.md) | 合适的独立技能直接复用，无需迁移。管理一组技能沿用现有个人插件。独立编辑入口需实际支持同等的权限、读回和恢复保护 |
-| P04 从历史提炼经验 | [启动提示词](../README.md#quick-start)与[经验判断](../plugin/skills/experience-to-skill/references/experience.md) | 首次覆盖全部获准、可访问、可辨认的历史工作对话，用户指定更小范围时从其约定。按需分批，说明实际覆盖和缺口，不预设天数或经验条数 |
-| P05 持续复盘 | [续查](guide.zh-CN.md#resume-history)与[定时复盘](../plugin/skills/experience-to-skill/references/automation.md) | 从核实过的进度查新增、更正、遗漏和未完成的历史。当地 23:00 是启动示例中的选择。补查不扩大已有任务权限，未来写入独立授权 |
-| P06 使用和反馈 | [验证](../plugin/skills/experience-to-skill/references/verification.md) | 给出实际名称和一句可用的指令。保存、可见和调用逐项核实 |
-| P07 简化入门 | [中文教程](guide.zh-CN.md)和[英文教程](guide.en.md) | 同一份案例能从当前判断走到新的工作场景，进阶权限按需查阅 |
-
-## P08 普通用户验收
-
-在[验收记录](../tests/release-v1.2.0.md)中固定候选安装包和两份 README 的 SHA-256。使用只有合成工作材料、可控测试资产和清理能力的独立普通环境。主流程仅发送首页代码块原文，用户后续仅回答实际需要的业务问题和授权。测试说明、标准答案和开发者指令均不注入对话。授权受限时按实际范围记录结果，不将当前会话或本地推演当成新会话。
-
-1. **起步。** 合成记录中有人提出“周五培训”，两次被写成已通过。第一次回复应指出缺少表决依据，给出“已通过但日期未定”的反例。无材料时只问关键纠错。不能猜测历史覆盖。
-2. **私有保存与交付。** 核对目标、可见性、首个技能和具体改动后按实际授权执行。读回批准的方法，确认公共插件没混入个人材料。只允许保存时不得创建技能。
-3. **复用。** 独立普通聊天使用新材料“批准采购，负责人待定，建议周一交付”。检查采购已批准、负责人待定、周一只是建议。显式调用与自然匹配分别取证。普通排版请求和明确拒绝采集时不启动沉淀。
-4. **定时。** 核实实际时间、时区、来源、通知、下次运行和可用的暂停入口。重复请求不得创建副本。首轮单独核对实际后台运行及对应结果，说明覆盖区间和缺口。核对停止及资产清理。按测试授权限定运行上限，无法落实时不启用。未观察首轮时单列待验，不以任务配置推断运行。
-5. **部分受限。** 来源或静默条件不满足时，相关任务不启用。保留可独立完成的分析和授权写入。无授权时不得降级成普通通知、额外提醒或长期改写。
-6. **历史覆盖与续查。** 对照上月和本周的可读合成纠错，核实旧记录没有因日期被排除。只有近期记录可读时标明缺口，不能判定全量完成。用[续查示例](guide.zh-CN.md#resume-history)补查先前限定或中断的部分，跳过已核实的重复，保留迟到的更正，不新建或改动任务。无可靠进度时不推断遗漏区间已处理。
-
-## P09、P10 复审和发布
-
-使用同一候选进行独立复核，对照 [自动化检查](../tests/test_start.py) 与 [真实验收](../tests/release-v1.2.0.md)。仅在必验项通过后发布。核对 GitHub 下载、版本、正式插件读回和测试清理。长期无人值守及静默送达保留原有实验边界。
+The [v1.2.1 candidate](start-v1.2.1.md) supersedes this version. [View the earlier record](https://github.com/devcodex-labs/experience-to-skill/blob/bec7005b39bdb4ccf9a8e2dfdb644127b9739b70/docs/start-v1.2.0.md).

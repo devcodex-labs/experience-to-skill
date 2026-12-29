@@ -1,11 +1,13 @@
 # Changelog
 
-## v1.2.0
+## v1.2.1
 
+- Replace the v1.2.0 candidate before public release. Move batching, verified continuation and duplicate handling into the skill. Show how to find each delivered skill and what daily reviews can do.
+- Offer a concrete before-and-after example when an edit needs approval. Opening automatic improvement settings grants no permission to write.
 - Start a real review with one bilingual [starter prompt](README.en.md#quick-start). Ask about outstanding choices together and continue independent work if one step is unavailable.
 - Include all accessible, authorized work chats in the first review without a date cutoff. [Resume a partial review](docs/guide.en.md#resume-history) from verified progress and check new work, corrections and gaps.
 - Request a daily local-time review with no imposed trial period. Respect earlier permission expiry and keep future edits separately scoped. Reuse matching skills and tasks.
-- Keep explicit read-only, preview, pause and save-only requests narrow. See [what changed](docs/release-v1.2.0.md) and [release evidence](tests/release-v1.2.0.md).
+- Keep explicit read-only, preview, pause and save-only requests narrow. See [what changed](docs/release-v1.2.1.md) and [release evidence](tests/release-v1.2.1.md).
 
 ## v1.1.2
 

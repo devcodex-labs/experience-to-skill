@@ -1,23 +1,5 @@
-# Experience to Skill v1.2.0
+# v1.2.0
 
-**一段话开始整理经验，也能安排下一次复盘。** 首次回顾覆盖所有已授权、可访问且能辨认的历史工作对话，不限时间。资料多时分批查，说明实际覆盖和缺口。也可以只提供一条纠错，看看下次该怎么做、有哪些例外。
+本次候选已由 [v1.2.1](release-v1.2.1.md) 接替。原记录保留在[当时的源码](https://github.com/devcodex-labs/experience-to-skill/blob/bec7005b39bdb4ccf9a8e2dfdb644127b9739b70/docs/release-v1.2.0.md)中。
 
-[复制启动提示词](https://github.com/devcodex-labs/experience-to-skill/blob/main/README.md#quick-start) · [首次使用示例](https://github.com/devcodex-labs/experience-to-skill/blob/main/docs/guide.zh-CN.md#first-review) · [暂停与撤权](https://github.com/devcodex-labs/experience-to-skill/blob/main/docs/guide.zh-CN.md#withdraw)
-
-- 启动提示词请求每天当地时间 23:00 查新增、更正和历史缺口。已有同用途任务时先核对，不重复创建，不自动扩大权限或恢复暂停的任务。安装或升级不触发个人复盘。
-- 时间表持续到暂停或取消。资料和写入权限各自生效、各自到期。后台不能读取指定资料或满足通知要求时，当次提炼和已获准的独立操作仍可继续。
-- 上一版验证过一次限定的后台补例。长期无人值守、自动静默和设备送达仍属受限实验。本次保存不会自动授予今后改写技能的权限。
-
-## English
-
-**Start a review and arrange the next one with one prompt.** The first review covers all authorized, accessible chats clearly identifiable as work, with no date limit. Larger reviews can proceed in batches with explicit coverage and gaps. You can also start with one correction to learn a method and its exceptions.
-
-[Copy the prompt](https://github.com/devcodex-labs/experience-to-skill/blob/main/README.en.md#quick-start) · [First use](https://github.com/devcodex-labs/experience-to-skill/blob/main/docs/guide.en.md#first-review) · [Pause and withdraw](https://github.com/devcodex-labs/experience-to-skill/blob/main/docs/guide.en.md#withdraw)
-
-- The prompt requests a daily check for new work, corrections and earlier gaps at 23:00 local time. Check for matching tasks to avoid duplicates. Keep existing permissions and paused tasks unchanged unless asked. Installing or upgrading starts no personal reviews.
-- Scheduling continues until paused or cancelled. Earlier permissions expire independently. If access or notification requirements block scheduling, today’s review and unrelated authorized actions can still proceed.
-- The preceding version verified one limited background example. Long-term unattended changes, automatic silence and delivery to devices remain limited experiments. Saving a lesson grants no future editing rights.
-
-[验收证据 · Evidence](https://github.com/devcodex-labs/experience-to-skill/blob/main/tests/release-v1.2.0.md) · [使用需求与实施记录 · Scope](https://github.com/devcodex-labs/experience-to-skill/blob/main/docs/start-v1.2.0.md)
-
-`experience-to-skill-1.2.0.zip` · SHA-256 `9b13abf48de1ff24f6620035445016f564677ed9ad39cbd04d975003c68f389a`
+The [v1.2.1 candidate](release-v1.2.1.md) supersedes this version. [View the earlier record](https://github.com/devcodex-labs/experience-to-skill/blob/bec7005b39bdb4ccf9a8e2dfdb644127b9739b70/docs/release-v1.2.0.md).
