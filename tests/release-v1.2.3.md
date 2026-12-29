@@ -39,3 +39,9 @@ README.en.md SHA-256: ba7a769f93121a893046f382b78dbb80ccfa5a1f54dc903047a4bc3835
 ## 尚缺的证据
 
 除表中首次使用与复用的剩余环节外，复盘设置、首次后台运行、独立复核、变更边界、跨轮处理、授权与撤权、通知权限及同版复核仍需按原要求分别取证。长期无人值守以及通知静默与设备送达继续作为受限实验。
+
+## 发行后核验
+
+[正式发行页](https://github.com/devcodex-labs/experience-to-skill/releases/tag/v1.2.3)和最新发行接口均返回 v1.2.3，标签指向 [88538b8](https://github.com/devcodex-labs/experience-to-skill/commit/88538b827b073d42f234a2a5eea32e9bcad3879f)。[发布任务](https://github.com/devcodex-labs/experience-to-skill/actions/runs/52482311429)通过了 55 项自动化检查，并逐字节比对了重新下载的安装包、SHA-256 文件和许可证。安装包为 35,718 字节，与本页记录的 SHA-256 一致。
+
+本次例外已用完。主分支恢复原发布工作流，常规验收检查仍将这份记录判为未通过。上述核验只证明发行与下载完整性。
