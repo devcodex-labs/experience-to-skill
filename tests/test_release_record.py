@@ -4,13 +4,15 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 from zipfile import ZipFile
-from check_release import EXPERIMENTAL, REQUIRED, check, verify_archive
+from check_release import EXPERIMENTAL, REQUIRED, ROOT, START_PAGES, check, verify_archive
 
 
 class ReleasePreflight(unittest.TestCase):
     def setUp(self):
         self.digest = sha256(b"fixture").hexdigest()
         self.lines = ["Decision: PASS", "ZIP SHA-256: " + self.digest]
+        self.lines.extend(f"{page} SHA-256: {sha256((ROOT / page).read_bytes()).hexdigest()}"
+                          for page in START_PAGES)
         for name in REQUIRED:
             ref = sha256(name.encode()).hexdigest()
             self.lines.append(f"| {name} | fixture | PASS | sha256:{ref} |")
@@ -50,6 +52,17 @@ class ReleasePreflight(unittest.TestCase):
         self.assertTrue(check(record, "b"*64))
         self.assertTrue(check(record.replace("sha256:", "pending:", 1), self.digest))
         self.assertTrue(check(record.replace("Decision: PASS", "Decision: FAIL"), self.digest))
+
+    def test_stale_starter_or_unobserved_first_run(self):
+        record = "\n".join(self.lines)
+        for page in ("README.md", "README.en.md"):
+            line, = (s for s in self.lines if s.startswith(page + " SHA-256: "))
+            for invalid in ("", line + "\n" + line, page + " SHA-256: " + "a"*64):
+                self.assertIn(page + ": missing or changed since review",
+                              check(record.replace(line, invalid), self.digest))
+        self.assertIn("首轮运行: not passed",
+                      check(record.replace("首轮运行 | fixture | PASS", "首轮运行 | fixture | 待验"),
+                            self.digest))
 
     def test_wrong_archive(self):
         with TemporaryDirectory() as folder:

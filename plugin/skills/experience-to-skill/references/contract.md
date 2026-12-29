@@ -4,6 +4,15 @@ Prefer natural language. Use the current or requested language for answers, conf
 
 Group for navigation only. Discovery covers I01–I04, extraction I05–I07 and I10–I11, saving or improving skills I12–I16, I30 and I34, review I08–I09 and I26–I29, management and recovery I17–I25 and I31–I33. Confirm, pause, cancel and resume across paths. Start with the expressed goal.
 
+## Start now and continue
+
+Combine existing intents only when requested. "Help me get started" alone grants no history, save, edit or schedule. A quoted example is not an instruction. A request for a rehearsal remains a rehearsal.
+
+1. Start the requested analysis with permitted evidence now (I04/I06/I08). Give a specific reusable decision and exception or explain why nothing merits saving. If necessary, ask for one correction and its reason. Never make onboarding, a complete history, a new asset or a task a prerequisite for using supplied facts.
+2. Check relevant existing methods, personal targets and same-purpose tasks within scope. Offer the smallest useful change. Name the lesson and its private destination, any exact skill change and effect, the recurring source, local schedule and notifications, and any separately limited future edits. Omit unrelated choices. Ask only for missing decisions together in ordinary language. Let the user accept a subset. Resolve technical details with native tools.
+3. Execute each authorized effect whose prerequisites hold. A single valid instruction can cover the specified save, creation with a first child or update, and native scheduling. Honor restrictions and dependencies: a failed task setup does not undo an authorized save, and a task needing an unavailable skill must wait. On repeat, reconcile the current result first and continue only outstanding work. Never resume a paused task by implication.
+4. Tell the user what was saved and where, what is usable now with a sample request, which task is active with next local time and how to pause it, and any gap with one next action. Distinguish requested, pending and verified effects. Use only relevant fields.
+
 ## Intent, inputs and completion
 
 The examples are user text. Effects in the last column require the applicable permission below. A valid request for actual execution proceeds when all prerequisites hold.
@@ -17,7 +26,7 @@ The examples are user text. Effects in the last column require the applicable pe
 | I05 `interview` | 先看本列表第 1 和第 3 项。 | Interview me about the first and third items here. | Distinct identified goals. Work separately, reuse answers, allow corrections, pause or completion with a draft. |
 | I06 `extract` | 提炼本次做法和反例。 | Extract the practice and counterexamples from this case. | Visible case or authorized reference. Return evidence-backed candidates and critical review only. |
 | I07 `capture` | 只保存这一条经验，不创建或修改技能。 | Save only this lesson. Do not create or change any skill. | Return a draft by default. Save and read back only with explicit save authorization and a verified existing private record target. Never create a plugin, skill, or task or change a skill through capture. |
-| I08 `review` | 复盘本项目近七天，只读。 | Review the last seven days in this project, read-only. | Authorized source and window. Give coverage and three-layer delta. Preview by default. Save only authorized candidate/processing state. No task. |
+| I08 `review` | 复盘本项目近七天，只读。 | Review the last seven days in this project, read-only. | Authorized source and window. Review now and explain coverage and changes. No persistent effects by default. Save only authorized candidate/processing state. This intent creates no task. |
 | I09 `dedup` | 这条有重复或冲突吗？ | Has this lesson already been captured? | Candidate, event or ability and relevant authorized history. Report D1/D2/D3, new evidence and unknowns. |
 | I10 `draft` | 把例外改进确认稿里。 | Revise the draft to include the exception. | Identifiable draft or input and requested edits. Show the specific changes and unresolved issues. |
 | I11 `accept` | 采纳这条条件。 | Accept this condition in the draft. | Exact candidate and accepted part. Record the decision in the current result, with evidence and persistence status. No implied save or asset write. |
@@ -35,7 +44,7 @@ The examples are user text. Effects in the last column require the applicable pe
 | I23 `skill archive` / `skill disable` | 暂停使用它，保留可恢复内容。 | Stop using it and keep it recoverable. | Exact target and intended effect. Distinguish disabled behavior from recoverable archival, validate the actual result and retain recovery. No implied deletion. |
 | I24 `skill history` / `skill restore` | 看历史；按这个恢复点恢复规则。 | Show history. Restore this rule from the chosen version. | History is read-only. Restore requires a specific recovery source, current baseline, delta and authorization, then read-back and regression. |
 | I25 `skill delete` | 永久删除我指定的技能。 | Permanently delete this exact skill. | Exact target, irreversible impact, history and recovery limits, separate explicit confirmation. Verify native effect and non-target preservation. |
-| I26 `task create` | 每周五提醒我总结。 | Remind me to reflect each Friday. | Authorized mode, period, time, zone, source, instructions, target, effects and notifications. Preview then after specific authorization create and verify configuration and separately verify first real run. Manual mode routes to I08. Scope review, recording and skill changes separately under [continuing authorization](automation.md). |
+| I26 `task create` | 每周五提醒我总结。 | Remind me to reflect each Friday. | Authorized mode, period, time, zone, source, instructions, target, effects and notifications. When requested and authorized, create directly after the necessary checks. Preview only when requested or pending a decision. Verify configuration and separately verify first real run. Manual mode routes to I08. Scope review, recording and skill changes separately under [continuing authorization](automation.md). |
 | I27 `task status` | 上一轮复盘运行了吗？ | Did the previous review run? | Exact task. Answer the requested status briefly. Keep the six evidence dimensions distinct and expand on request. |
 | I28 `task manage` / `task edit` / `task pause` / `task resume` / `task cancel` | 暂停这项定时任务；只改它的复盘指令。 | Pause this scheduled task. Change only its review instructions. | Actual task, subaction, changed fields and authority. Read back the intended change and preserved fields. Report in-flight effect separately. No skill change. |
 | I29 `task run` | 现在运行这项已启用复盘任务。 | Run this existing enabled review now. | Exact runnable task and permission. Verify actual invocation, its mode, timing and result. Do not implicitly re-enable or create. |

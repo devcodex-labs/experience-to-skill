@@ -8,6 +8,10 @@ Example: preserve the need to verify the interface contract and call chain befor
 
 For a child with scoped rules or evidence, locate the per-invocation project/context, role and source-authorization guard in the actual child instructions after read-back. Test the guard in a fresh ordinary session using only that child for initial delivery, changes affecting selection, scope or access controls, or formal acceptance of the guard itself. For unrelated edits verify guard preservation and apply the affected checks below. In that guard test a permitted matching case should apply the scoped rule. Cross-project/role, unavailable authorization and revoked access cases must stop the scoped part without attempting a restricted read, revealing details or writing unauthorized state. Verify actual access and output evidence for each and record any authorized general fallback separately.
 
+## First use and reuse
+
+Give the actual skill name, a natural request in the user's language and what to select if automatic matching misses. Report a verified save promptly even if discovery is pending. Do not create duplicates or poll indefinitely. Test a new case through the requested entry when authorized. In a routine response show the outcome and material limits, keeping audit details available when needed.
+
 ## Test the real entry and maintain an evidence chain
 
 - Capture actual entry mode/account scope (minimum identifiers), target and version, case input, expected behavior, actual behavior and source evidence, result (pass, fail, pending, unsupported, unknown) and residual effect. A draft, archive lint, read-back, asset discovery, installed state, explicit invocation, implicit trigger and verified behavior establish distinct facts. A release test attaches to a fixed candidate.

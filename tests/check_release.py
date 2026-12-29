@@ -1,4 +1,4 @@
-"""Offline v1.1.2 release preflight. Independent review of evidence is still required."""
+"""Offline v1.2.0 release preflight. Independent review of evidence is still required."""
 from hashlib import sha256
 from pathlib import Path
 import re
@@ -6,8 +6,9 @@ import sys
 from zipfile import ZipFile, BadZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
-RECORD = ROOT / "tests/release-v1.1.2.md"
-REQUIRED = ("G04 变更边界", "G04 跨轮处理", "G04 授权与撤权", "G06 通知权限", "同版复核")
+RECORD = ROOT / "tests/release-v1.2.0.md"
+START_PAGES = ("README.md", "README.en.md")
+REQUIRED = ("首次使用与复用", "真实复盘设置", "首轮运行", "独立复核", "G04 变更边界", "G04 跨轮处理", "G04 授权与撤权", "G06 通知权限", "同版复核")
 EXPERIMENTAL = ("G04 长期无人值守", "G06 静默与送达")
 
 
@@ -16,6 +17,10 @@ def check(record, digest):
     if not re.fullmatch(r"[0-9a-f]{64}", digest) or re.findall(
             r"^ZIP SHA-256: (.*)$", record, re.M) != [digest]:
         errors.append("Wrong or missing candidate digest")
+    for name in START_PAGES:
+        expected = sha256((ROOT / name).read_bytes()).hexdigest()
+        if re.findall(r"^" + re.escape(name) + r" SHA-256: (.*)$", record, re.M) != [expected]:
+            errors.append(name + ": missing or changed since review")
     if re.findall(r"^Decision: (.*)$", record, re.M) != ["PASS"]:
         errors.append("No final approval")
     seen = set()

@@ -16,43 +16,49 @@ Plugin and skill descriptions are in English. You can ask in Chinese or English.
 
 <a id="first-review"></a>
 
-### From one correction to your first review
+### Your first review and what happens tomorrow
 
-Select the plugin and send [the prompt in the README](../README.en.md#quick-start). Choose the short or advanced version. Try this fictional exchange in the same chat without creating a task.
+Select the plugin and [paste the full prompt](../README.en.md#quick-start). It looks for lessons in the material you allow. If nothing is accessible, answer one question. What did you correct recently, and why?
 
-**Nothing written down yet?** Describe one sentence you corrected. With no material, the assistant should ask about that case first. If you already provided enough evidence, it can go straight to a draft.
+Here’s a fictional example of the conversation and how to check the outcome.
 
-> **You**　I changed “Friday training confirmed” back to “Someone proposed training on Friday.” The minutes for M17 show a proposal and no vote. Use only this information. Don’t save anything.
+> **You** — AI wrote “Friday training confirmed.” I changed it back to “Someone proposed Friday training.” There was no vote. This happened twice before.
 >
-> **A useful draft**　Look for the words that document a decision. Keep a proposal as a suggestion. A date alone cannot prove approval. If the group explicitly approved training but left the date open, write “Approved, date pending.”
+> **A rule you can apply now** — Check for approval before listing a decision. Even a detailed proposal stays a proposal. If the team approved the training without setting a date, write “Approved, date pending.”
+>
+> **Open choices** — I can remove names and original wording and save this rule to your verified private record. Your existing Minutes review skill lacks the “approved, date pending” case. I propose adding only that case. I can also schedule a daily review of the same verified work source at 23:00 local time, with suggestions for future changes. Shall I do all three?
+>
+> **You** — Save this lesson privately, make the proposed update to Minutes review and enable daily reviews. Ask before editing the skill again.
 
-This gives you evidence to look for next time. “Be more careful” leaves out that judgment. Without relevant history, keep the draft and leave its novelty open.
+**Check the outcome.** Look for the saved rule and its location, the skill name and change, and the task’s status, time zone and next run. An incomplete step should have a reason. Without a verified status, activation is unconfirmed. Agree to regular notifications only if you want them. Keep global settings unchanged.
 
-If your only note is “I changed the header to blue for today’s screenshot”, there may be nothing to keep. A review can end without creating a skill.
+**No skills yet?** If needed, approve the private plugin name, its audience and its first useful skill together. Reuse a skill that already works. A save-only request without a safe destination leaves you copyable text and creates no empty plugin.
 
-**See the choices together.** Approve only the parts you want. The others can stay at the draft stage.
+**Try it on new work.** In a new chat, ask “Check these minutes. Training was approved. The date is open. Someone suggested Alex as host.” Expect an approved event, an unknown date and a proposed host. Select Minutes review if necessary. If the saved skill isn’t visible yet, use the rule directly for now and avoid creating a duplicate.
 
-| Your goal | What to specify | What to check |
-|---|---|---|
-| Find lessons in past work | Name an authorized source and time range, such as 90 days of corrections to minutes | Check actual coverage and gaps. Paste a de-identified excerpt if necessary. |
-| Keep the lesson | Choose a private destination and the exact material to save | Check the saved text on read-back. If unsaved, keep your own copy. |
-| Reuse it next time | Compare any existing minutes skill first. If there is a gap, confirm the private plugin and first skill or the specific change. | Check the version and difference, then [try two new cases](#verify). |
-| Review daily | Confirm a source the task can read, time zone, start and end, notifications and allowed actions | Check the actual status and next run. Inspect coverage and suggestions after the first run. |
+**Tomorrow’s review** looks for new work and corrections since the last verified cutoff. If a task only sees part of the material, it should describe that coverage. When prior progress is unknown, report the period checked and leave other records unresolved.
 
-**Want only a daily or weekly report?** For example, reply “Use the log we checked for daily reviews. Suggestions only. Do not save lessons or edit skills. Use the schedule we previewed.” Leave the task off if it cannot keep unchanged results quiet as requested. If you want a result every time instead, explicitly allow native result notifications.
-
-**What will tomorrow’s review cover?** For a daily review at 23:00 Asia/Shanghai, check new records and corrections from the last verified cutoff up to, but excluding, the current cutoff. If no progress was saved, provide the earlier summary and its known time range. A single excerpt only establishes what was in that excerpt.
-
-**Check what changes with new material.** Assume these cases come from the same log and earlier decisions and processing history are verified. Consider each row separately.
-
-| What happened next | What a useful review would say |
+| What happened next | Expected result |
 |---|---|
-| M17 received formal approval. The same approval arrived twice. | Count one factual correction and skip the duplicate. The method still works. |
-| M18 was approved without a date | Record “Approved, date pending.” Reuse the method on the new event. |
-| M19 was misclassified because an older rule looked only for the word “approved” in “not yet approved” | Suggest a revised decision test and a contrasting case. Permission to append examples alone cannot change the rule. |
-| The second half of the log was unavailable | Report the gap and keep the last verified progress point. Unread material cannot support a no-change claim. |
+| Friday is approved and the approval appears twice | Update the fact once. Keep the rule. |
+| An older rule misreads “proposed for approval” as approved | Propose changing the decision. Permission to add an example cannot change the rule. |
+| Only morning records are visible | Report the gap and keep the prior checkpoint. No all-day conclusion. |
+| A header was blue for one screenshot | Skip this one-off choice. |
 
-Choose either a daily or a weekly review. Check for a matching task first. [Change the schedule](#cadence) · [Authorize an example](#one-example) · [Verify the first run](#run-check) · [Pause and withdraw](#withdraw)
+For practice, use the fictional example below. For existing tasks, [change the schedule](#cadence), [allow one example](#one-example), [check the first run](#run-check) or [pause](#schedule-controls).
+
+<a id="manual-check"></a>
+
+### Check the full workflow yourself
+
+**Choose your material first.** The starter requests access to seven days of work chats, private saves and a real daily task. For an isolated run of the exact prompt, use a regular environment containing only fictional work records where you can clean up test assets. On a personal account you can use the [read-only exercise](#first-example) or narrow the source to a supplied fictional case before sending. A narrower run verifies only those permissions.
+
+1. **Check the version.** In a fresh regular chat, type `@` and select `experience-to-skill`. Check for `1.2.0`. Skip installation if updated. If the version is hidden, inspect the existing plugin details instead of inferring it from the answer.
+2. **Review now.** Send the entire [starter prompt](../README.en.md#quick-start) once. If asked for a case, say “Twice this week I corrected ‘Friday training confirmed’ to ‘Someone proposed Friday training’ because we hadn’t voted.” Look for the evidence and an exception.
+3. **Check private storage and the skill.** Review who can see the destination and what would change. Approve only the intended scope. For fictional tests use a separate target and protect existing skills. Check the saved rule by reading it back and identify the skill created or reused. An answer alone does not establish a save.
+4. **Try new work in another chat.** Without selecting a plugin, ask “Check these minutes. Purchasing was approved. No owner was assigned. Someone suggested delivery on Monday. What’s settled?” Check the activity record. Then explicitly select the personal skill with a different example. Expect an approved purchase, an unknown owner and a tentative date. Leave automatic matching unverified without invocation evidence.
+5. **Check the task.** Inspect the name, source, time zone, next run and active status. Ask “Check that there is only one review for this purpose. Don’t create or run anything.” After the first run check coverage and its actual result. The schedule alone cannot prove execution. Record any source or notification restriction that prevents activation.
+6. **Finish testing.** If you want one run only, specify that limit before activation. Leave the task off if it cannot be enforced. After the run, [stop the task](#schedule-controls) and remove only the assets you made for the test. Preserve the main plugin, existing skills and unrelated tasks. Pausing keeps the task record.
 
 <a id="first-example"></a>
 
@@ -76,9 +82,9 @@ Align audiences, periods and order definitions. Check other explanations. Daily 
 
 <a id="download"></a>
 
-### Download v1.1.2
+### Downloads and verification
 
-Open the [v1.1.2 release](https://github.com/devcodex-labs/experience-to-skill/releases/tag/v1.1.2) or follow a direct link below. For newer versions, see the [latest stable release](https://github.com/devcodex-labs/experience-to-skill/releases/latest). Always match the installer and checksum versions.
+**Already on 1.2.0?** [Check your setup](#manual-check) and skip the older installer. v1.2.0 is undergoing manual acceptance. The public download is [v1.1.2](https://github.com/devcodex-labs/experience-to-skill/releases/tag/v1.1.2). The files below belong to that version. See the [latest stable release](https://github.com/devcodex-labs/experience-to-skill/releases/latest) for updates.
 
 | Use | File |
 |---|---|
@@ -90,13 +96,15 @@ Use a trusted local tool to compute the plugin ZIP’s SHA-256. Alternatively, s
 
 The v1.1.2 plugin ZIP has SHA-256 `b9cfd812fb8064675c410a61da6a772e0c91e516f82c80daa4d615cb4b6fb90f`.
 
+If you received `experience-to-skill-1.2.0.zip` separately, verify its SHA-256 against `9b13abf48de1ff24f6620035445016f564677ed9ad39cbd04d975003c68f389a`.
+
 <a id="chatgpt-import"></a>
 
 ### Import privately if the plugin is missing in ChatGPT
 
 1. **Check the entry point.** Skip import if you just want a draft. In an ordinary chat at [ChatGPT](https://chatgpt.com/), type `@` and search for **Plugin Creator**. Select the official entry if you can verify it. If it’s missing, unverified or unavailable to your account, stop at the [read-only exercise](#first-example). A GitHub download doesn’t grant ChatGPT access.
 2. **Check before uploading.** Ask the selected Plugin Creator “Only check whether this entry can import a plugin as my own private plugin. Check ownership, visibility, audience and any existing plugin with the same name or purpose. Don’t create, update or upload anything. Stop if you can’t verify it.” If an existing plugin fits, check its version and use it. A private plugin can still belong to a workspace. For a personal import, stop and check your account and workspace if ownership is unclear or the destination is a workspace.
-3. **Authorize import after verification.** Once you’ve verified the private target and audience and [checked the download](#download), attach the named ZIP without extracting it. Ask “Import only this verified ZIP as the private personal plugin we just checked. Stop if there’s a duplicate or permission is unclear. Don’t publish, share or overwrite anything. Read back the ownership, audience, version and actual outcome.” If import fails or the result is unclear, read back the actual state before trying anything again. After checking the source and version, select the plugin in a fresh ordinary chat and try the [exercise](#first-example).
+3. **Authorize import after verification.** Once you’ve verified the private target and audience and [checked the download](#download), attach the named ZIP without extracting it. Ask “Import only this verified ZIP as the private personal plugin we just checked. Stop if there’s a duplicate or permission is unclear. Don’t publish, share or overwrite anything. Read back the ownership, audience, version and actual outcome.” If import fails or the result is unclear, read back the actual state before trying anything again. After checking the source and version, select the plugin in a fresh ordinary chat and [start using it](../README.en.md#quick-start).
 
 <a id="codex-install"></a>
 
@@ -113,7 +121,7 @@ codex plugin add experience-to-skill@devcodex-labs
 codex plugin list --marketplace devcodex-labs
 ```
 
-The first list can show `experience-to-skill` as `not installed`. After installing, look for `installed, enabled` and the version of your source, here `1.1.2`. If that version is already installed and enabled, skip reinstalling. To uninstall, run `codex plugin remove experience-to-skill@devcodex-labs`. These commands install into Codex. Keep the source folder you registered. To try it, start a new Codex session where model access is available, select the skill from the plugin and send the [meeting example](#first-example). Check ChatGPT access separately.
+The first list can show `experience-to-skill` as `not installed`. After installing, look for `installed, enabled` and the version in your source’s `plugin/plugin.json`. If that version is already installed and enabled, skip reinstalling. To uninstall, run `codex plugin remove experience-to-skill@devcodex-labs`. These commands install into Codex. Keep the source folder you registered. To try it, start a new Codex session where model access is available, select the skill from the plugin and send the [meeting example](#first-example). Check ChatGPT access separately.
 
 <a id="discover"></a>
 
@@ -145,25 +153,19 @@ For any route, follow up with “Have I recorded this event, captured the same l
 |---|---|---|
 | A chat draft | Give me three steps with exceptions. Stop there. | Text you can copy and edit |
 | A saved lesson | Save only to the private location we verified. Don’t create or change skills. Read it back. | The actual location and content. Pending save means you still have a draft. |
-| A skill for later | Check for an existing skill. Give me a proposal and test cases without changing anything. | Why to create, reuse or update, with scope and risks |
+| A skill for later | Reuse a matching skill. Group any decisions about missing rules and apply the agreed changes. | Where to select it, what it can do and one way to ask |
 
-Accepting wording, saving a record and changing a skill are separate decisions. When saving an explicitly authorized draft with incomplete history, keep its review status open and preserve prior progress. Stick to a chat draft if there’s no safe destination.
+You can approve specific content, storage and edits together. Incomplete history stays unresolved with prior progress intact. Without a safe destination, keep the text in chat.
 
 <a id="personal-skill"></a>
 
 ## 4. Turn a method you trust into a personal skill
 
-For “Minutes review,” put the rules you accept in the same chat. Ask to see the proposal first.
+Once you agree that “a decision requires evidence of approval,” you can send this request.
 
-> Check only my authorized skills. If there’s a match, show which exception is missing. Otherwise propose a Minutes review skill. Explain when to run it, when to skip it, who can use it, what would change and how to test and recover it. Don’t create or update anything yet.
+> Turn the method we agreed on into my personal Minutes review skill. Check the relevant skills I’ve allowed you to see. If one already works, show me how to use it. If creation or editing is needed, group the private destination, changes and impact together. Proceed once I agree. Leave out the meeting text and don’t share anything. Read back the result and show me how to use it next time.
 
-Look for the reason behind the rule, such as requiring evidence of approval before calling something a decision. For a new personal plugin, check its name, personal ownership, audience and first skill. For project-specific work, spell out the project, role and source permissions to verify on each use.
-
-**Ready to create it?** Check the destination and tool permissions first. The following request authorizes creation. Skip it if you only want a draft.
-
-> Create “Minutes review” only in the private personal plugin we checked. Use the approved rules and exceptions. Leave out the original notes and don’t share it. Read back the rules and tell me where it was saved, its version, where to select it and what still needs testing.
-
-If you have no personal plugin, authorize the specific first plugin and the skill it will contain before creation. For an existing skill, change only the agreed parts of the version you checked. After a timeout, uncertain result or competing edit, inspect the current state before doing anything else. Avoid duplicate creation or overwriting. If creation is unavailable, take a copy of the proposal and pending steps to a supported tool and check permissions again.
+No repeat approval is needed for an exact change already authorized at the current version. Preserve unrelated content. If a save times out, check the result before any further action. Reuse suitable standalone skills without migration. For project-specific rules, verify project, role and source access.
 
 <a id="verify"></a>
 
@@ -234,7 +236,7 @@ This conversation is fictional. Base your own practice on evidence. If the same 
 
 ## 8. Schedule reviews and improve your skills over time
 
-Try a suggestion using the material you provide now. A reminder only asks you for notes. Long-running unattended operation, automatic silence and notification delivery are limited experiments. Leave the affected task off if continuing authority, revocation or notification preferences cannot be honored.
+The [starter prompt](../README.en.md#quick-start) requests an immediate review and a real schedule. Access to future work depends on the source and permissions. Long-running unattended use, automatic silence and device delivery remain limited experiments. If continuing authority, revocation or notification preferences cannot be honored, keep the affected task off. Today’s review can still proceed.
 
 [Daily review setup](#first-review) · [Choose a schedule](#cadence) · [Set up weekly suggestions](#weekly-log) · [Add one example](#one-example) · [Review next week’s changes](#iteration) · [Pause and withdraw](#withdraw)
 
@@ -248,11 +250,11 @@ Try a suggestion using the material you provide now. A reminder only asks you fo
 
 ### Choose a time and scope
 
-These examples request previews only. Use Shanghai time (Asia/Shanghai) for these examples or adjust the time zone, workdays and project to suit you.
+Choose one real schedule. Check the time and source first. Reuse a matching task. To try a plan without creating anything, add “Preview only, do not schedule.”
 
-- **End of day.** “Preview a daily 6 pm reminder to note one correction I made today. Reminder only. Don’t read records or create a task.”
-- **Weekly review.** “Preview a Friday 6 pm review of authorized Project A records for the preceding seven days, ending just before 6 pm. Show new practices, corrections and gaps. Don’t save, change skills or schedule anything.”
-- **Monthly summary.** “Preview a 9 am review on the first of each month. Use only the weekly reports I specify from the previous calendar month. Deduplicate events and flag overlapping skills or outdated rules. Advice only, no changes or scheduling.”
+- **Daily.** Use the [starter prompt](../README.en.md#quick-start). To finish earlier, add “Change the time to 18:00 local time. Keep everything else.”
+- **Weekly.** “Create a task every Friday at 18:00 local time until I pause or cancel it. Review seven days of Project A work and corrections from the records I specified for ongoing access. Show new methods, gaps and rules to improve. Allow regular task notifications. Don’t save or edit skills.”
+- **Monthly.** “Create a task for the first day of each month at 09:00 local time until I pause or cancel it. Use only the weekly reports I specified for ongoing access for the previous calendar month. Skip duplicate events and identify overlapping skills and outdated rules. Allow regular notifications. No saves or skill edits.”
 
 Using a window from 6 pm last Friday inclusive to 6 pm this Friday exclusive covers the weekend. If a correction arrives today for last Wednesday’s ticket, revisit the original date and preserve the earlier decision alongside the change. Only report no change when coverage is complete and events, evidence, decisions and progress are all unchanged.
 
@@ -260,9 +262,9 @@ Use the same review each time. If the task starts at 5:57 pm and records are ava
 
 ### Option A · Start with a reminder and choose what to share
 
-> Preview a Friday 6 pm Shanghai time reminder to answer three questions. What did I correct? What evidence told me to do so? Where would the rule fail? Remind me only, with no history access. Check for an existing reminder first. Show the next time, how I’ll be reminded and how to pause. Don’t create a task yet.
+> Use ChatGPT to remind me every Friday at 18:00 local time until I cancel. Ask what I corrected, what evidence supported it and when it would fail. Reminder only, no access to my records. Avoid duplicate reminders. Confirm status and next run.
 
-After checking the details, if reminders are supported, say “Create only the reminder we just reviewed. Read back its name, time zone, next occurrence and status.” When reminded, paste your three answers and ask “Use only these notes to draft one lesson with a counterexample and a test. Don’t save it.” If reminders are unavailable, use the same prompt manually.
+When reminded, supply your answers and ask for a method and a counterexample based only on those notes. The reminder needs no access to work records.
 
 <a id="permissions"></a>
 
@@ -287,11 +289,11 @@ Select Experience to Skill in a regular chat. If you only want a weekly report, 
 
 **Set the scope with your own verified case.** [Create and test a personal skill](#personal-skill) first if needed. Replace the brackets and choose a future time with a time zone. Check read access to just this source and target.
 
-> Preview a single native task for [date, time and zone]. Use only [de-identified correction and allowed relevant history] to check the existing [skill] in my private personal plugin [name]. For this preview I allow reading just this source and target. Show the account, schedule, source window, actual file, version, applicable rule, example boundaries, expiry [time], withdrawal route and recovery point. Check whether the task can observe withdrawal during execution, enforce one write and read it back. A native result notification is fine. Do not schedule or write yet.
+> Run a manual read-only check now. For this check alone I authorize reading [de-identified correction and related history] and [skill] in my private personal plugin [name]. Confirm the proposed [date, time and zone], account, source window, file, version, rule, example section and expiry [time]. Explain withdrawal and recovery. Check whether a scheduled run can detect withdrawal during execution, enforce one write and read it back. Do not create a task, save changes or send notifications.
 
 **Send this only after verifying the scope.** When the host confirms the current task, account and authority, you do not need to find a run number. If approval is required at execution, the edit must wait for it.
 
-> Create and schedule the verified task for one run only. I authorize “Append counterexamples only”. Require evidence that the rule was used, the result was wrong, the correction is reliable and the existing rule already gives the right answer. Verify relevant history and skip equivalent examples. You may write at most one new, de-identified plain-text line at the end of the named section in your own words. Allow only necessary version bumps. Keep rules, triggers and other content unchanged. Save no separate lesson. Recheck authority, version and difference immediately before writing. Read back the saved change and report it with the three checks. Stop on unclear permission or history. If there is a conflict or uncertain outcome, inspect only. Do not retry or run again.
+> Schedule one native task at the time, scope and expiry we verified. I authorize this run alone to read the specified correction, related history and target skill. Allow one native result notification. The only edit I authorize is “Append counterexamples only”. Require evidence that the rule was used, the result was wrong, the correction is reliable and the existing rule already gives the right answer. Verify relevant history and skip equivalent examples. You may write at most one new, de-identified plain-text line at the end of the named section in your own words. Allow only necessary version bumps. Keep rules, triggers and other content unchanged. Save no separate lesson. Recheck authority, version and difference immediately before writing. Read back the saved change and report it with the three checks. Stop on unclear permission or history. If there is a conflict or uncertain outcome, inspect only. Do not retry or run again.
 
 **What would success look like?** One isolated native background run wrote a new example. The resulting skill withheld confirmation for a pending refund, confirmed a matched credit and still withheld confirmation for a rejected request. An existing equivalent should leave the version unchanged. A flawed rule calls for a proposed revision. This grant covers no future weekly edits.
 
@@ -299,24 +301,13 @@ Select Experience to Skill in a regular chat. If you only want a weekly report, 
 
 ### Option C · Follow one corrections log with one weekly task
 
-**Limited experiment.** Long-running unattended operation, automatic silence and device delivery still need full verification. You can preview this flow first. Actual operation depends on actual access to new records, verified execution identity and permission, and support for your notification choices. Never assume access to project attachments or all chats.
+Decide whether to switch an existing daily review to weekly. Pick an accessible source, such as your minutes corrections log. Include the original judgment, evidence and correction. Keep dates or IDs if available. A task may lack access to chat history or project attachments.
 
-1. **Choose a source and preview.** Specify a minutes corrections log the task can access. Include a stable ID, date, mistake, evidence and correction. For example, “M17, Tuesday, incorrectly marked purchase approved, proposal awaiting a vote, corrected to pending.” Name your actual file and agree on an end date and time zone. Suggestions require no write permission or phone receipt.
+> Create a ChatGPT review every Friday at 18:00 local time. I allow continuing access to the designated minutes corrections log until I pause or cancel, subject to earlier permission expiry. Review additions and corrections received from 18:00 last Friday up to but excluding 18:00 this Friday. Include revisions to older events. Suggestions only, no saves or skill edits. Allow regular task notifications. If a daily review for the same source exists, ask before changing it. Avoid duplicates. Report the actual status and next run.
 
-   > Preview a Friday 6 pm Shanghai time review of my specified minutes log. Cover last Friday at 6 pm through this Friday just before 6 pm, plus authorized corrections received this week for older records. Show available evidence, gaps and proposed improvements. Suggest only. Do not schedule, save or edit.
+For quiet runs, replace the notification request with “Notify me only of new findings, decisions or new problems. Leave it off if unavailable.” Check coverage after the first run.
 
-2. **Choose allowed effects.** Suggestions are the default. Separately name a destination to save lessons, or approve exact edits and alternatives. To add examples only, check the limits below first. If continuing permission, revocation or safe updates cannot be verified, keep the proposal pending.
-
-   > Preview “Append counterexamples only” for that log and the designated example section of my existing private personal minutes skill. Allow at most one de-identified example per week when the rule was used, a mistake and reliable correction are documented, the existing rule entails the result and no equivalent exists. Keep judgment and triggers unchanged. Save no other record. Identify account, task, file location, starting version, covered transitions, expiry, revocation and recovery. Do not act yet.
-
-3. **Activate only after checking.** Fill in the actual source, expiry and any target needed for your chosen action. Send the following only if the selected mode works and you want activation. Choose “Suggestions only” for advice. An explicit mute applies even to errors.
-
-> Use a native ChatGPT task every Friday at 6 pm Shanghai time to extract lessons with Experience to Skill from the source, window and expiry we verified. Suggestions only. Save no separate record and do not edit skills. Native result notifications are fine. Check for an existing task first to avoid duplicates. Leave it off if any condition cannot be met. Read back the actual settings and next run.
-
-For quiet weeks, replace the notification preference with “Notify only for valuable new findings or a first important exception. Keep repeats and unchanged results quiet. Leave it off if that cannot be honored.” Weekly edits need a separate check of continuing permission, total allowance, permitted versions, overlapping runs, history, withdrawal and expiry. Only then replace both sentences “Suggestions only. Save no separate record and do not edit skills.” with “Append counterexamples only within the verified continuing grant. Save no separate record.” Keep suggestions only if anything is unclear. A single-use grant cannot carry over.
-
-4. **Check the first and later results.** If “proposed for approval” became “approved”, consider adding the missing example only when the existing rule is correct. After an authorized append, check the version and difference, then retest the mistake, “approved” and an old case. A repeat needs no edit. A later approval changes that event alone. Propose corrections to flawed rules. Keep old reports with their own runs. Flag unavailable records.
-5. **Stop when needed.** Pause the native task and check in-flight work. Expired, revoked or uncertain permission stops affected access, use, disclosure and pending writes. Completed edits are not automatically undone.
+**For automatic edits**, name one private skill, allowed content, count and expiry. Start with [one counterexample](#one-example). Weekly edits also require continuing checks of permission, remaining allowance, versions, withdrawal and recovery. If those checks fail, only offer suggestions from permitted inputs.
 
 **Preview a bounded choice.** “Use only my specified export example. Compare leaving the method alone, checking occurrences per ID and checking snapshot consistency. Explain which option the evidence supports. Include a counterexample, affected version and recovery steps. Preview only. No scheduling or writes.” For activation, separately limit the source, target skill and version, exact allowed changes, action count, expiry and revocation route. New situations outside that scope remain proposals.
 
@@ -402,17 +393,17 @@ A pause controls future runs. Check submitted actions separately. Compare the cu
 
 **Can I use this without technical knowledge or a collection of lessons?** Yes. With web access to the plugin you can [start with an interview](#discover) without coding. Keep a draft if the evidence is thin. A regular chat is fine for a one-off summary.
 
-**Will it read all my chats? Do I have to use it daily?** Installation doesn’t scan your account. You can supply one example whenever you like. Try a [reminder](#weekly) for regular reviews.
+**Will it read all my chats? Do I have to use it daily?** Installation does not scan your account. The starter prompt initially covers seven days of accessible work chats. Once active, the task needs new material it can access. You do not need to repeat the prompt.
 
 **How do I avoid keeping a bad rule?** Ask for facts, assumptions and evidence that would disprove it. If you requested an independent review, check who or which session actually reviewed it. Test before deciding to create a skill.
 
-**Can it create a personal skill?** Start with a proposal. Delivery depends on the available tool, the personal destination, permissions and your approval. [Test in a new chat](#verify) to distinguish saving a skill from finding it and using it.
+**Can it create a personal skill?** Yes. With an approved destination, rules and permissions, a supported tool can save the skill and check the result. [Test it on fresh material](#verify) to distinguish a save, discovery and actual use.
 
 **What if I switch devices or update and can’t find it?** Check your account, workspace, version, switches and visible skills. The public plugin and personal assets are maintained separately. Verify isolation across upgrades and uninstalls for each setup. Inspect before recreating anything.
 
 **Will I need a server or pay extra?** You don’t need your own server. The code uses the [MIT License](../LICENSE). Account access, usage limits and charges depend on the host.
 
-**What’s been verified?** Separate native tasks demonstrated read-only extraction from supplied fictional material and one independent scheduled run that wrote, saved and read back a new counterexample in an isolated private skill. Long-running unattended use, actual withdrawal during a run, automatic silence and device delivery still need separate evidence. Import and upgrade access can vary by account. [See the v1.1.2 release scope](release-v1.1.2.md)
+**What has been verified?** Prior isolated tests demonstrated read-only extraction from supplied fictional material and one scheduled counterexample edit. Long-term unattended use, actual withdrawal during a run, automatic silence and device delivery still need separate evidence. Import and upgrade access can vary by account. [See the current release scope](release-v1.2.0.md).
 
 <a id="phrases"></a>
 
@@ -482,7 +473,7 @@ Copy the full sentence in the first column. The last column lists related action
 
 | Try saying | What to expect | Related actions |
 |---|---|---|
-| Preview a Friday review. Don’t schedule it yet. | Distinguish reminders and automatic reviews. Check timing, sources and notifications. | `ets task create` |
+| Schedule the review we agreed on for Fridays. | Check the source, timing, notifications and equivalent tasks, then schedule and verify as authorized. | `ets task create` |
 | What was reviewed last time? Was the notice delivered? | Check the schedule, actual run, source coverage, report availability, whether candidate lessons and progress were saved, and whether notices were sent and delivered. | `ets task status` |
 | Pause this weekly review. Keep past lessons. | Check the named task and any run in progress. | `ets task manage` / `ets task edit` / `ets task pause` / `ets task resume` / `ets task cancel` |
 | Run this enabled review once now. | Check the mode. Don’t create or re-enable a task. | `ets task run` |

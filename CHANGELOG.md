@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.2.0
+
+- Start a real review with one bilingual [starter prompt](README.en.md#quick-start). Ask about outstanding choices together and continue independent work if one step is unavailable.
+- Request a daily local-time review with no imposed trial period. Respect earlier permission expiry and keep future edits separately scoped. Reuse matching skills and tasks.
+- Keep explicit read-only, preview, pause and save-only requests narrow. See [what changed](docs/release-v1.2.0.md) and [release evidence](tests/release-v1.2.0.md).
+
 ## v1.1.2
 
 - Use trusted native execution and account context for a scoped review. Preserve checks for expiry, revocation, limits and conflicts.

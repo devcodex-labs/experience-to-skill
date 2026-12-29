@@ -94,9 +94,9 @@ class ScheduledScope(unittest.TestCase):
         check_binding_text("Do not stop when chat_ref is null. Never treat a saved task alone as proof.")
 
     def test_release_requirements_stay_in_record(self):
-        record = (ROOT / "tests/release-v1.1.2.md").read_text(encoding="utf-8")
+        record = (ROOT / "tests/release-v1.2.0.md").read_text(encoding="utf-8")
         for f in REF.glob("*.md"):
-            self.assertNotRegex(f.read_text(encoding="utf-8"), r"G0[46]|v1\.1\.\d+")
+            self.assertNotRegex(f.read_text(encoding="utf-8"), r"G0[46]|v1\.\d+\.\d+")
         self.assertEqual(record.count("| G04 "), 4)
         self.assertEqual(record.count("| G06 "), 2)
         self.assertIn("](acceptance.md)", record)
@@ -130,18 +130,28 @@ class ScheduledScope(unittest.TestCase):
             self.assertTrue(attribution_hazard(RULES + "\n" + bad))
 
     def test_bilingual_navigation_and_opt_in(self):
+        record = (ROOT / "tests/release-v1.2.0.md").read_text(encoding="utf-8")
+        pending = "Decision: PENDING" in record.splitlines()
+        download = "1.1.2" if pending else "1.2.0"
         for zh, lang, key in [(True, "zh-CN", "仅追加反例"), (False, "en", "Append counterexamples only")]:
             readme = (ROOT / ("README.md" if zh else "README.en.md")).read_text(encoding="utf-8")
             guide = (ROOT / f"docs/guide.{lang}.md").read_text(encoding="utf-8")
             for doc in (readme, guide):
                 self.assertIn(key, doc)
                 self.assertIn("/releases/latest", doc)
-                self.assertIn("/releases/tag/v1.1.2", doc)
+                self.assertIn("#manual-check", doc)
                 self.assertIn("受限实验" if zh else "limited experiment", doc.lower())
                 self.assertNotRegex(doc, r"(?i)尚未发布|unreleased|candidate bundle")
-            for asset in ("experience-to-skill-1.1.2.zip)", "experience-to-skill-1.1.2.zip.sha256)"):
-                self.assertIn("/releases/download/v1.1.2/" + asset, guide)
-            self.assertIn("/archive/refs/tags/v1.1.2.zip", guide)
+            self.assertIn(f"/releases/tag/v{download}", guide)
+            for suffix in (".zip", ".zip.sha256"):
+                asset = f"experience-to-skill-{download}{suffix}"
+                self.assertIn(f"/releases/download/v{download}/{asset})", guide)
+            self.assertIn(f"/archive/refs/tags/v{download}.zip", guide)
+            if pending:
+                for doc in (readme, guide):
+                    self.assertNotIn("/releases/tag/v1.2.0", doc)
+                    self.assertNotIn("/releases/download/v1.2.0/", doc)
+                self.assertIn("b9cfd812fb8064675c410a61da6a772e0c91e516f82c80daa4d615cb4b6fb90f", guide)
             for anchor in ("weekly", "schedule-controls", "iteration", "download",
                            "permissions", "one-example", "weekly-log", "withdraw"):
                 self.assertIn(f'id="{anchor}"', guide)

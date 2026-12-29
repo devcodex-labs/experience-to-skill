@@ -18,91 +18,36 @@ Give the plugin that correction. It helps you identify what counts as evidence. 
 
 ## Get started
 
-In a regular [ChatGPT](https://chatgpt.com/) chat, type `@` and select `experience-to-skill` from the list. If you can select it, go straight to the prompt. If it is missing, check [private import on the web](docs/guide.en.md#chatgpt-import). For Codex CLI, follow the [source installation steps](docs/guide.en.md#codex-install).
+Open a new regular [ChatGPT](https://chatgpt.com/) chat, type `@` and select `experience-to-skill`. **If it is available, use it directly.** If a previous install is missing, check your account, workspace and whether the plugin is enabled before importing again. For a first install, follow [private import on the web](docs/guide.en.md#chatgpt-import).
 
-[Download v1.1.2](https://github.com/devcodex-labs/experience-to-skill/releases/tag/v1.1.2) · [Latest stable release](https://github.com/devcodex-labs/experience-to-skill/releases/latest) · [Which ZIP do I need?](docs/guide.en.md#download)
+[Latest stable release](https://github.com/devcodex-labs/experience-to-skill/releases/latest) · [Choose a ZIP](docs/guide.en.md#download) · [Check the full workflow](docs/guide.en.md#manual-check) · [Codex CLI installation](docs/guide.en.md#codex-install)
+
+This page describes **v1.2.0**. Check your installed version. The release page identifies the public download. [See the v1.2.0 acceptance status](tests/release-v1.2.0.md).
 
 <a id="quick-start"></a>
 
-## Capture a lesson and preview daily reviews with one prompt
+## Copy once to review your work now and start daily reviews
 
-**Copy the whole block. There are no blanks to fill in.** Add a de-identified correction or let ChatGPT ask you for one. You can change the time. Sending this starts a conversation. Saving and scheduling still need your approval.
-
-```text
-Use Experience to Skill to find a lesson worth keeping from my work
-and preview a daily review.
-
-Use only records I supply or explicitly authorize. If none, ask what I corrected
-recently and why. Prioritize decisions I often correct or where a mistake is costly.
-Suggest at most one lesson with evidence, steps and a counterexample.
-Distinguish duplicates, corrected facts and rule defects. Flag gaps as unresolved.
-
-Skip a new skill if ChatGPT alone or an existing skill already handles the job.
-Skip the lesson if nothing is worth keeping. Before proposing a new skill or an edit,
-say what I could stop correcting. Only add what an existing skill lacks.
-When drafting a skill, write its description entirely in English. Say when it
-applies and when it doesn't. Put an example in my own words in the body.
-
-Review new records and corrections daily at 23:00 Asia/Shanghai for 30 days.
-Suggestions only. Notify me only of new findings, decisions I need to make
-or new exceptions. Keep other runs quiet. Leave it off if this is unavailable.
-
-Show sources, private saves, skill creation or edits and scheduling together
-for separate approval. Draft only until I confirm. Then act as approved,
-avoid duplicates and verify the result. If active, show the next run and how to pause.
-```
-
-**What makes a skill worth keeping?** ChatGPT can turn meeting notes into a list on its own. Your editorial team might only schedule a story once the chair marks it “final,” even after a unanimous vote. If you keep reminding ChatGPT of that rule every week, add it to your meeting notes skill. When the chair marks a story final, only that story’s status changes.
-
-You can accept just one part, for example, “I agree with the rule. Give me a checklist only. Don’t save or schedule anything.” Check which source a scheduled task can read. Specify what may change before allowing skill edits. [See the conversation and first review](docs/guide.en.md#first-review).
-
-<details>
-<summary>Advanced option · Review past work and plan automatic examples</summary>
-
-Use this prompt instead of the short one if you have records ready. The initial 90-day window is a suggestion. Choose the specific source and access you want to allow. You can keep the rest of your chats private.
+**Paste this whole prompt into ChatGPT.** It allows a search of identifiable work chats from the last seven days and requests a daily task at 23:00. For a single case, just say “Use only this conversation. Extract a lesson without searching history, saving anything or scheduling a task.”
 
 ```text
-Use Experience to Skill to review past work and plan ongoing improvements
-to my personal skills. Propose an initial 90-day review. Use only sources
-I name and authorize that you can read. Exclude personal details and credentials.
-Ask if the source is unclear. Do not search other chats. Explain coverage and gaps.
+Use Experience to Skill to review my work now.
+You may use what I provide here and accessible ChatGPT work chats from the last 7 days. Exclude personal matters and sensitive information.
+Look for repeated corrections or costly mistakes. Give me a method I can reuse, the evidence and an exception.
 
-Find recurring mistakes I corrected and methods supported by evidence.
-Recommend up to three useful lessons. Skip those with insufficient evidence.
-Distinguish personal preferences, project conventions and general methods.
-Keep one-off exceptions local to the case.
-Check for duplicate events, practices and skills. Mark uncertain history.
-Separate corrected facts from rule defects. If coverage has gaps, keep the last
-verified progress point. Report those gaps and leave the overall result open.
-Skip a new skill if ChatGPT alone or an existing skill is enough. Only add what
-an existing skill lacks. For any change, say what I could stop correcting.
-When drafting a skill, describe its scope and exceptions entirely in English.
-Put an example in my own words in the body.
-Propose a private plugin and its first skill only if needed.
+Save worthwhile lessons privately. Reuse existing skills and create or improve personal skills only when needed.
+Create a daily ChatGPT task at 23:00 local time to review new work chats and corrections in the same scope until I pause or cancel it. Compare them with authorized skills and suggest improvements.
+Notify me only of new findings, decisions I need to make or new problems.
 
-Preview one native ChatGPT task at 23:00 Asia/Shanghai each day for 30 days,
-then stop. Review new material and corrections. Check for an existing task
-only within the authorized scope.
-Notify me only about new findings, decisions I need to make or new exceptions.
-Keep other runs quiet. Leave the task off if you cannot meet these terms.
-
-Show the effects and permissions for suggestions, private saves, creating
-or editing skills and enabling the task as separate choices.
-If useful, propose adding de-identified counterexamples to one existing
-private skill when the rule is sound and the evidence is sufficient. Limit it to one
-per run and 30 overall. Preserve rules, triggers and sharing. Specify the location,
-version, covered transitions, expiry, withdrawal route and recovery point.
-If continuing access, limits or in-flight withdrawal cannot be verified,
-keep edits at the suggestion stage.
-
-Group the decisions for me. Draft and preview only until I confirm.
-Then act only within the approved scope. Verify saves and changes.
-If the task is active, show the next run and how to pause.
+Group any outstanding decisions, including permission for future automatic edits. Act on what I’ve already authorized.
+Tell me what was saved, how to use it, whether the task is active and how to pause it.
 ```
 
-[Limit permission to add examples](docs/guide.en.md#one-example) · [Pause and withdraw](docs/guide.en.md#withdraw)
+**What happens next?** With usable material, you get a decision and an exception you can apply now. For example, “someone suggested training on Friday” stays a proposal. A later vote may confirm the training while leaving its date open. If there is no accessible evidence, share one correction and the reason for it.
 
-</details>
+You can approve the private destination, the specific skill change and the schedule together or choose just some of them. **A first save or edit grants no ongoing permission to rewrite a skill.** It is fine to skip a review that finds nothing useful to keep.
+
+**Next time**, if you created “Minutes review,” ask “Check these minutes. What did we decide and what is still a proposal?” If it doesn't match automatically, select your own “Minutes review” skill. [See the full example](docs/guide.en.md#first-review).
 
 <a id="support"></a>
 
@@ -110,31 +55,31 @@ If the task is active, show the next run and how to pause.
 
 | What you want | What to expect |
 |---|---|
-| Extract a lesson | Get a rule, counterexample and checklist. Draft only by default. |
+| Extract a lesson | Get a usable method, evidence and an exception now. A discussion alone does not change your personal assets. |
 | Create or update a personal skill | Check the target, change and permissions. Apply an authorized change where supported and verify the result. |
 | Detect duplicates and reuse skills | Compare accessible skills and processing records. Flag gaps for review. |
-| Review a corrections log on a schedule | Choose a source the scheduled task can read. Ask for suggestions only. A native task has completed a read-only review of supplied fictional material. |
+| Run daily reviews | Create or reuse a native task when the source and access can be verified for scheduled runs. Check status and next run, then check actual coverage after the first run. |
 | Let a task write a new example on its own | One independent scheduled run wrote a counterexample from fictional evidence, appended it to a designated private test skill, read it back and checked three cases. |
 | Keep collecting, saving or editing unattended | Limited experiments. Each run needs verifiable access, permission, revocation checks and relevant processing history. A one-time grant ends after that use. |
 | Stay quiet when nothing changes or deliver alerts to a device | Limited experiments. A visible report cannot prove device delivery. |
 
-Installation does not scan your chats, create tasks or edit personal skills. [See the verified scope and limits](docs/release-v1.1.2.md)
+Installation does not scan your chats, create tasks or edit personal skills. [See the verified scope and limits](docs/release-v1.2.0.md)
 
 <a id="review-cycle"></a>
 
 ## Scheduled reviews and skill updates
 
-Keep the original wording, your correction and the evidence for it. For example, a draft said “purchase approved” when the minutes said “proposed for approval” and the vote had yet to take place.
+The [starter prompt](#quick-start) requests 23:00 local time each day. Review seven days initially, then new records and corrections. You can change the time. Check existing tasks first. **You only send the prompt once.** Reviews continue until you pause or cancel the task. An earlier permission expiry stops the affected work.
 
-The [starter prompt](#quick-start) suggests a daily review at 23:00 Asia/Shanghai for 30 days. You can choose [a Friday review](docs/guide.en.md#weekly-log) instead. Pick one schedule and check for an existing task and source before creating anything.
+**Is it active?** Look for a name, active status, time zone and next run. Pause it in Scheduled or say “Pause the daily work review you just created. Keep my skills.” A proposal alone does not establish activation.
 
-**What if the task cannot read new material?** Paste a de-identified excerpt for a manual review. You can also choose [a reminder](docs/guide.en.md#weekly) to build a habit. Check notification preferences before activation. If the task cannot stay quiet as requested, leave it at the preview stage until you decide.
+**Will it see tomorrow’s work?** Scheduled runs may have less access. If necessary, choose an accessible [corrections log](docs/guide.en.md#weekly-log). If quiet runs cannot be guaranteed, decide whether to accept regular task notifications. Today's review and authorized saves can continue. Choose a [reminder](docs/guide.en.md#weekly) only if that's what you want.
 
 ### How do I keep an existing skill useful?
 
-If you already have a weekly task, update it in place.
+Once you have a “Minutes review” skill and a review task, you can say the following.
 
-> Adjust the weekly task we just discussed to compare the log with my “Minutes review” skill. Keep its time, source, expiry and notification settings. Identify rules that already work, facts that changed and genuine gaps. Suggest the smallest change with a counterexample and a way to test it. Wait for my approval before editing the skill. Only change this task's review instructions.
+> Update the review task we just discussed to check my “Minutes review” skill too. Keep the same source, timing, end conditions and notifications. Separate changes in facts from changes needed in the rules. Suggest the smallest edit and a counterexample. Wait for my approval before editing the skill.
 
 | What the review finds | What to do |
 |---|---|
@@ -228,13 +173,13 @@ A draft once turned a submitted request into a completed refund. Check the reque
 flowchart TD
     A["Your example or authorized records"] --> B["Find a useful decision, its evidence and exceptions"]
     B --> C["Check for overlap, conflicts and gaps"]
-    C --> D{"Where do you want to stop?"}
-    D --> E["Keep a draft"]
-    D --> F["Authorize saving a lesson and verify the result"]
-    D --> G["Review and authorize a new or updated skill"]
-    G --> H["Try fresh examples in a new chat"]
-    H --> I["Reuse it in daily work"]
-    I -->|Counterexample| B
+    C --> D["Give a reusable decision and an exception"]
+    D --> E["Resolve any open choices about saving, skills or scheduling"]
+    E --> F["Save the lesson or update the skill and verify it"]
+    E --> G["Activate the authorized review"]
+    F --> H["Apply it to new work"]
+    H -->|An exception| B
+    G -->|New evidence and corrections| B
 ```
 
 Review checks three kinds of overlap. Have you recorded this event before? Have you captured the same lesson? Does a skill already do this job? Preserve corrections to old events. Leave duplicate checks open when history is incomplete. Ask what evidence would overturn a conclusion before you adopt it.
@@ -267,9 +212,9 @@ Plugin and skill descriptions are in English. You can ask in English or Chinese.
 |---|---|
 | Discover a lesson | Which correction from this chat alone is most useful? |
 | Extract a method | Give me a one-sentence rule, its evidence and a counterexample. |
-| Save or improve a skill | Which example is missing from my minutes check? Suggest only. |
+| Save or improve a skill | Add the exception we approved to my Minutes review skill. Change just that part and show me the saved result. |
 | Review now | Review the log I supplied this week without scheduling anything. |
-| Schedule a review | Verify the source and expiry, then follow the [weekly example](docs/guide.en.md#weekly-log) to set up one native task. |
+| Schedule a review | Set up a daily review as in the [starter prompt](#quick-start). Check for an equivalent task first so I only have one. |
 | Manage or restore | Show what changed in the last version without restoring it. |
 
 You can also type `ets discover` in chat followed by material you’re allowed to analyze. [Browse all 34 request types](docs/guide.en.md#phrases)
@@ -282,9 +227,9 @@ You can also type `ets discover` in chat followed by material you’re allowed t
 
 Start with one project and a short period so you can check what the review covered.
 
-> Review only the last seven days of accessible records I’ve authorized for Project A. Show what you could and couldn’t see. Suggest up to three practices, with evidence, exceptions and overlap. Draft only.
+> Use only the last seven days of work records you can access and I authorize for Project A. Identify the most useful decision to reuse, its evidence and an exception. Tell me what you could actually check.
 
-[Start with past work, one case or a guided interview](docs/guide.en.md#discover). Choose a candidate and check the wording. Decide separately whether to save a lesson or create a skill. Test it on fresh material in a new chat.
+[Start with history, one example or an interview](docs/guide.en.md#discover). If you have already given specific permission, work can proceed. For a trial, say “Preview only. Don’t save anything or create a task.”
 
 <a id="privacy"></a>
 
@@ -302,6 +247,6 @@ Use your own skill for daily work. When an exception comes up, check the propose
 
 **What happens if I switch devices, upgrade or uninstall?** Check the account, workspace, version and skills you can actually see. The public plugin and personal assets are maintained separately. Verify availability and isolation for your setup. Manage deletion of personal records separately.
 
-[Full guide and FAQ](docs/guide.en.md#faq) · [Download the stable release](https://github.com/devcodex-labs/experience-to-skill/releases/latest) · [Verified scope and limits](docs/release-v1.1.2.md) · [中文指南](docs/guide.zh-CN.md)
+[Full guide and FAQ](docs/guide.en.md#faq) · [Download the stable release](https://github.com/devcodex-labs/experience-to-skill/releases/latest) · [Verified scope and limits](docs/release-v1.2.0.md) · [中文指南](docs/guide.zh-CN.md)
 
 [↑ Back to contents](#contents)
