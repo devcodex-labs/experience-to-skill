@@ -35,3 +35,7 @@ README.en.md SHA-256: 8eaf7fb82a128ae22ffff7b08136b42500bb5d855d94f2ca4261adda4e
 ## 独立复核结果
 
 独立审查者在同一份公开源码和安装包上复核了 57 项离线检查，两次重新打包和本页列出的 ZIP 逐字节一致。双语入口摘要吻合。旧版两种语言的提示词均能复现持续授权缺失，新版明确区分定时、写入和通知。审查仅支持本次例外发行，不作为宿主实际运行的证明。
+
+## 发行后核验
+
+[GitHub Release](https://github.com/devcodex-labs/experience-to-skill/releases/tag/v1.2.4) 和最新发行接口均返回 v1.2.4，标签对应提交 [eb22fab](https://github.com/devcodex-labs/experience-to-skill/commit/eb22faba657de84407c7a65fcd35ee68efd3e688)。[发行任务](https://github.com/devcodex-labs/experience-to-skill/actions/runs/52641228532)成功构建并逐字节比对重新下载的安装包、校验文件和许可证。安装包为 36,630 字节，三项文件摘要与本地打包结果一致。发行后恢复常规检查，当前例外记录不能用于其他发行。

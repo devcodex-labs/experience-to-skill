@@ -37,21 +37,7 @@ jobs:
           echo "b943e5de26b48af87982173c71d039c98999700e428532a178b5125a62b99831  $file" > "$file.sha256"
           sha256sum --check "$file.sha256"
           ETS_RELEASE_ZIP="$PWD/$file" python3 -B -m unittest discover -s tests
-          # Single user-authorized v1.2.4 exception. Do not carry this step forward.
-          test "$file" = 'experience-to-skill-1.2.4.zip'
-          echo "e24b9aba56faa34cded4b3c93a6c198a28f8274d35cd33cd51d9b079f4891233  tests/release-v1.2.4.md" | sha256sum --check -
-          grep -Fx 'Decision: EXCEPTION-V1.2.4' tests/release-v1.2.4.md
-          python3 -B - "$file" <<'PY'
-          import sys
-          from pathlib import Path
-          sys.path.insert(0, 'tests')
-          from check_release import RECORD, check, verify_archive
-          errors = check(RECORD.read_text(encoding="utf-8"), verify_archive(Path(sys.argv[1])))
-          for error in errors:
-              if error == 'No final approval' or error.endswith((': not passed', ': missing independent evidence reference', ': missing or altered evidence summary')):
-                  continue
-              raise SystemExit(error)
-          PY
+          python3 -B tests/check_release.py "$file"
       - name: Publish this commit and check all three downloads
         env:
           GH_TOKEN: ${{ github.token }}
