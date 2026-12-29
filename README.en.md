@@ -22,36 +22,43 @@ Open a new regular [ChatGPT](https://chatgpt.com/) chat, type `@` and select `ex
 
 [Latest stable release](https://github.com/devcodex-labs/experience-to-skill/releases/latest) · [Choose a ZIP](docs/guide.en.md#download) · [Check the full workflow](docs/guide.en.md#manual-check) · [Codex CLI installation](docs/guide.en.md#codex-install)
 
-This page describes **v1.2.1**. Check your installed version. The release page identifies the public download. [See the v1.2.1 acceptance status](tests/release-v1.2.1.md).
+This page describes **v1.2.2**. Check your installed version. The release page identifies the public download. [See the v1.2.2 acceptance status](tests/release-v1.2.2.md).
 
 <a id="quick-start"></a>
 
-## Start now and request daily reviews with one prompt
+## Copy this prompt to see which skills your work could become
 
-**Select the plugin and paste the whole block into ChatGPT.** It requests a review of all accessible work chats, private saves and a daily task. Future reviews suggest changes by default. You can separately [set up automatic improvements](#auto-improve).
+**Select the plugin and send the whole block.** Start with a list of candidates. Choose all, just the recommendations, individual items or more details. Nothing is saved, edited or scheduled before you confirm.
 
 ```text
 Use Experience to Skill to review my work now.
-You may use the material I provide and all accessible ChatGPT work chats with no date limit. Exclude personal matters, sensitive information and credentials.
-Save reusable lessons privately. Create or improve personal skills as needed.
+You may review what I provide and all accessible ChatGPT work chats with no date limit. Exclude personal matters, sensitive information and credentials.
 
-Create a daily task at 23:00 local time to review new work chats, corrections and gaps in the same scope until I pause or cancel it.
-Notify me only of new findings, decisions I need to make or new problems.
+First list every candidate skill you find. Group them by value, explain what each helps with and why, and let me choose.
+After I confirm, save only the selected lessons privately. Create or improve the selected personal skills as needed and tell me how to use them.
 
-Act on what I’ve already authorized. Ask about outstanding decisions together. Tell me what was saved, how to use it and whether the task is active.
+After I confirm, create a daily task at 23:00 local time to review new work chats, corrections and gaps in the same scope until I pause or cancel it.
+Notify me only of new findings, decisions I need to make or new problems. Tell me whether the task is active.
 ```
 
-### Three things to look for
+### Choose the practices you want to keep
 
-These are fictional results. Actual outcomes depend on access and permission. Expect an explanation for any unfinished step.
+In this fictional first reply, four skills are available to select, one is covered and one needs evidence. Earlier conversations are only partly accessible.
 
-| Your question | Example response |
-|---|---|
-| What did I learn? | Saved a private lesson. Find explicit approval before recording a proposal as a decision. |
-| How do I use it? | Created “Minutes review.” Select it in your personal plugin and ask “Check these minutes. What have we decided?” A suggestion for Friday training stays a proposal. |
-| What happens tomorrow? | Daily reviews are active. The next run is tomorrow at 23:00 local time. It will look for new lessons and suggest improvements. Saving future lessons or editing skills needs separate permission. |
+| ID | Skill | How it helps | Suggested action and reason |
+|---|---|---|---|
+| 01 | Minutes review | Separate proposals from decisions | Recommended new skill. Proposals repeatedly became firm decisions. |
+| 02 | Delivery check | Detect missing export rows | Recommended update. The existing skill checks fields but misses totals. |
+| 03 | Project handoff | Flag open decisions | Create. Several handoffs required a second check. |
+| 04 | Weekly summary | Separate progress, risks and requests | Create. The same sorting recurs each week. |
+| 05 | Invoice duplicates | Identify duplicate invoices | Already covered. Reuse the existing skill. |
+| 06 | Quote review | Check discount conditions | Needs evidence. One temporary discount cannot establish a rule. |
 
-Look for the actual destination and a working link or precise instructions for finding the skill. **A saved note or draft alone doesn’t mean a skill was created.** If no work records are available, share something you corrected and why.
+Reply **“Accept all”** (01–04), **“Recommended only”** (01 and 02) or **“Confirm 01 and 03.”** “Show me the change to 02” and “Skip for now” leave everything unchanged. Check the destination, proposed changes and schedule before you choose. To get the skills without a schedule, add “Don’t set up daily reviews.”
+
+**What should I get?** For 01 and 03, look for where the two lessons were saved, which skills are ready and whether daily reviews are active. Open the link or look up “Minutes review.” Next time, ask “Check these minutes. What have we decided?” A saved note alone cannot confirm skill creation.
+
+**Will reviews change my skills automatically?** By default, they find changes and suggest improvements. You can [set up automatic improvements](#auto-improve) separately.
 
 **How far back does it go?** Last year’s corrections count too. Larger reviews can proceed in batches. Check what was covered and what’s missing. A partial search can’t establish full coverage. [Already reviewed just the last few days?](docs/guide.en.md#resume-history)
 
@@ -71,13 +78,13 @@ For a single case, say “Use only this conversation. Extract a lesson without s
 | Keep collecting, saving or editing unattended | Limited experiments. Each run needs verifiable access, permission, revocation checks and relevant processing history. A one-time grant ends after that use. |
 | Stay quiet when nothing changes or deliver alerts to a device | Limited experiments. A visible report cannot prove device delivery. |
 
-Installation does not scan your chats, create tasks or edit personal skills. [See the verified scope and limits](docs/release-v1.2.1.md)
+Installation does not scan your chats, create tasks or edit personal skills. [See the verified scope and limits](docs/release-v1.2.2.md)
 
 <a id="review-cycle"></a>
 
 ## Scheduled reviews and skill updates
 
-The [starter prompt](#quick-start) requests 23:00 local time each day. You can change the time. **Once the task is active, you don’t need to repeat the prompt.** Each review checks new work, corrections and gaps left by earlier reviews. It skips verified work that hasn’t changed. Reviews continue until you pause or cancel the task. An earlier permission expiry stops the affected work.
+After you confirm your selection, the [starter prompt](#quick-start) requests daily reviews at 23:00 local time. You can change the time. **Once the task is active, you don’t need to repeat the prompt.** Each review checks new work, corrections and gaps left by earlier reviews. It skips verified work that hasn’t changed. Reviews continue until you pause or cancel the task. An earlier permission expiry stops the affected work.
 
 **Is it active?** Look for a name, active status, time zone and next run. Pause it in Scheduled or say “Pause the daily work review you just created. Keep my skills.” A proposal alone does not establish activation.
 
@@ -197,8 +204,9 @@ A draft once turned a submitted request into a completed refund. Check the reque
 flowchart TD
     A["Your example or authorized records"] --> B["Find a useful decision, its evidence and exceptions"]
     B --> C["Check for overlap, conflicts and gaps"]
-    C --> D["Give a reusable decision and an exception"]
-    D --> E["Resolve any open choices about saving, skills or scheduling"]
+    C --> D["List all candidates, benefits and reasons"]
+    D -->|Inspect or defer| I["Keep the list without writing"]
+    D -->|Choose and confirm| E["Act within the confirmed scope"]
     E --> F["Save the lesson or update the skill and verify it"]
     E --> G["Activate the authorized review"]
     F --> H["Apply it to new work"]
@@ -271,6 +279,6 @@ Use your own skill for daily work. When an exception comes up, check the propose
 
 **What happens if I switch devices, upgrade or uninstall?** Check the account, workspace, version and skills you can actually see. The public plugin and personal assets are maintained separately. Verify availability and isolation for your setup. Manage deletion of personal records separately.
 
-[Full guide and FAQ](docs/guide.en.md#faq) · [Download the stable release](https://github.com/devcodex-labs/experience-to-skill/releases/latest) · [Verified scope and limits](docs/release-v1.2.1.md) · [中文指南](docs/guide.zh-CN.md)
+[Full guide and FAQ](docs/guide.en.md#faq) · [Download the stable release](https://github.com/devcodex-labs/experience-to-skill/releases/latest) · [Verified scope and limits](docs/release-v1.2.2.md) · [中文指南](docs/guide.zh-CN.md)
 
 [↑ Back to contents](#contents)

@@ -24,8 +24,18 @@ def check_request(prompt, zh):
         ("请创建每天", "create a daily"), ("任务是否启用", "whether the task is active"),
         ("当地时间", "local time"), ("23:00", "23:00"), ("暂停或取消", "pause or cancel"),
         ("只在", "only of"), ("通知", "notify"),
-        ("已授权", "already authorized"), ("怎么用", "how to use"),
+        ("全部候选技能", "every candidate skill"), ("按价值分组", "group them by value"),
+        ("所选经验", "selected lessons"), ("选中的个人技能", "selected personal skills"),
+        ("怎么用", "how to use"),
     ]
+    order = (("让我选择", "我确认后", "私有保存", "创建或改进", "确认后", "创建每天")
+             if zh else ("let me choose", "after i confirm", "save only", "create or improve",
+                         "after i confirm", "create a daily"))
+    remaining = prompt.lower()
+    for step in order:
+        _, found, remaining = remaining.partition(step)
+        if not found:
+            raise ValueError("Selection must precede delivery and scheduling")
     if re.search(r"自动修[改订]|自动改技能|automatic edits|automatically edit", prompt, re.I):
         raise ValueError("Upfront permission request in the starter prompt")
     if re.search(r"(?:最近|近|过去)\s*[\d一二三四五六七八九十百]+\s*(?:天|周|个月|年)|"
@@ -41,6 +51,52 @@ def check_request(prompt, zh):
 
 
 class StarterTests(unittest.TestCase):
+    def test_both_writes_and_scheduling_wait_for_selection(self):
+        for zh, name, guard, all_items in (
+            (True, "README.md", "确认后", "全部候选技能"),
+            (False, "README.en.md", "After I confirm", "every candidate skill"),
+        ):
+            prompt = starter((ROOT / name).read_text(encoding="utf8"))
+            check_request(prompt, zh)
+            for at in (prompt.index(guard), prompt.rindex(guard)):
+                with self.subTest(name=name, offset=at), self.assertRaisesRegex(ValueError, "Selection"):
+                    check_request(prompt[:at] + prompt[at + len(guard):], zh)
+            with self.assertRaises(ValueError):
+                check_request(prompt.replace(all_items, "top 3"), zh)
+
+    def test_full_inventory_and_selectable_subset_in_both_examples(self):
+        # Concrete bilingual walkthrough. These IDs belong only to the example.
+        for name, new, update, covered, pending in (
+            ("README.md", "新建", "补充已有技能", "已有技能覆盖", "待核实"),
+            ("README.en.md", "new skill", "recommended update", "already covered", "needs evidence"),
+        ):
+            doc = (ROOT / name).read_text(encoding="utf8")
+            section = doc.split('<a id="quick-start">')[1].split('<a id="support">')[0]
+            rows = re.findall(r"^\| (\d+) \| (.+)$", section.lower(), re.M)
+            with self.subTest(name=name):
+                self.assertEqual([k for k, _ in rows], ["01", "02", "03", "04", "05", "06"])
+                listing = dict(rows)
+                for key, label in (("01", new), ("02", update), ("05", covered), ("06", pending)):
+                    self.assertIn(label, listing[key])
+                self.assertIn("01–04", section)
+                self.assertRegex(section, r"01(?:、| and )02")
+                self.assertRegex(section, r"01(?:、| and )03")
+
+    def test_runtime_selection_and_no_write_boundaries(self):
+        contract = (REF / "contract.md").read_text(encoding="utf8")
+        scope = contract.split("### Choose from a review")[1].split("### When a skill")[0]
+        for rule in ("Until the user chooses, do not save records or progress",
+                     "every distinct candidate found", "keep numbers stable",
+                     "Inspecting details or deferring grants no write",
+                     "Only selected, actionable items", "Unselected entries stay untouched",
+                     "hidden, future, covered and unresolved", "unknown number requires clarification",
+                     "An empty selection never activates conditional work"):
+            with self.subTest(rule=rule):
+                self.assertIn(rule, scope)
+        self.assertIn("union of candidates across batches", (REF / "experience.md").read_text())
+        self.assertIn("wait for the selection before any task change", (REF / "automation.md").read_text())
+        self.assertIn("Report each item", (REF / "personal-assets.md").read_text())
+
     def test_no_default_lookback_or_lost_gaps(self):
         for zh, name, gap, limits in (
             (True, "README.md", "遗漏", ("只看最近 7 天", "只查过去三个月")),
@@ -119,7 +175,7 @@ class StarterTests(unittest.TestCase):
 
     def test_first_use_links(self):
         for name in ["README.md", "README.en.md", "docs/guide.zh-CN.md", "docs/guide.en.md",
-                     "docs/start-v1.2.1.md", "docs/release-v1.2.1.md"]:
+                     "docs/start-v1.2.2.md", "docs/release-v1.2.2.md"]:
             src = ROOT / name
             for target in re.findall(r"\]\(([^()]+)\)", src.read_text(encoding="utf8")):
                 prefix = "https://github.com/devcodex-labs/experience-to-skill/blob/main/"
