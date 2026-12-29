@@ -1,18 +1,58 @@
 # Experience to Skill user guide
 
-Try a fictional meeting first. See whether you can turn the reason for a correction into a rule you can use next time. If you use ChatGPT on the web, skip the terminal commands.
+To use your own material, [copy the starter prompt](../README.en.md#quick-start). To try a sample first, use the [fictional minutes](#first-example). Web users can skip the terminal commands.
 
-[中文](guide.zh-CN.md) · [Introduction](../README.en.md) · [Choose a route](#start) · [Import](#chatgpt-import) · [Downloads](#download) · [Find a lesson](#discover) · [Create a skill](#personal-skill) · [How to ask](#intents) · [Scheduled reviews](#weekly) · [Permissions](#permissions) · [One example](#one-example) · [Improve a skill](#iteration) · [FAQ](#faq) · [34 request types](#phrases)
+[中文](guide.zh-CN.md) · [Introduction](../README.en.md) · [Choose a route](#start) · [First review](#first-review) · [Import](#chatgpt-import) · [Downloads](#download) · [Find a lesson](#discover) · [Create a skill](#personal-skill) · [How to ask](#intents) · [Scheduled reviews](#weekly) · [Permissions](#permissions) · [One example](#one-example) · [Improve a skill](#iteration) · [FAQ](#faq) · [34 request types](#phrases)
 
 <a id="start"></a>
 
-## 1. Open a web chat and try one example
+## 1. Select the plugin and start your first review
 
 - **Use ChatGPT on the web.** Open an ordinary chat at [ChatGPT](https://chatgpt.com/). Type `@`, then `experience-to-skill`, and select the plugin from the list. If you already have the trusted plugin page open, you can also use **Try in chat**. Check that the message box shows the selected plugin. If you see only a pasted address, clear it and select from the list. If names match, check the listing and version and skip test entries. Use an existing working installation.
 - **Can’t find it?** See [official private import](#chatgpt-import), or try the fictional example in an ordinary chat. The exercise requires no installation or upload.
 - **Already use Codex CLI?** Go to [Codex installation](#codex-install). You can skip the terminal if you’re using ChatGPT on the web.
 
 Plugin and skill descriptions are in English. You can ask in Chinese or English. Commands are optional.
+
+<a id="first-review"></a>
+
+### From one correction to your first review
+
+Select the plugin and send [the prompt in the README](../README.en.md#quick-start). Choose the short or advanced version. Try this fictional exchange in the same chat without creating a task.
+
+**Nothing written down yet?** Describe one sentence you corrected. With no material, the assistant should ask about that case first. If you already provided enough evidence, it can go straight to a draft.
+
+> **You**　I changed “Friday training confirmed” back to “Someone proposed training on Friday.” The minutes for M17 show a proposal and no vote. Use only this information. Don’t save anything.
+>
+> **A useful draft**　Look for the words that document a decision. Keep a proposal as a suggestion. A date alone cannot prove approval. If the group explicitly approved training but left the date open, write “Approved, date pending.”
+
+This gives you evidence to look for next time. “Be more careful” leaves out that judgment. Without relevant history, keep the draft and leave its novelty open.
+
+If your only note is “I changed the header to blue for today’s screenshot”, there may be nothing to keep. A review can end without creating a skill.
+
+**See the choices together.** Approve only the parts you want. The others can stay at the draft stage.
+
+| Your goal | What to specify | What to check |
+|---|---|---|
+| Find lessons in past work | Name an authorized source and time range, such as 90 days of corrections to minutes | Check actual coverage and gaps. Paste a de-identified excerpt if necessary. |
+| Keep the lesson | Choose a private destination and the exact material to save | Check the saved text on read-back. If unsaved, keep your own copy. |
+| Reuse it next time | Compare any existing minutes skill first. If there is a gap, confirm the private plugin and first skill or the specific change. | Check the version and difference, then [try two new cases](#verify). |
+| Review daily | Confirm a source the task can read, time zone, start and end, notifications and allowed actions | Check the actual status and next run. Inspect coverage and suggestions after the first run. |
+
+**Want only a daily or weekly report?** For example, reply “Use the log we checked for daily reviews. Suggestions only. Do not save lessons or edit skills. Use the schedule we previewed.” Leave the task off if it cannot keep unchanged results quiet as requested. If you want a result every time instead, explicitly allow native result notifications.
+
+**What will tomorrow’s review cover?** For a daily review at 23:00 Asia/Shanghai, check new records and corrections from the last verified cutoff up to, but excluding, the current cutoff. If no progress was saved, provide the earlier summary and its known time range. A single excerpt only establishes what was in that excerpt.
+
+**Check what changes with new material.** Assume these cases come from the same log and earlier decisions and processing history are verified. Consider each row separately.
+
+| What happened next | What a useful review would say |
+|---|---|
+| M17 received formal approval. The same approval arrived twice. | Count one factual correction and skip the duplicate. The method still works. |
+| M18 was approved without a date | Record “Approved, date pending.” Reuse the method on the new event. |
+| M19 was misclassified because an older rule looked only for the word “approved” in “not yet approved” | Suggest a revised decision test and a contrasting case. Permission to append examples alone cannot change the rule. |
+| The second half of the log was unavailable | Report the gap and keep the last verified progress point. Unread material cannot support a no-change claim. |
+
+Choose either a daily or a weekly review. Check for a matching task first. [Change the schedule](#cadence) · [Authorize an example](#one-example) · [Verify the first run](#run-check) · [Pause and withdraw](#withdraw)
 
 <a id="first-example"></a>
 
@@ -196,8 +236,7 @@ This conversation is fictional. Base your own practice on evidence. If the same 
 
 Try a suggestion using the material you provide now. A reminder only asks you for notes. Long-running unattended operation, automatic silence and notification delivery are limited experiments. Leave the affected task off if continuing authority, revocation or notification preferences cannot be honored.
 
-[Choose a schedule](#cadence) · [Set up weekly suggestions](#weekly-log) · [Add one example](#one-example) · [Review next week’s changes](#iteration) · [Pause and withdraw](#withdraw)
-[Choose a schedule](#cadence) · [Turn findings into a proposed change](#iteration) · [Manage the task](#schedule-controls)
+[Daily review setup](#first-review) · [Choose a schedule](#cadence) · [Set up weekly suggestions](#weekly-log) · [Add one example](#one-example) · [Review next week’s changes](#iteration) · [Pause and withdraw](#withdraw)
 
 | Mode | Who supplies the material? | When to use it |
 |---|---|---|
@@ -290,6 +329,8 @@ Suppose a report you can use contains two print quotes. On the first order, A ch
 > Read only the report I specify. Show the two quotes you found, then compare them with my current method. What can I keep? Which conditions are missing? What should I do if a charge is unknown? Suggest a change only. Do not save or schedule anything.
 
 Keep the existing comparison and add one check. Compare totals including tax and shipping, and verify unknown charges first. If the rule already exists, check which method ran before adding it again. If the report is inaccessible, ask for a list of gaps and use only the excerpts you supply separately.
+
+<a id="run-check"></a>
 
 ### Did it actually run?
 
