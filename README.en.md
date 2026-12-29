@@ -24,18 +24,24 @@ In a regular [ChatGPT](https://chatgpt.com/) chat, type `@` and select `experien
 
 <a id="quick-start"></a>
 
-## Start a personal skill and plan daily reviews with one prompt
+## Capture a lesson and preview daily reviews with one prompt
 
 **Copy the whole block. There are no blanks to fill in.** Add a de-identified correction or let ChatGPT ask you for one. You can change the time. Sending this starts a conversation. Saving and scheduling still need your approval.
 
 ```text
-Use Experience to Skill to turn lessons from my work into personal skills
+Use Experience to Skill to find a lesson worth keeping from my work
 and preview a daily review.
 
 Use only records I supply or explicitly authorize. If none, ask what I corrected
-recently and why. Give one useful lesson with evidence, steps and a counterexample.
-Skip it if nothing qualifies. Reuse existing skills. Distinguish duplicates,
-corrected facts and rule defects. Flag gaps as unresolved.
+recently and why. Prioritize decisions I often correct or where a mistake is costly.
+Suggest at most one lesson with evidence, steps and a counterexample.
+Distinguish duplicates, corrected facts and rule defects. Flag gaps as unresolved.
+
+Skip a new skill if ChatGPT alone or an existing skill already handles the job.
+Skip the lesson if nothing is worth keeping. Before proposing a new skill or an edit,
+say what I could stop correcting. Only add what an existing skill lacks.
+When drafting a skill, write its description entirely in English. Say when it
+applies and when it doesn't. Put an example in my own words in the body.
 
 Review new records and corrections daily at 23:00 Asia/Shanghai for 30 days.
 Suggestions only. Notify me only of new findings, decisions I need to make
@@ -46,7 +52,7 @@ for separate approval. Draft only until I confirm. Then act as approved,
 avoid duplicates and verify the result. If active, show the next run and how to pause.
 ```
 
-**What happens next?** Suppose you say, “Someone proposed training on Friday. There was no vote.” The first draft should keep it as a proposal. Later approval changes the status of that event. The original method still works.
+**What makes a skill worth keeping?** ChatGPT can turn meeting notes into a list on its own. Your editorial team might only schedule a story once the chair marks it “final,” even after a unanimous vote. If you keep reminding ChatGPT of that rule every week, add it to your meeting notes skill. When the chair marks a story final, only that story’s status changes.
 
 You can accept just one part, for example, “I agree with the rule. Give me a checklist only. Don’t save or schedule anything.” Check which source a scheduled task can read. Specify what may change before allowing skill edits. [See the conversation and first review](docs/guide.en.md#first-review).
 
@@ -68,8 +74,11 @@ Keep one-off exceptions local to the case.
 Check for duplicate events, practices and skills. Mark uncertain history.
 Separate corrected facts from rule defects. If coverage has gaps, keep the last
 verified progress point. Report those gaps and leave the overall result open.
-Prefer reuse or a small improvement. Propose a private plugin and its first
-personal skill only if needed.
+Skip a new skill if ChatGPT alone or an existing skill is enough. Only add what
+an existing skill lacks. For any change, say what I could stop correcting.
+When drafting a skill, describe its scope and exceptions entirely in English.
+Put an example in my own words in the body.
+Propose a private plugin and its first skill only if needed.
 
 Preview one native ChatGPT task at 23:00 Asia/Shanghai each day for 30 days,
 then stop. Review new material and corrections. Check for an existing task
@@ -250,7 +259,9 @@ Review checks three kinds of overlap. Have you recorded this event before? Have 
 
 ## How do I ask for the right action?
 
-Plugin and skill descriptions are in English. Ask in English or Chinese, or specify a reply language. **Select the plugin for the most reliable start.** A clear request to review your work may also match automatically. [Check existing activity](docs/guide.en.md#first-example) if you need to know. A formatting request or “just discuss this, don’t record it” should leave experience capture off.
+**Select `experience-to-skill` to capture or review a lesson. For everyday work, select the personal skill that holds your rule.** For example, select your meeting notes skill and ask “Which stories can we schedule?” A formatting request alone should leave experience capture off.
+
+Plugin and skill descriptions are in English. You can ask in English or Chinese. ChatGPT may match a skill automatically, but a correct answer alone does not prove it did. For important decisions, select the skill and [check the activity record](docs/guide.en.md#first-example). “Just discuss this, don’t record it” should leave the lesson unsaved.
 
 | Goal | What to say |
 |---|---|
