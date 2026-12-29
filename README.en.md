@@ -28,22 +28,26 @@ This page describes **v1.2.0**. Check your installed version. The release page i
 
 ## Copy once to review your work now and start daily reviews
 
-**Paste this whole prompt into ChatGPT.** It allows a search of identifiable work chats from the last seven days and requests a daily task at 23:00. For a single case, just say “Use only this conversation. Extract a lesson without searching history, saving anything or scheduling a task.”
+**Paste this whole prompt into ChatGPT.** It requests a first review with no date limit, then daily checks at 23:00 for new work, corrections and gaps. For a single case, just say “Use only this conversation. Extract a lesson without searching history, saving anything or scheduling a task.”
 
 ```text
 Use Experience to Skill to review my work now.
-You may use what I provide here and accessible ChatGPT work chats from the last 7 days. Exclude personal matters and sensitive information.
+For the first review, you may use what I provide here and all past ChatGPT work chats you can access and clearly identify as work, with no date limit. Exclude personal matters, sensitive information and credentials.
+Work in batches if needed. Resume from verified progress and skip unchanged records already checked. Tell me what you actually checked and what remains unchecked.
 Look for repeated corrections or costly mistakes. Give me a method I can reuse, the evidence and an exception.
 
 Save worthwhile lessons privately. Reuse existing skills and create or improve personal skills only when needed.
-Create a daily ChatGPT task at 23:00 local time to review new work chats and corrections in the same scope until I pause or cancel it. Compare them with authorized skills and suggest improvements.
+Create a daily ChatGPT task at 23:00 local time until I pause or cancel it. Check for an existing task first to avoid duplicates.
+The task may review new work chats and corrections within the same authorized scope and fill gaps in earlier reviews. Compare findings with authorized skills and suggest improvements.
 Notify me only of new findings, decisions I need to make or new problems.
 
 Group any outstanding decisions, including permission for future automatic edits. Act on what I’ve already authorized.
 Tell me what was saved, how to use it, whether the task is active and how to pause it.
 ```
 
-**What happens next?** With usable material, you get a decision and an exception you can apply now. For example, “someone suggested training on Friday” stays a proposal. A later vote may confirm the training while leaving its date open. If there is no accessible evidence, share one correction and the reason for it.
+**How far back does it go?** Last year’s corrections count too. What ChatGPT can find depends on the records it can access. A partial search should identify gaps without claiming complete coverage. [Already reviewed just the last few days?](docs/guide.en.md#resume-history)
+
+**What happens next?** With usable material, you get decisions and exceptions you can apply now. For example, “someone suggested training on Friday” stays a proposal. A later vote may confirm the training while leaving its date open. If there is no accessible evidence, share one correction and the reason for it.
 
 You can approve the private destination, the specific skill change and the schedule together or choose just some of them. **A first save or edit grants no ongoing permission to rewrite a skill.** It is fine to skip a review that finds nothing useful to keep.
 
@@ -69,7 +73,7 @@ Installation does not scan your chats, create tasks or edit personal skills. [Se
 
 ## Scheduled reviews and skill updates
 
-The [starter prompt](#quick-start) requests 23:00 local time each day. Review seven days initially, then new records and corrections. You can change the time. Check existing tasks first. **You only send the prompt once.** Reviews continue until you pause or cancel the task. An earlier permission expiry stops the affected work.
+The [starter prompt](#quick-start) requests 23:00 local time each day. You can change the time. **Once the task is active, you don’t need to repeat the prompt.** Each review checks new work, corrections and gaps left by earlier reviews. It skips verified work that hasn’t changed. Reviews continue until you pause or cancel the task. An earlier permission expiry stops the affected work.
 
 **Is it active?** Look for a name, active status, time zone and next run. Pause it in Scheduled or say “Pause the daily work review you just created. Keep my skills.” A proposal alone does not establish activation.
 
@@ -225,7 +229,7 @@ You can also type `ets discover` in chat followed by material you’re allowed t
 
 ## Can I learn from older conversations?
 
-Start with one project and a short period so you can check what the review covered.
+Yes. The [starter prompt](#quick-start) covers all accessible work history. You can narrow the scope to a project or a time period if you prefer.
 
 > Use only the last seven days of work records you can access and I authorize for Project A. Identify the most useful decision to reuse, its evidence and an exception. Tell me what you could actually check.
 

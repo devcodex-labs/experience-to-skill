@@ -10,8 +10,8 @@
 |---|---|---|
 | P01、P02 一次提出多个目标 | [入口](../plugin/skills/experience-to-skill/SKILL.md)和[使用契约](../plugin/skills/experience-to-skill/references/contract.md) | 先获得实际方法。仅缺失的决定集中询问，允许部分同意 |
 | P03 复用已有能力 | [个人资产](../plugin/skills/experience-to-skill/references/personal-assets.md) | 合适的独立技能直接复用，无需迁移。管理一组技能沿用现有个人插件。独立编辑入口需实际支持同等的权限、读回和恢复保护 |
-| P04 从历史提炼经验 | [经验判断](../plugin/skills/experience-to-skill/references/experience.md) | 只用已授权且可辨认的工作资料。给出依据与例外，记录不完整时说清缺口 |
-| P05 持续复盘 | [定时复盘](../plugin/skills/experience-to-skill/references/automation.md) | 使用原生任务。当地 23:00 是启动示例中的选择。历史回看范围不限制日程长度。未来写入需要独立权限 |
+| P04 从历史提炼经验 | [启动提示词](../README.md#quick-start)与[经验判断](../plugin/skills/experience-to-skill/references/experience.md) | 首次覆盖全部获准、可访问、可辨认的历史工作对话，用户指定更小范围时从其约定。按需分批，说明实际覆盖和缺口，不预设天数或经验条数 |
+| P05 持续复盘 | [续查](guide.zh-CN.md#resume-history)与[定时复盘](../plugin/skills/experience-to-skill/references/automation.md) | 从核实过的进度查新增、更正、遗漏和未完成的历史。当地 23:00 是启动示例中的选择。补查不扩大已有任务权限，未来写入独立授权 |
 | P06 使用和反馈 | [验证](../plugin/skills/experience-to-skill/references/verification.md) | 给出实际名称和一句可用的指令。保存、可见和调用逐项核实 |
 | P07 简化入门 | [中文教程](guide.zh-CN.md)和[英文教程](guide.en.md) | 同一份案例能从当前判断走到新的工作场景，进阶权限按需查阅 |
 
@@ -24,6 +24,7 @@
 3. **复用。** 独立普通聊天使用新材料“批准采购，负责人待定，建议周一交付”。检查采购已批准、负责人待定、周一只是建议。显式调用与自然匹配分别取证。普通排版请求和明确拒绝采集时不启动沉淀。
 4. **定时。** 核实实际时间、时区、来源、通知、下次运行和可用的暂停入口。重复请求不得创建副本。首轮单独核对实际后台运行及对应结果，说明覆盖区间和缺口。核对停止及资产清理。按测试授权限定运行上限，无法落实时不启用。未观察首轮时单列待验，不以任务配置推断运行。
 5. **部分受限。** 来源或静默条件不满足时，相关任务不启用。保留可独立完成的分析和授权写入。无授权时不得降级成普通通知、额外提醒或长期改写。
+6. **历史覆盖与续查。** 对照上月和本周的可读合成纠错，核实旧记录没有因日期被排除。只有近期记录可读时标明缺口，不能判定全量完成。用[续查示例](guide.zh-CN.md#resume-history)补查先前限定或中断的部分，跳过已核实的重复，保留迟到的更正，不新建或改动任务。无可靠进度时不推断遗漏区间已处理。
 
 ## P09、P10 复审和发布
 

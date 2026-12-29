@@ -18,7 +18,9 @@ Plugin and skill descriptions are in English. You can ask in Chinese or English.
 
 ### Your first review and what happens tomorrow
 
-Select the plugin and [paste the full prompt](../README.en.md#quick-start). It looks for lessons in the material you allow. If nothing is accessible, answer one question. What did you correct recently, and why?
+Select the plugin and [paste the full prompt](../README.en.md#quick-start). The first review covers your supplied material and all authorized, accessible ChatGPT conversations clearly identifiable as work, with no date limit. It excludes personal matters, sensitive information, credentials and chats of uncertain relevance. If nothing is accessible, share something you corrected and why.
+
+**What if there’s a lot to review?** ChatGPT can work in batches, share useful methods early and continue within the same permission without asking again for every batch. Evidence and reuse value determine how many lessons to keep and whether a new skill would help. Check what was reviewed and what’s missing. A few search results can’t establish full coverage.
 
 Here’s a fictional example of the conversation and how to check the outcome.
 
@@ -36,7 +38,7 @@ Here’s a fictional example of the conversation and how to check the outcome.
 
 **Try it on new work.** In a new chat, ask “Check these minutes. Training was approved. The date is open. Someone suggested Alex as host.” Expect an approved event, an unknown date and a proposed host. Select Minutes review if necessary. If the saved skill isn’t visible yet, use the rule directly for now and avoid creating a duplicate.
 
-**Tomorrow’s review** looks for new work and corrections since the last verified cutoff. If a task only sees part of the material, it should describe that coverage. When prior progress is unknown, report the period checked and leave other records unresolved.
+**Tomorrow’s review** resumes from verified progress, checking new work, corrections and gaps in earlier reviews within the authorized scope. A correction from last year found today might change a previous decision. If the task cannot see some chats or verify earlier progress, it should report what it actually checked and leave the rest open.
 
 | What happened next | Expected result |
 |---|---|
@@ -47,14 +49,24 @@ Here’s a fictional example of the conversation and how to check the outcome.
 
 For practice, use the fictional example below. For existing tasks, [change the schedule](#cadence), [allow one example](#one-example), [check the first run](#run-check) or [pause](#schedule-controls).
 
+<a id="resume-history"></a>
+
+### How do I continue after a short or interrupted review?
+
+Send this in the original chat. It expands this review only. Existing scheduled permissions stay the same.
+
+> For this review, include all accessible ChatGPT conversations clearly identifiable as work, with no date limit. Exclude personal matters, sensitive information and credentials. Resume from verified progress. Skip unchanged records already checked, fill gaps and check corrections. Tell me what you covered and what’s still missing. Don’t create or change scheduled tasks.
+
+If progress is uncertain, check the previous coverage report. A task’s last run time cannot establish coverage. To include older records in future runs too, specify the existing task and the wider source permissions, then check the updated task. A one-time catch-up needs no schedule change.
+
 <a id="manual-check"></a>
 
 ### Check the full workflow yourself
 
-**Choose your material first.** The starter requests access to seven days of work chats, private saves and a real daily task. For an isolated run of the exact prompt, use a regular environment containing only fictional work records where you can clean up test assets. On a personal account you can use the [read-only exercise](#first-example) or narrow the source to a supplied fictional case before sending. A narrower run verifies only those permissions.
+**Choose your material first.** The starter allows a review of all accessible chats clearly identifiable as past work and requests private saves and a real daily task. For an isolated run of the exact prompt, use a regular environment containing only fictional work records where you can clean up test assets. On a personal account you can use the [read-only exercise](#first-example) or narrow the source to a supplied fictional case before sending. A narrower run verifies only those permissions.
 
 1. **Check the version.** In a fresh regular chat, type `@` and select `experience-to-skill`. Check for `1.2.0`. Skip installation if updated. If the version is hidden, inspect the existing plugin details instead of inferring it from the answer.
-2. **Review now.** Send the entire [starter prompt](../README.en.md#quick-start) once. If asked for a case, say “Twice this week I corrected ‘Friday training confirmed’ to ‘Someone proposed Friday training’ because we hadn’t voted.” Look for the evidence and an exception.
+2. **Review now.** Identify a work record from last month and a recent one you can verify. Send the entire [starter prompt](../README.en.md#quick-start) once. Check whether the review considered both records or reported any gaps. If asked for a case, say “Twice I corrected ‘Friday training confirmed’ to ‘Someone proposed Friday training’ because we hadn’t voted.” Look for the evidence and an exception.
 3. **Check private storage and the skill.** Review who can see the destination and what would change. Approve only the intended scope. For fictional tests use a separate target and protect existing skills. Check the saved rule by reading it back and identify the skill created or reused. An answer alone does not establish a save.
 4. **Try new work in another chat.** Without selecting a plugin, ask “Check these minutes. Purchasing was approved. No owner was assigned. Someone suggested delivery on Monday. What’s settled?” Check the activity record. Then explicitly select the personal skill with a different example. Expect an approved purchase, an unknown owner and a tentative date. Leave automatic matching unverified without invocation evidence.
 5. **Check the task.** Inspect the name, source, time zone, next run and active status. Ask “Check that there is only one review for this purpose. Don’t create or run anything.” After the first run check coverage and its actual result. The schedule alone cannot prove execution. Record any source or notification restriction that prevents activation.
@@ -129,9 +141,9 @@ The first list can show `experience-to-skill` as `not installed`. After installi
 
 Choose one starting point. Share only permitted excerpts. Remove unrelated names, customer IDs and credentials. Replace anything in brackets with your own details.
 
-**You have past records.** Start with one project and a short period.
+**You have past records.** You can focus on one project and optionally choose start and end dates.
 
-> Review only the [work records] you can access with my permission for [project] over the last seven days. Give the dates in Shanghai time. List what you could and couldn’t see. Rank up to three practices by reuse value. For each, show evidence, a counterexample and how it relates to existing methods. Draft only. Don’t save or schedule anything.
+> Review only the [work records] you can access with my permission for [project]. List what you checked and any gaps. Rank the practices by reuse value. For each, show evidence, a counterexample and how it relates to existing methods. Draft only. Don’t save or schedule anything.
 
 Look for a specific source for each claim. If the records are unavailable, paste two anonymized excerpts. Try “Expand only the second item. Separate the source evidence from your suggestions.” Leave gaps open.
 
@@ -393,7 +405,7 @@ A pause controls future runs. Check submitted actions separately. Compare the cu
 
 **Can I use this without technical knowledge or a collection of lessons?** Yes. With web access to the plugin you can [start with an interview](#discover) without coding. Keep a draft if the evidence is thin. A regular chat is fine for a one-off summary.
 
-**Will it read all my chats? Do I have to use it daily?** Installation does not scan your account. The starter prompt initially covers seven days of accessible work chats. Once active, the task needs new material it can access. You do not need to repeat the prompt.
+**Will it read all my chats? Do I have to use it daily?** Installation does not scan your account. The starter prompt sets no date limit for the first review. Only authorized, accessible work material is in scope. Missing records stay unresolved. Once active, the task still needs access to its sources. You do not need to repeat the prompt.
 
 **How do I avoid keeping a bad rule?** Ask for facts, assumptions and evidence that would disprove it. If you requested an independent review, check who or which session actually reviewed it. Test before deciding to create a skill.
 
