@@ -80,11 +80,9 @@
 
 ### 自己验证一次完整流程
 
-**仅供 V1.2.5 复核。** 使用测试包时，第 1 步核对 1.2.5，安装包 SHA-256 为 `5a3f29fdac2885ad732004fd1664ab74332d56d0953b2e5aa9aa2709b4016c0a`。下方稳定版下载仍对应 V1.2.4。
-
 **先选用哪种资料。** 首页提示词会授权回顾所有可访问且能辨认的历史工作对话，确认选择后才会按授权私有保存和设置真实的每日任务。想用原文做隔离验收，请只在有虚构工作记录、能清理测试资产的普通聊天环境进行。个人账号只想试一个例子时，先看下方[只读练习](#first-example)，或在发送前把资料范围改成仅限你提供的虚构案例。后者只能验证你实际允许的部分。
 
-1. **确认版本。** 新建普通聊天，输入 `@` 并点选 `experience-to-skill`，核对版本为 `1.2.4`。已更新就跳过安装。若详情未显示版本，请核对已有插件信息，别凭回复内容判断版本。
+1. **确认版本。** 新建普通聊天，输入 `@` 并点选 `experience-to-skill`，核对版本为 `1.2.5`。已更新就跳过安装。若详情未显示版本，请核对已有插件信息，别凭回复内容判断版本。
 2. **先检查清单。** 选取一条能核对的上月记录和近期记录，尽量涵盖四种不同工作方法。复制[启动提示词](../README.md#quick-start)发送一次。核对实际覆盖和缺口，检查低优先级候选是否也列出、同类经验是否合并、已有技能是否标为复用。对照两组选项的数量与编号，核对已移除、停用和待核实项目均未入选。此时不应有保存、技能写入、新建或改动任务，应列明确认后允许的自动操作和目标库，无需重复询问。
 3. **只选一部分。** 先用实际编号问“先看这项的详细内容”，核对没有写入。按清单中的实际编号确认其中几项，核对目标、可见性、改动和任务安排。读回所选项，确认未选项没有变动，已有覆盖的没有重复创建。“设置自动改进”只打开方案，不授权修改。
 4. **换个聊天使用。** 先不点选任何插件，发送「请核对纪要。采购已获批准，负责人待定。有人建议周一交付。哪些已经确定？」查看实际调用记录。再明确选用刚才的个人技能，用另一份新材料测试。采购已批准，负责人仍未定，周一只是建议。没有调用证据时，自然匹配仍待核实。
@@ -117,17 +115,17 @@
 
 ### 安装包与校验
 
-**已安装 1.2.4？** 直接[检查使用效果](#manual-check)。下表对应 [v1.2.4](https://github.com/devcodex-labs/experience-to-skill/releases/tag/v1.2.4)。启用写入和定时复盘前请查看[尚未验证的范围](release-v1.2.4.md)。更新版本请查[最新稳定版](https://github.com/devcodex-labs/experience-to-skill/releases/latest)。
+**已安装 1.2.5？** 直接[检查使用效果](#manual-check)。下表对应 [v1.2.5](https://github.com/devcodex-labs/experience-to-skill/releases/tag/v1.2.5)。启用写入和定时复盘前请查看[尚未验证的范围](release-v1.2.5.md)。更新版本请查[最新稳定版](https://github.com/devcodex-labs/experience-to-skill/releases/latest)。
 
 | 使用方式 | 需要的文件 |
 |---|---|
-| ChatGPT 支持私有导入 | [experience-to-skill-1.2.4.zip](https://github.com/devcodex-labs/experience-to-skill/releases/download/v1.2.4/experience-to-skill-1.2.4.zip)，保持压缩 |
-| 校验插件包 | [同名 SHA-256 文件](https://github.com/devcodex-labs/experience-to-skill/releases/download/v1.2.4/experience-to-skill-1.2.4.zip.sha256) |
-| Codex CLI 安装 | [Source code (zip)](https://github.com/devcodex-labs/experience-to-skill/archive/refs/tags/v1.2.4.zip)，解压源码并保留隐藏目录 |
+| ChatGPT 支持私有导入 | [experience-to-skill-1.2.5.zip](https://github.com/devcodex-labs/experience-to-skill/releases/download/v1.2.5/experience-to-skill-1.2.5.zip)，保持压缩 |
+| 校验插件包 | [同名 SHA-256 文件](https://github.com/devcodex-labs/experience-to-skill/releases/download/v1.2.5/experience-to-skill-1.2.5.zip.sha256) |
+| Codex CLI 安装 | [Source code (zip)](https://github.com/devcodex-labs/experience-to-skill/archive/refs/tags/v1.2.5.zip)，解压源码并保留隐藏目录 |
 
 用可信的本地工具计算插件 ZIP 的 SHA-256。也可以只提供这个公开安装包，请助手“只计算附件实际字节的 SHA-256，给完整 64 位结果，不上传到其他服务、不安装”。无法计算就保留待核实。结果与同版校验文件不一致时停止安装。
 
-v1.2.4 插件 ZIP 的 SHA-256 为 `b943e5de26b48af87982173c71d039c98999700e428532a178b5125a62b99831`。
+v1.2.5 插件 ZIP 的 SHA-256 为 `5a3f29fdac2885ad732004fd1664ab74332d56d0953b2e5aa9aa2709b4016c0a`。
 
 <a id="chatgpt-import"></a>
 
@@ -468,7 +466,7 @@ codex plugin list --marketplace devcodex-labs
 
 **需要服务器或额外付费吗？** 使用本项目无需自建服务器。代码按 [MIT 许可证](../LICENSE) 开源，账号权限、额度和费用以所用平台为准。
 
-**验证到了哪一步？** 此前的隔离测试分别验证了用虚构材料做只读提炼和后台自主补写一条反例。长期无人值守、运行中撤权、自动静默和设备送达仍需分别验证。不同账号的导入和升级权限可能不同。[查看本版范围与证据](release-v1.2.4.md)
+**验证到了哪一步？** 此前的隔离测试分别验证了用虚构材料做只读提炼和后台自主补写一条反例。长期无人值守、运行中撤权、自动静默和设备送达仍需分别验证。不同账号的导入和升级权限可能不同。[查看本版范围与证据](release-v1.2.5.md)
 
 <a id="phrases"></a>
 

@@ -22,7 +22,7 @@ Open a new regular [ChatGPT](https://chatgpt.com/) chat, type `@` and select `ex
 
 [Latest stable release](https://github.com/devcodex-labs/experience-to-skill/releases/latest) · [Choose a ZIP](docs/guide.en.md#download) · [Check the full workflow](docs/guide.en.md#manual-check) · [Codex CLI installation](docs/guide.en.md#codex-install)
 
-This page describes **v1.2.4**. Check your installed version. The release page identifies the public download. [See the v1.2.4 acceptance status](tests/release-v1.2.4.md).
+This page describes **v1.2.5**. Check your installed version. The release page identifies the public download. [See the v1.2.5 acceptance status](tests/release-v1.2.5.md).
 
 **Is this lesson useful?** Try changing one condition. If you confirm that a draft should also include translations, the copy should still be a draft. Asking about publication does not authorize it. [See the v1.2.5 example and status](docs/release-v1.2.5.md)
 
@@ -98,7 +98,7 @@ For a single case, say “Use only this conversation. Extract a lesson without s
 | Keep collecting, saving or editing unattended | Limited experiments. Each run needs verifiable access, permission, revocation checks and relevant processing history. A one-time grant ends after that use. |
 | Stay quiet when nothing changes or deliver alerts to a device | Limited experiments. A visible report cannot prove device delivery. |
 
-Installation does not scan your chats, create tasks or edit personal skills. [See the verified scope and limits](docs/release-v1.2.4.md)
+Installation does not scan your chats, create tasks or edit personal skills. [See the verified scope and limits](docs/release-v1.2.5.md)
 
 <a id="review-cycle"></a>
 
@@ -302,6 +302,6 @@ Use your own skill for daily work. When an exception comes up, check the propose
 
 **What happens if I switch devices, upgrade or uninstall?** Check the account, workspace, version and skills you can actually see. The public plugin and personal assets are maintained separately. Verify availability and isolation for your setup. Manage deletion of personal records separately.
 
-[Full guide and FAQ](docs/guide.en.md#faq) · [Download the stable release](https://github.com/devcodex-labs/experience-to-skill/releases/latest) · [Verified scope and limits](docs/release-v1.2.4.md) · [中文指南](docs/guide.zh-CN.md)
+[Full guide and FAQ](docs/guide.en.md#faq) · [Download the stable release](https://github.com/devcodex-labs/experience-to-skill/releases/latest) · [Verified scope and limits](docs/release-v1.2.5.md) · [中文指南](docs/guide.zh-CN.md)
 
 [↑ Back to contents](#contents)

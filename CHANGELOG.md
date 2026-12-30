@@ -1,6 +1,6 @@
 # Changelog
 
-## v1.2.5 (under review)
+## v1.2.5
 
 - Keep earlier constraints when a user changes just one part of a decision. Preserve the scope of one-time exceptions.
 - Check the description, rule and example against the same evidence. Correct only the affected part and check the actual saved content when available.

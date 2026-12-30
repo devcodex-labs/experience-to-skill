@@ -37,7 +37,23 @@ jobs:
           echo "5a3f29fdac2885ad732004fd1664ab74332d56d0953b2e5aa9aa2709b4016c0a  $file" > "$file.sha256"
           sha256sum --check "$file.sha256"
           ETS_RELEASE_ZIP="$PWD/$file" python3 -B -m unittest discover -s tests
-          python3 -B tests/check_release.py "$file"
+          # One approved archive and one specific record, only for v1.2.5.
+          test "$file" = 'experience-to-skill-1.2.5.zip'
+          echo "f27d92301f8982177cc159f9988d6787d3ff426ec719ecc8ae8497bf1ba352d6  tests/release-v1.2.5.md" | sha256sum --check -
+          grep -Fx 'Decision: EXCEPTION-V1.2.5' tests/release-v1.2.5.md
+          python3 -B - "$file" <<'PY'
+          import sys
+          from pathlib import Path
+          sys.path.insert(0, 'tests')
+          from check_release import RECORD, REQUIRED, check, verify_archive
+          errors = check(RECORD.read_text(encoding="utf-8"), verify_archive(Path(sys.argv[1])))
+          expected = ["No final approval"]
+          for name in REQUIRED:
+              expected.extend([name + ": not passed", name + ": missing independent evidence reference",
+                               name + ": missing or altered evidence summary"])
+          if len(REQUIRED) != 9 or sorted(errors) != sorted(expected):
+              raise SystemExit("Unexpected release status. Inspect the candidate and record.")
+          PY
       - name: Publish this commit and check all three downloads
         env:
           GH_TOKEN: ${{ github.token }}

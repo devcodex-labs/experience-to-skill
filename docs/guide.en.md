@@ -82,11 +82,9 @@ If progress is uncertain, check the previous coverage report. A task’s last ru
 
 ### Check the full workflow yourself
 
-**For v1.2.5 reviewers only.** Check for 1.2.5 in step 1 when testing that ZIP. Its SHA-256 is `5a3f29fdac2885ad732004fd1664ab74332d56d0953b2e5aa9aa2709b4016c0a`. Stable downloads below still refer to v1.2.4.
-
 **Choose your material first.** The starter allows a review of all accessible chats clearly identifiable as past work and requests private saves and a real daily task only after confirmation. For an isolated run of the exact prompt, use a regular environment containing only fictional work records where you can clean up test assets. On a personal account you can use the [read-only exercise](#first-example) or narrow the source to a supplied fictional case before sending. A narrower run verifies only those permissions.
 
-1. **Check the version.** In a fresh regular chat, type `@` and select `experience-to-skill`. Check for `1.2.4`. Skip installation if updated. If the version is hidden, inspect the existing plugin details instead of inferring it from the answer.
+1. **Check the version.** In a fresh regular chat, type `@` and select `experience-to-skill`. Check for `1.2.5`. Skip installation if updated. If the version is hidden, inspect the existing plugin details instead of inferring it from the answer.
 2. **Inspect the list.** Identify an older record from last month and recent work, ideally covering four distinct practices. Send the [starter prompt](../README.en.md#quick-start) once. Check coverage, gaps, lower-ranked entries, grouped evidence and existing skills. Match each choice to its count and IDs. Check that neither includes removed, inactive or unverified items. Expect no saves, skill changes, or task changes. Check that the library and continuing permissions are disclosed before choosing.
 3. **Pick a subset.** Ask for details using a real item number. Verify that nothing changed. Check the target, audience, proposed changes and schedule. Confirm just some visible items. Read back the selected results, check that other items stayed unchanged and verify that covered skills were not duplicated. Opening automatic improvement settings alone grants no edit.
 4. **Try new work in another chat.** Without selecting a plugin, ask “Check these minutes. Purchasing was approved. No owner was assigned. Someone suggested delivery on Monday. What’s settled?” Check the activity record. Then explicitly select the personal skill with a different example. Expect an approved purchase, an unknown owner and a tentative date. Leave automatic matching unverified without invocation evidence.
@@ -117,17 +115,17 @@ Align audiences, periods and order definitions. Check other explanations. Daily 
 
 ### Downloads and verification
 
-**Already on 1.2.4?** [Check your setup](#manual-check). The files below are for [v1.2.4](https://github.com/devcodex-labs/experience-to-skill/releases/tag/v1.2.4). Review [what remains unverified](release-v1.2.4.md) before enabling writes or scheduled reviews. See the [latest release](https://github.com/devcodex-labs/experience-to-skill/releases/latest) for updates.
+**Already on 1.2.5?** [Check your setup](#manual-check). The files below are for [v1.2.5](https://github.com/devcodex-labs/experience-to-skill/releases/tag/v1.2.5). Review [what remains unverified](release-v1.2.5.md) before enabling writes or scheduled reviews. See the [latest release](https://github.com/devcodex-labs/experience-to-skill/releases/latest) for updates.
 
 | Use | File |
 |---|---|
-| Supported ChatGPT private import | [experience-to-skill-1.2.4.zip](https://github.com/devcodex-labs/experience-to-skill/releases/download/v1.2.4/experience-to-skill-1.2.4.zip), kept zipped |
-| Check the plugin ZIP | [Matching SHA-256 file](https://github.com/devcodex-labs/experience-to-skill/releases/download/v1.2.4/experience-to-skill-1.2.4.zip.sha256) |
-| Codex CLI installation | [Source code (zip)](https://github.com/devcodex-labs/experience-to-skill/archive/refs/tags/v1.2.4.zip), extracted with hidden folders intact |
+| Supported ChatGPT private import | [experience-to-skill-1.2.5.zip](https://github.com/devcodex-labs/experience-to-skill/releases/download/v1.2.5/experience-to-skill-1.2.5.zip), kept zipped |
+| Check the plugin ZIP | [Matching SHA-256 file](https://github.com/devcodex-labs/experience-to-skill/releases/download/v1.2.5/experience-to-skill-1.2.5.zip.sha256) |
+| Codex CLI installation | [Source code (zip)](https://github.com/devcodex-labs/experience-to-skill/archive/refs/tags/v1.2.5.zip), extracted with hidden folders intact |
 
 Use a trusted local tool to compute the plugin ZIP’s SHA-256. Alternatively, supply only this public installer and ask “Compute the full 64-character SHA-256 of the attachment bytes without installing or uploading it to another service.” Treat an unavailable calculation as unverified. Stop if the value differs from the matching checksum.
 
-The v1.2.4 plugin ZIP has SHA-256 `b943e5de26b48af87982173c71d039c98999700e428532a178b5125a62b99831`.
+The v1.2.5 plugin ZIP has SHA-256 `5a3f29fdac2885ad732004fd1664ab74332d56d0953b2e5aa9aa2709b4016c0a`.
 
 <a id="chatgpt-import"></a>
 
@@ -470,7 +468,7 @@ A pause controls future runs. Check submitted actions separately. Compare the cu
 
 **Will I need a server or pay extra?** You don’t need your own server. The code uses the [MIT License](../LICENSE). Account access, usage limits and charges depend on the host.
 
-**What has been verified?** Prior isolated tests demonstrated read-only extraction from supplied fictional material and one scheduled counterexample edit. Long-term unattended use, actual withdrawal during a run, automatic silence and device delivery still need separate evidence. Import and upgrade access can vary by account. [See the current release scope](release-v1.2.4.md).
+**What has been verified?** Prior isolated tests demonstrated read-only extraction from supplied fictional material and one scheduled counterexample edit. Long-term unattended use, actual withdrawal during a run, automatic silence and device delivery still need separate evidence. Import and upgrade access can vary by account. [See the current release scope](release-v1.2.5.md).
 
 <a id="phrases"></a>
 

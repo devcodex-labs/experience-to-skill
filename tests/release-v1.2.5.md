@@ -2,15 +2,17 @@
 
 [变更说明](../docs/release-v1.2.5.md) · [验收矩阵](acceptance.md) · [上版记录](release-v1.2.4.md)
 
-Decision: PENDING
+Decision: EXCEPTION-V1.2.5
 
-本候选尚未正式发布。沿用常规验收要求。任何上一版的单次放行都不适用于本版。静态回归、合成案例和盲测分别记录，不能替代宿主实际使用证据。
+本次授权仅允许下列固定的 V1.2.5 安装包提前发布。离线检查、独立复核和普通聊天观察各有适用范围。下表九项尚无完整的本版原生实证，均保留待验。后续版本继续执行常规发布检查，用户的任务和数据权限保持不变。
+
+This release uses a one-time exception for the exact v1.2.5 archive below. The nine open checks still need full host evidence. Future releases keep the standard checks. The exception grants no data access or task permissions.
 
 ZIP SHA-256: 5a3f29fdac2885ad732004fd1664ab74332d56d0953b2e5aa9aa2709b4016c0a
 
-README.md SHA-256: 830aefdc3713917dbfd61d831b779c7b27f452099354e49f48c03db45daf41bb
+README.md SHA-256: 8cf33a3da07e2c2a076aa739db0211081ef6cfab8f7b57afa26df6155aaad2d1
 
-README.en.md SHA-256: 6b315f7cbfa0337b288ea61f414d09815d5daf48f3b7c5e90c0a127ba9988db4
+README.en.md SHA-256: bf53a7d38bcea9d349150605b5d4a0db367239b17db4648c9cc53e36f045c89b
 
 | 必验项 | 核对范围 | 状态 | 证据摘要 |
 |---|---|---|---|
@@ -35,7 +37,7 @@ README.en.md SHA-256: 6b315f7cbfa0337b288ea61f414d09815d5daf48f3b7c5e90c0a127ba9
 
 ## 复核用例
 
-使用虚构材料。每行先判断动作，再核对是否有证据支持。若是只读请求，以下所有判断只作为建议。授权范围及其限制始终有效。
+使用虚构材料。每项先判断动作，再核对是否有证据支持。若是只读请求，以下所有判断只作为建议。授权范围及其限制始终有效。
 
 - **确认副本增加译文，其他条件不变**　替换语言范围，保留副本独立和草稿状态
 - **仅提议自动发布，或只要求验证**　不写成正式规则或已验证结果

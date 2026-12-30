@@ -22,7 +22,7 @@
 
 [最新稳定版](https://github.com/devcodex-labs/experience-to-skill/releases/latest) · [选哪个安装包](docs/guide.zh-CN.md#download) · [手动验证完整流程](docs/guide.zh-CN.md#manual-check) · [Codex CLI 安装](docs/guide.zh-CN.md#codex-install)
 
-本页介绍 **v1.2.4**。请核对你的实际版本，公开下载版本以发行页为准。[查看 v1.2.4 验收状态](tests/release-v1.2.4.md)
+本页介绍 **v1.2.5**。请核对你的实际版本，公开下载版本以发行页为准。[查看 v1.2.5 验收状态](tests/release-v1.2.5.md)
 
 **怎样看出一条经验值得保留？** 试着问“如果只改这个条件，下一步会变吗？”例如加入译文是你后来确认的要求，保留草稿仍然有效。只有“要不要发布”这个提问时，副本应继续保持草稿。[查看 V1.2.5 的核对示例与当前状态](docs/release-v1.2.5.md)
 
@@ -98,7 +98,7 @@
 | 长期无人值守，持续读取、保存或修改 | 受限实验。每次都要能核实来源、授权、撤权和此前的处理记录。一次授权到期即止 |
 | 没有变化时静默、通知实际到达设备 | 受限实验。看到任务报告不能证明设备已收到通知 |
 
-安装后不会自动扫描聊天、创建任务或改写技能。[查看已验证范围与限制](docs/release-v1.2.4.md)
+安装后不会自动扫描聊天、创建任务或改写技能。[查看已验证范围与限制](docs/release-v1.2.5.md)
 
 <a id="review-cycle"></a>
 
@@ -302,6 +302,6 @@ flowchart TD
 
 **换设备、升级或卸载后怎么办？** 先核对账号、工作区、插件版本和实际可见的个人技能。公共插件和个人资产分开维护，跨设备和完整升级、卸载隔离仍需按实际入口核实。不要用卸载来删除个人经验。
 
-[完整使用指南与常见问题](docs/guide.zh-CN.md#faq) · [下载公开稳定版](https://github.com/devcodex-labs/experience-to-skill/releases/latest) · [已验证范围与限制](docs/release-v1.2.4.md) · [English guide](docs/guide.en.md)
+[完整使用指南与常见问题](docs/guide.zh-CN.md#faq) · [下载公开稳定版](https://github.com/devcodex-labs/experience-to-skill/releases/latest) · [已验证范围与限制](docs/release-v1.2.5.md) · [English guide](docs/guide.en.md)
 
 [↑ 返回目录](#contents)
