@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.2.5 (under review)
+
+- Keep earlier constraints when a user changes just one part of a decision. Preserve the scope of one-time exceptions.
+- Check the description, rule and example against the same evidence. Correct only the affected part and check the actual saved content when available.
+- [Review the example](docs/release-v1.2.5.md) and [check the evidence](tests/release-v1.2.5.md).
+
 ## v1.2.4
 
 - Fix the daily review starter in both languages. After the first selection, the full request explicitly authorizes private saves, new skills and minimal updates in the confirmed library.

@@ -24,6 +24,8 @@ Open a new regular [ChatGPT](https://chatgpt.com/) chat, type `@` and select `ex
 
 This page describes **v1.2.4**. Check your installed version. The release page identifies the public download. [See the v1.2.4 acceptance status](tests/release-v1.2.4.md).
 
+**Is this lesson useful?** Try changing one condition. If you confirm that a draft should also include translations, the copy should still be a draft. Asking about publication does not authorize it. [See the v1.2.5 example and status](docs/release-v1.2.5.md)
+
 <a id="quick-start"></a>
 
 ## Copy this prompt to see which skills your work could become
@@ -73,6 +75,8 @@ Reply **“Accept all”** (01–04), **“Recommended only”** (01 and 02) or 
 **What if an old skill is missing?** The plugin list alone cannot establish the status of a standalone skill. Without evidence of removal, its status stays unverified and no duplicate is created.
 
 **What should I get?** For 01 and 03, look for where the two lessons were saved, which skills are ready and whether daily reviews are active. Open the link or look up “Minutes review.” Next time, ask “Check these minutes. What have we decided?” A saved note alone cannot confirm skill creation.
+
+**Do I need to remember every skill name?** You can ask naturally. To give your own methods priority, add “First check my work experience library for a relevant method. If you find a match, read it before answering. Otherwise, answer directly.” To use a specific skill, select its personal plugin with `@` and name the skill. [Check what ran](docs/guide.en.md#intents)
 
 **Will I need to approve edits tomorrow?** Once you confirm the full request above, routine changes within scope can proceed. An update saying “example added” needs no reply. Conflicting rules may still need your decision. Native access and approval requirements still apply. [Change a read-only task](#review-cycle)
 

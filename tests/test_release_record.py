@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 from zipfile import ZipFile
-from check_release import EXPERIMENTAL, REQUIRED, ROOT, START_PAGES, check, verify_archive
+from check_release import RECORD, EXPERIMENTAL, REQUIRED, ROOT, START_PAGES, check, verify_archive
 
 
 class ReleasePreflight(unittest.TestCase):
@@ -35,6 +35,14 @@ class ReleasePreflight(unittest.TestCase):
             section = f"## {name}\n\n{name}"
             for extra in ("\n撤权后仍写入，验收失败。", "\n\nAdditional unverified effect."):
                 self.assertTrue(check(record.replace(section, section + extra), self.digest))
+
+    def test_real_record_has_only_expected_gate_rows(self):
+        # Readiness is evaluated separately by check_release, including live evidence.
+        record = RECORD.read_text(encoding="utf-8")
+        errors = check(record, self.digest)
+        self.assertFalse([e for e in errors if e.startswith(("Malformed,", "Missing: "))])
+        broken = record + "\n| Example | Another table mistaken for evidence |\n"
+        self.assertIn("Malformed, duplicate or unexpected gate", check(broken, self.digest))
 
     def test_complete_record_format(self):
         self.assertEqual(check("\n".join(self.lines), self.digest), [])

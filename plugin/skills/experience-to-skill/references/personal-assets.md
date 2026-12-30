@@ -21,6 +21,10 @@ Reuse a verified existing target. For a first private plugin, confirm a necessar
 
 ## Author, deliver and read back
 
+Preserve the decision in the smallest useful edit. Compare the source, proposed method and existing skill before choosing a change. If only the example overstates the rule, fix the example. If the method already works but the English description misses the user's intent, adjust only the description and keep its exclusions. Include a case in the user's language where varying one fact changes the action. Preserve applicable role, project and source limits. Do not force a fixed number of steps or pad a sufficient answer.
+
+A skill's own example can illustrate a method but cannot independently prove its source. Mark missing support as unverified. For a rule change, check the corresponding authorized private record and reconcile only affected fields within permission. Preserve other decisions and coverage. An example or description edit alone never authorizes a history rewrite.
+
 For several confirmed items, match each to its disclosed action. Keep unrelated skills, unselected methods and private source text out of new content. Recheck overlaps against the current target and preserve existing files. Deliver all eligible selections using the supported native route. Report each item as verified, reused, pending or failed, with a reason for any gap. A failed item must not cause a repeat of verified writes.
 
 1. Use D3 to match confirmed experience to the existing target or an independently useful new child. Use or complete one O04 plan with exact target and current release or verified first-use facts, applicable rules and exceptions, intended file changes, impact, reversible anchor for existing assets, tests and allowed data. Check concrete authority. For new wording beyond exact approved changes, verify the specific [continuing maintenance or counterexample grant](automation.md) and check each difference against its distinct limits. Reuse valid decisions without a second approval prompt.

@@ -62,6 +62,12 @@ Long lists keep stable numbers across batches. “Show me all remaining items”
 
 For practice, use the fictional example below. For existing tasks, [change the schedule](#cadence), [allow one example](#one-example), [check the first run](#run-check) or [pause](#schedule-controls).
 
+### Has a lesson become too broad?
+
+Suppose each of two groups has two people and one person belongs to both. Each count is correct, but there are only three distinct people. If an example always adds the group sizes, ask to correct that example while keeping the actual counting rule. With complete, mutually exclusive groups, the counts should add up.
+
+Try “Which fact changed the decision? Change one condition and check the result. Explain without saving.” Keep proposals, accepted decisions and verified results separate. [See the changes](release-v1.2.5.md)
+
 <a id="resume-history"></a>
 
 ### How do I continue after a short or interrupted review?
@@ -75,6 +81,8 @@ If progress is uncertain, check the previous coverage report. A task’s last ru
 <a id="manual-check"></a>
 
 ### Check the full workflow yourself
+
+**For v1.2.5 reviewers only.** Check for 1.2.5 in step 1 when testing that ZIP. Its SHA-256 is `5a3f29fdac2885ad732004fd1664ab74332d56d0953b2e5aa9aa2709b4016c0a`. Stable downloads below still refer to v1.2.4.
 
 **Choose your material first.** The starter allows a review of all accessible chats clearly identifiable as past work and requests private saves and a real daily task only after confirmation. For an isolated run of the exact prompt, use a regular environment containing only fictional work records where you can clean up test assets. On a personal account you can use the [read-only exercise](#first-example) or narrow the source to a supplied fictional case before sending. A narrower run verifies only those permissions.
 
@@ -221,6 +229,12 @@ Verify ownership and the actual audience. Distinguish personal from workspace ac
 <a id="intents"></a>
 
 ## 7. How to ask for the right action
+
+**Want to reuse a saved method?** Ask naturally in a new regular chat. To have ChatGPT check your own methods first, try this.
+
+> First check my work experience library for a relevant method. If you find a match, read it before answering. Otherwise, answer directly. Review these meeting notes. Which decisions are final?
+
+Use your personal plugin’s actual name if different. Check the activity details next to the reply for the plugin or skill used. A name in the answer alone cannot confirm a read. When a particular method matters, select its personal plugin with `@` and name the skill. Reusing a method requires no new capture request.
 
 [Jump to 34 types of requests](#phrases) for examples to copy.
 
