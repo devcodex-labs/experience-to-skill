@@ -47,3 +47,9 @@ README.en.md SHA-256: bf53a7d38bcea9d349150605b5d4a0db367239b17db4648c9cc53e36f0
 - **某个交付只豁免一次**　不记实测通过，不推广为长期规则
 
 [核查步骤](../docs/guide.zh-CN.md#manual-check) · [Manual checks](../docs/guide.en.md#manual-check)
+
+## 发布后核验
+
+[正式版 v1.2.5](https://github.com/devcodex-labs/experience-to-skill/releases/tag/v1.2.5) 已发布。标签指向 [1c25e49](https://github.com/devcodex-labs/experience-to-skill/commit/1c25e49221828498f9b405e1169a5d54707fe057)。[发布流程](https://github.com/devcodex-labs/experience-to-skill/actions/runs/52662413413) 通过全部 63 项离线检查，下载 ZIP、SHA-256 校验文件和 LICENSE 后逐字节比对一致。GitHub 提供的三份文件摘要也与本地一致。安装包大小为 37,601 字节。上表待验项保持原状态，主分支已恢复常规发布检查。
+
+The v1.2.5 tag points to the release commit. All three downloaded assets matched their build outputs. The standard release checks are back on the main branch. The outstanding host checks remain open.
