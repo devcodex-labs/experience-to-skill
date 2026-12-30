@@ -10,7 +10,7 @@
 
 **目录导航**
 
-[安装与开始](#start) · **[复制启动提示词](#quick-start)** · [定时提炼与持续迭代](#review-cycle) · [怎样授权](docs/guide.zh-CN.md#permissions) · [完整指南](docs/guide.zh-CN.md) · [English](README.en.md)
+[安装与开始](#start) · [版本检查与升级](#upgrade) · **[复制启动提示词](#quick-start)** · [定时提炼与持续迭代](#review-cycle) · [怎样授权](docs/guide.zh-CN.md#permissions) · [完整指南](docs/guide.zh-CN.md) · [English](README.en.md)
 
 [什么是 Skill](#skills) · [使用价值](#why) · [实际案例](#examples) · [工作原理](#workflow) · [适用岗位](#roles) · [如何触发](#intents) · [发现历史经验](#discover) · [能力与限制](#support) · [隐私](#privacy) · [常见问题](#faq)
 
@@ -18,7 +18,7 @@
 
 ## 安装与开始
 
-在 [ChatGPT](https://chatgpt.com/) 新建普通聊天，输入 `@`，点选 `experience-to-skill`。**能选中就直接用**，无需重复导入。已有插件但找不到时，先核对账号、工作区和启用状态。首次安装请按[网页私有导入](docs/guide.zh-CN.md#chatgpt-import)操作。
+在 [ChatGPT](https://chatgpt.com/) 新建普通聊天，输入 `@`，点选 `experience-to-skill`。已装过的用户可以直接使用，或先[检查版本并升级](#upgrade)。找不到原插件时，先核对账号、工作区和启用状态。首次安装请按[网页私有导入](docs/guide.zh-CN.md#chatgpt-import)操作。
 
 [最新稳定版](https://github.com/devcodex-labs/experience-to-skill/releases/latest) · [选哪个安装包](docs/guide.zh-CN.md#download) · [手动验证完整流程](docs/guide.zh-CN.md#manual-check) · [Codex CLI 安装](docs/guide.zh-CN.md#codex-install)
 
@@ -99,6 +99,27 @@
 | 没有变化时静默、通知实际到达设备 | 受限实验。看到任务报告不能证明设备已收到通知 |
 
 安装后不会自动扫描聊天、创建任务或改写技能。[查看已验证范围与限制](docs/release-v1.2.5.md)
+
+<a id="upgrade"></a>
+
+## 版本检查与升级
+
+**已经装过？** 打开 ChatGPT 里原插件的详情页，看“信息”下的版本号（Version），和 [GitHub 最新稳定版](https://github.com/devcodex-labs/experience-to-skill/releases/latest) 对比。例如，页面显示 `1.2.5`、发行页显示 `v1.2.5`，就是同一版，无需操作。
+
+**想让 ChatGPT 帮你检查并升级？** 新建普通聊天，输入 `@`，选中官方 **Plugin Creator**，复制下面整段发送。只想查版本时，发“只读检查我的 experience-to-skill，对比 GitHub 上 devcodex-labs/experience-to-skill 的最新稳定版。告诉我两个版本号和来源，不做任何修改。”
+
+```text
+请检查我在 ChatGPT 中的 experience-to-skill，对照项目最新稳定版
+https://github.com/devcodex-labs/experience-to-skill/releases/latest
+先告诉我两个版本号。如果已装版本相同或更高，到此为止，不重装、不降级。
+仅当已装版本较旧，且能唯一确定我本人拥有的私有正式插件时，我授权你在原插件上升级一次。
+请使用该发行版的插件 ZIP，先用同版 .zip.sha256 文件校验。无法下载时，请告诉我要附上哪两个文件。
+保留原插件的身份、个人设置和私有权限。不新建、删除或共享插件，不改个人经验库、个人技能、定时任务或授权。
+如果版本、权限或校验结果无法核实，或升级会覆盖自定义内容，请停止并说明。写入前若原插件已变化，也请停止。
+完成后重新读取原插件，核对版本和更新的文件，告诉我升级前后版本及主要变化。结果不明时只核查，不重试。
+```
+
+无需重跑首次复盘。升级后请在**新的普通聊天**里选中 `experience-to-skill`，旧聊天可能仍沿用旧规则。[如何确认新版生效、补传安装包或处理失败](docs/guide.zh-CN.md#upgrade)
 
 <a id="review-cycle"></a>
 
@@ -300,7 +321,7 @@ flowchart TD
 
 **需要付费或部署服务器吗？** 项目以 [MIT 许可证](LICENSE) 开源。按本指南使用无需自行部署服务器。ChatGPT 和 Codex 的账号权限、使用额度及可能费用由相应平台决定。
 
-**换设备、升级或卸载后怎么办？** 先核对账号、工作区、插件版本和实际可见的个人技能。公共插件和个人资产分开维护，跨设备和完整升级、卸载隔离仍需按实际入口核实。不要用卸载来删除个人经验。
+**换设备、[升级](#upgrade)或卸载后怎么办？** 先核对账号、工作区、插件版本和实际可见的个人技能。公共插件和个人资产分开维护，跨设备和完整升级、卸载隔离仍需按实际入口核实。不要用卸载来删除个人经验。
 
 [完整使用指南与常见问题](docs/guide.zh-CN.md#faq) · [下载公开稳定版](https://github.com/devcodex-labs/experience-to-skill/releases/latest) · [已验证范围与限制](docs/release-v1.2.5.md) · [English guide](docs/guide.en.md)
 

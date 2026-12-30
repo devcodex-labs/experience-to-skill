@@ -10,7 +10,7 @@ Give the plugin that correction. It helps you identify what counts as evidence. 
 
 **Contents**
 
-[Get started](#start) · **[Copy the prompt](#quick-start)** · [Schedule reviews and improve skills](#review-cycle) · [Permissions](docs/guide.en.md#permissions) · [Full guide](docs/guide.en.md) · [中文](README.md)
+[Get started](#start) · [Check for updates and upgrade](#upgrade) · **[Copy the prompt](#quick-start)** · [Schedule reviews and improve skills](#review-cycle) · [Permissions](docs/guide.en.md#permissions) · [Full guide](docs/guide.en.md) · [中文](README.md)
 
 [What is a skill?](#skills) · [Why use it?](#why) · [Examples](#examples) · [How it works](#workflow) · [Roles](#roles) · [How to ask](#intents) · [Past work](#discover) · [Capabilities and limits](#support) · [Privacy](#privacy) · [FAQ](#faq)
 
@@ -18,7 +18,7 @@ Give the plugin that correction. It helps you identify what counts as evidence. 
 
 ## Get started
 
-Open a new regular [ChatGPT](https://chatgpt.com/) chat, type `@` and select `experience-to-skill`. **If it is available, use it directly.** If a previous install is missing, check your account, workspace and whether the plugin is enabled before importing again. For a first install, follow [private import on the web](docs/guide.en.md#chatgpt-import).
+Open a new regular [ChatGPT](https://chatgpt.com/) chat, type `@` and select `experience-to-skill`. If you already have it, start using it or [check for updates](#upgrade). If it’s missing, check your account, workspace and whether the plugin is enabled before importing again. For a first install, follow [private import on the web](docs/guide.en.md#chatgpt-import).
 
 [Latest stable release](https://github.com/devcodex-labs/experience-to-skill/releases/latest) · [Choose a ZIP](docs/guide.en.md#download) · [Check the full workflow](docs/guide.en.md#manual-check) · [Codex CLI installation](docs/guide.en.md#codex-install)
 
@@ -99,6 +99,27 @@ For a single case, say “Use only this conversation. Extract a lesson without s
 | Stay quiet when nothing changes or deliver alerts to a device | Limited experiments. A visible report cannot prove device delivery. |
 
 Installation does not scan your chats, create tasks or edit personal skills. [See the verified scope and limits](docs/release-v1.2.5.md)
+
+<a id="upgrade"></a>
+
+## Check for updates and upgrade
+
+**Already installed?** Open the original plugin’s page in ChatGPT. Compare **Version** under **Information** with the [latest stable release on GitHub](https://github.com/devcodex-labs/experience-to-skill/releases/latest). For example, `1.2.5` and `v1.2.5` match. You can skip the upgrade.
+
+**Want ChatGPT to check and upgrade for you?** In a new regular chat, type `@`, select the official **Plugin Creator** and send the whole block below. For a check only, send “Compare my installed experience-to-skill version with the latest stable release from devcodex-labs/experience-to-skill on GitHub. Show both versions and sources. Change nothing.”
+
+```text
+Compare my installed experience-to-skill plugin in ChatGPT with the latest stable release at
+https://github.com/devcodex-labs/experience-to-skill/releases/latest
+Report both versions. If mine matches or is newer, stop there. Never reinstall or downgrade.
+I authorize one in-place upgrade only if my version is older and you can uniquely identify the private, non-test plugin I own.
+Use the plugin ZIP from that release. Verify it against the matching .zip.sha256 file first. If you can’t download them, tell me which two files to attach.
+Preserve the plugin’s identity, settings and private access. Never create, delete or share a plugin. Leave my personal library, skills, tasks and permissions untouched.
+Stop and explain if the version, permissions or checksum can’t be verified, custom changes would be lost, or the original plugin changes before you write.
+Read back the original plugin’s version and updated files. Report the before and after versions and key changes. If the outcome is unclear, check without retrying.
+```
+
+You don’t need to repeat your first review. Select `experience-to-skill` in a **new regular chat** after upgrading. An older chat may still use earlier rules. [Verify the upgrade, attach the files or resolve a problem](docs/guide.en.md#upgrade)
 
 <a id="review-cycle"></a>
 
@@ -300,7 +321,7 @@ Use your own skill for daily work. When an exception comes up, check the propose
 
 **Do I need a server or a subscription?** The project is open source under the [MIT License](LICENSE). You don’t need to host a server to follow this guide. ChatGPT and Codex access, usage limits and possible charges depend on the platform and your account.
 
-**What happens if I switch devices, upgrade or uninstall?** Check the account, workspace, version and skills you can actually see. The public plugin and personal assets are maintained separately. Verify availability and isolation for your setup. Manage deletion of personal records separately.
+**What happens if I switch devices, [upgrade](#upgrade) or uninstall?** Check the account, workspace, version and skills you can actually see. The public plugin and personal assets are maintained separately. Verify availability and isolation for your setup. Manage deletion of personal records separately.
 
 [Full guide and FAQ](docs/guide.en.md#faq) · [Download the stable release](https://github.com/devcodex-labs/experience-to-skill/releases/latest) · [Verified scope and limits](docs/release-v1.2.5.md) · [中文指南](docs/guide.zh-CN.md)
 

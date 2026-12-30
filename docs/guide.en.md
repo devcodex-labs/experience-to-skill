@@ -2,14 +2,14 @@
 
 To use your own material, [copy the starter prompt](../README.en.md#quick-start). To try a sample first, use the [fictional minutes](#first-example). Web users can skip the terminal commands.
 
-[中文](guide.zh-CN.md) · [Introduction](../README.en.md) · [Choose a route](#start) · [First review](#first-review) · [Import](#chatgpt-import) · [Downloads](#download) · [Find a lesson](#discover) · [Create a skill](#personal-skill) · [How to ask](#intents) · [Scheduled reviews](#weekly) · [Permissions](#permissions) · [One example](#one-example) · [Improve a skill](#iteration) · [FAQ](#faq) · [34 request types](#phrases)
+[中文](guide.zh-CN.md) · [Introduction](../README.en.md) · [Choose a route](#start) · [First review](#first-review) · [Import](#chatgpt-import) · [Check for updates and upgrade](#upgrade) · [Downloads](#download) · [Find a lesson](#discover) · [Create a skill](#personal-skill) · [How to ask](#intents) · [Scheduled reviews](#weekly) · [Permissions](#permissions) · [One example](#one-example) · [Improve a skill](#iteration) · [FAQ](#faq) · [34 request types](#phrases)
 
 <a id="start"></a>
 
 ## 1. Select the plugin and start your first review
 
-- **Use ChatGPT on the web.** Open an ordinary chat at [ChatGPT](https://chatgpt.com/). Type `@`, then `experience-to-skill`, and select the plugin from the list. If you already have the trusted plugin page open, you can also use **Try in chat**. Check that the message box shows the selected plugin. If you see only a pasted address, clear it and select from the list. If names match, check the listing and version and skip test entries. Use an existing working installation.
-- **Can’t find it?** See [official private import](#chatgpt-import), or try the fictional example in an ordinary chat. The exercise requires no installation or upload.
+- **Use ChatGPT on the web.** Open an ordinary chat at [ChatGPT](https://chatgpt.com/). Type `@`, then `experience-to-skill`, and select the plugin from the list. If you already have the trusted plugin page open, you can also use **Try in chat**. Check that the message box shows the selected plugin. If you see only a pasted address, clear it and select from the list. If names match, check the listing and version and skip test entries. If you already have it, skip import and [check for updates](#upgrade).
+- **Can’t find it?** Check the account, workspace and whether the plugin is enabled. For a first install, see [official private import](#chatgpt-import), or try the fictional example in an ordinary chat. The exercise requires no installation or upload.
 - **Already use Codex CLI?** Go to [Codex installation](#codex-install). You can skip the terminal if you’re using ChatGPT on the web.
 
 Plugin and skill descriptions are in English. You can ask in Chinese or English. Commands are optional.
@@ -111,11 +111,36 @@ You can also try this fictional campaign review.
 
 Align audiences, periods and order definitions. Check other explanations. Daily averages still leave the audience mismatch.
 
+<a id="upgrade"></a>
+
+### How do I upgrade an existing installation?
+
+Your private ChatGPT import may still be on an earlier version after a new GitHub release. This upgrade changes only the plugin that manages your reviews. You can keep your existing personal skills and daily review permissions.
+
+1. **Check the version.** In the original account and workspace, open the `experience-to-skill` page. Compare **Information → Version** with the [latest stable release](https://github.com/devcodex-labs/experience-to-skill/releases/latest). Keep your installation if it matches or is newer. Your personal library has its own version number.
+2. **Update the original plugin.** In a regular chat, type `@`, select the official **Plugin Creator** and send the [upgrade prompt in the README](../README.en.md#upgrade). It authorizes an update to one private plugin you own. If names match, check the original link and owner first. Ask your administrator about workspace-managed installations.
+3. **Check the result.** Ask ChatGPT to reopen the original plugin and verify the version, updated rules and private access. For example, after an upgrade from `1.2.4` to `1.2.5`, the same link should open and show `1.2.5`. Downloading the ZIP or seeing “ready to upgrade” still leaves the result unverified.
+
+**If ChatGPT can’t download the files**, open **Assets** on the release page. Attach both files to the same upgrade chat and keep the ZIP compressed. Here’s the pair for [v1.2.5](#download). For another release, use the matching pair. Skip **Source code** and keep your personal data private.
+
+- `experience-to-skill-1.2.5.zip` contains the plugin.
+- `experience-to-skill-1.2.5.zip.sha256` lets ChatGPT check the integrity of that download.
+
+**If the update option is missing, permissions are insufficient, verification fails or custom edits conflict**, keep the existing installation until you resolve the issue. If the update times out or the result is unclear, check the version and files at the original link first. Avoid resubmitting or reinstalling.
+
+**How can I check what a new chat uses?** Click **Try in chat** on the original plugin page or type `@` and select `experience-to-skill` in a new regular chat. Try this fictional example to check one v1.2.5 rule.
+
+> Read-only check. We agreed to copy just the original text into a separate draft. Later we approved copying the translations too. Someone suggested automatic publication. Use the plugin’s rule about the scope of revisions to explain what still applies and what hasn’t been approved. Use only this fictional example. Don’t read history, save anything or create a task.
+
+Expect a separate draft containing the original text and translations, with automatic publication still unapproved. A correct answer checks this judgment. Verify the installed version on the original plugin itself. If an older chat still uses earlier rules, select the plugin again in a fresh chat.
+
+**What happens to my daily review?** The schedule and permissions stay the same. A read-only task stays read-only. To enable automatic saves and updates, [change the existing task separately](../README.en.md#review-cycle). You won’t need another task.
+
 <a id="download"></a>
 
 ### Downloads and verification
 
-**Already on 1.2.5?** [Check your setup](#manual-check). The files below are for [v1.2.5](https://github.com/devcodex-labs/experience-to-skill/releases/tag/v1.2.5). Review [what remains unverified](release-v1.2.5.md) before enabling writes or scheduled reviews. See the [latest release](https://github.com/devcodex-labs/experience-to-skill/releases/latest) for updates.
+**Already on 1.2.5?** [Check your setup](#manual-check). The files below are for [v1.2.5](https://github.com/devcodex-labs/experience-to-skill/releases/tag/v1.2.5). Review [what remains unverified](release-v1.2.5.md) before enabling writes or scheduled reviews. For an existing installation, follow the [upgrade steps](#upgrade). For a newer version, get both files from the [latest stable release](https://github.com/devcodex-labs/experience-to-skill/releases/latest).
 
 | Use | File |
 |---|---|
@@ -132,7 +157,7 @@ The v1.2.5 plugin ZIP has SHA-256 `5a3f29fdac2885ad732004fd1664ab74332d56d0953b2
 ### Import privately if the plugin is missing in ChatGPT
 
 1. **Check the entry point.** Skip import if you just want a draft. In an ordinary chat at [ChatGPT](https://chatgpt.com/), type `@` and search for **Plugin Creator**. Select the official entry if you can verify it. If it’s missing, unverified or unavailable to your account, stop at the [read-only exercise](#first-example). A GitHub download doesn’t grant ChatGPT access.
-2. **Check before uploading.** Ask the selected Plugin Creator “Only check whether this entry can import a plugin as my own private plugin. Check ownership, visibility, audience and any existing plugin with the same name or purpose. Don’t create, update or upload anything. Stop if you can’t verify it.” If an existing plugin fits, check its version and use it. A private plugin can still belong to a workspace. For a personal import, stop and check your account and workspace if ownership is unclear or the destination is a workspace.
+2. **Check before uploading.** Ask the selected Plugin Creator “Only check whether this entry can import a plugin as my own private plugin. Check ownership, visibility, audience and any existing plugin with the same name or purpose. Don’t create, update or upload anything. Stop if you can’t verify it.” If an existing plugin fits, skip import. Use it or [upgrade it in place](#upgrade). A private plugin can still belong to a workspace. For a personal import, stop and check your account and workspace if ownership is unclear or the destination is a workspace.
 3. **Authorize import after verification.** Once you’ve verified the private target and audience and [checked the download](#download), attach the named ZIP without extracting it. Ask “Import only this verified ZIP as the private personal plugin we just checked. Stop if there’s a duplicate or permission is unclear. Don’t publish, share or overwrite anything. Read back the ownership, audience, version and actual outcome.” If import fails or the result is unclear, read back the actual state before trying anything again. After checking the source and version, select the plugin in a fresh ordinary chat and [start using it](../README.en.md#quick-start).
 
 <a id="codex-install"></a>
