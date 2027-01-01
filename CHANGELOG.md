@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.2.6
+
+- Give new skills task-specific names. Check natural wording, a paraphrase, a neighboring task and an opt-out before revealing descriptions.
+- Put the main use case first. Preserve existing identifiers and distinguish host loading, response mentions and answer quality.
+- [Examples](docs/release-v1.2.6.md) · [Verification status](tests/release-v1.2.6.md)
+
 ## v1.2.5
 
 - Keep earlier constraints when a user changes just one part of a decision. Preserve the scope of one-time exceptions.

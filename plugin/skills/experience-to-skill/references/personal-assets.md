@@ -21,6 +21,10 @@ Reuse a verified existing target. For a first private plugin, confirm a necessar
 
 ## Author, deliver and read back
 
+For a new skill, choose a short, valid action-and-object name that identifies its main task on its own. Compare it with the closest relevant skill. If both names fit, add the distinction that changes the decision or reuse an existing match. For example, distinguish `check-invoice-totals` from `detect-duplicate-invoices`. Avoid generic labels such as `invoice-helper` and lists of keywords.
+
+Lead the English description with the primary task and its distinguishing condition. Follow with the nearest exclusion. For example, "Check line items against an invoice total. Skip duplicate detection." Keep the name, description, actual method and exceptions consistent. Run the [name-only review](verification.md) before saving. Revise ambiguous new drafts within scope. For an existing skill, preserve its name, path and references unless a rename is separately authorized. An audit, scheduled review or example edit alone grants no rename permission.
+
 Preserve the decision in the smallest useful edit. Compare the source, proposed method and existing skill before choosing a change. If only the example overstates the rule, fix the example. If the method already works but the English description misses the user's intent, adjust only the description and keep its exclusions. Include a case in the user's language where varying one fact changes the action. Preserve applicable role, project and source limits. Do not force a fixed number of steps or pad a sufficient answer.
 
 A skill's own example can illustrate a method but cannot independently prove its source. Mark missing support as unverified. For a rule change, check the corresponding authorized private record and reconcile only affected fields within permission. Preserve other decisions and coverage. An example or description edit alone never authorizes a history rewrite.

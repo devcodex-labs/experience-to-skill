@@ -22,6 +22,8 @@ Open a new regular [ChatGPT](https://chatgpt.com/) chat, type `@` and select `ex
 
 [Latest stable release](https://github.com/devcodex-labs/experience-to-skill/releases/latest) · [Choose a ZIP](docs/guide.en.md#download) · [Check the full workflow](docs/guide.en.md#manual-check) · [Codex CLI installation](docs/guide.en.md#codex-install)
 
+**v1.2.6 is under review. The public download remains v1.2.5.** Check whether a new name distinguishes nearby tasks with descriptions hidden. Existing skill names stay unchanged. [Example](docs/release-v1.2.6.md) · [Verification](tests/release-v1.2.6.md)
+
 This page describes **v1.2.5**. Check your installed version. The release page identifies the public download. [See the v1.2.5 acceptance status](tests/release-v1.2.5.md).
 
 **Is this lesson useful?** Try changing one condition. If you confirm that a draft should also include translations, the copy should still be a draft. Asking about publication does not authorize it. [See the v1.2.5 example and status](docs/release-v1.2.5.md)

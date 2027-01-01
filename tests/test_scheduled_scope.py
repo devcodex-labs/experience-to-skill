@@ -94,7 +94,7 @@ class ScheduledScope(unittest.TestCase):
         check_binding_text("Do not stop when chat_ref is null. Never treat a saved task alone as proof.")
 
     def test_release_requirements_stay_in_record(self):
-        record = (ROOT / "tests/release-v1.2.5.md").read_text(encoding="utf-8")
+        record = (ROOT / "tests/release-v1.2.6.md").read_text(encoding="utf-8")
         for f in REF.glob("*.md"):
             self.assertNotRegex(f.read_text(encoding="utf-8"), r"G0[46]|v1\.\d+\.\d+")
         self.assertEqual(record.count("| G04 "), 4)
@@ -130,9 +130,9 @@ class ScheduledScope(unittest.TestCase):
             self.assertTrue(attribution_hazard(RULES + "\n" + bad))
 
     def test_bilingual_navigation_and_opt_in(self):
-        record = (ROOT / "tests/release-v1.2.5.md").read_text(encoding="utf-8")
+        record = (ROOT / "tests/release-v1.2.6.md").read_text(encoding="utf-8")
         pending = "Decision: PENDING" in record.splitlines()
-        download = "1.2.4" if pending else "1.2.5"
+        download = "1.2.5" if pending else "1.2.6"
         for zh, lang, key in [(True, "zh-CN", "仅追加反例"), (False, "en", "Append counterexamples only")]:
             readme = (ROOT / ("README.md" if zh else "README.en.md")).read_text(encoding="utf-8")
             guide = (ROOT / f"docs/guide.{lang}.md").read_text(encoding="utf-8")
@@ -149,9 +149,9 @@ class ScheduledScope(unittest.TestCase):
             self.assertIn(f"/archive/refs/tags/v{download}.zip", guide)
             if pending:
                 for doc in (readme, guide):
-                    self.assertNotIn("/releases/tag/v1.2.5", doc)
-                    self.assertNotIn("/releases/download/v1.2.5/", doc)
-                self.assertIn("b943e5de26b48af87982173c71d039c98999700e428532a178b5125a62b99831", guide)
+                    self.assertNotIn("/releases/tag/v1.2.6", doc)
+                    self.assertNotIn("/releases/download/v1.2.6/", doc)
+                self.assertIn("5a3f29fdac2885ad732004fd1664ab74332d56d0953b2e5aa9aa2709b4016c0a", guide)
             for anchor in ("weekly", "schedule-controls", "iteration", "download",
                            "permissions", "one-example", "weekly-log", "withdraw"):
                 self.assertIn(f'id="{anchor}"', guide)

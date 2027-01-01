@@ -134,6 +134,12 @@ Your private ChatGPT import may still be on an earlier version after a new GitHu
 
 Expect a separate draft containing the original text and translations, with automatic publication still unapproved. A correct answer checks this judgment. Verify the installed version on the original plugin itself. If an older chat still uses earlier rules, select the plugin again in a fresh chat.
 
+**How do I review a new name in v1.2.6?** [Read the rules](release-v1.2.6.md). Try this fictional example.
+
+> Compare only the names `check-invoice-totals` and `detect-duplicate-invoices`. Which would you choose for “Do the invoice lines add up?”, “Does the sum match the printed total?”, “Was this claimed twice?” and “Skip skills and explain total”? Flag ambiguity. Do not save, rename or execute anything.
+
+The first two requests check totals, the third checks duplicates and the last opts out. Reveal the descriptions and instructions. Check the opening task and nearest exclusion. Flag unclear existing names for review. Score name clarity, actual loading, mentions and task quality separately. Record loading as unknown without evidence tied to that turn.
+
 **What happens to my daily review?** The schedule and permissions stay the same. A read-only task stays read-only. To enable automatic saves and updates, [change the existing task separately](../README.en.md#review-cycle). You won’t need another task.
 
 <a id="download"></a>
@@ -151,6 +157,8 @@ Expect a separate draft containing the original text and translations, with auto
 Use a trusted local tool to compute the plugin ZIP’s SHA-256. Alternatively, supply only this public installer and ask “Compute the full 64-character SHA-256 of the attachment bytes without installing or uploading it to another service.” Treat an unavailable calculation as unverified. Stop if the value differs from the matching checksum.
 
 The v1.2.5 plugin ZIP has SHA-256 `5a3f29fdac2885ad732004fd1664ab74332d56d0953b2e5aa9aa2709b4016c0a`.
+
+The v1.2.6 archive under review has SHA-256 `1a529e06619b087fb181864854d5c79be2b47ae29ba5fc7d8e6cccb2168d0cac`.
 
 <a id="chatgpt-import"></a>
 

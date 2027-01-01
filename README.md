@@ -22,6 +22,8 @@
 
 [最新稳定版](https://github.com/devcodex-labs/experience-to-skill/releases/latest) · [选哪个安装包](docs/guide.zh-CN.md#download) · [手动验证完整流程](docs/guide.zh-CN.md#manual-check) · [Codex CLI 安装](docs/guide.zh-CN.md#codex-install)
 
+**v1.2.6 正在验收，公开下载仍为 v1.2.5。** 新建技能时，先隐藏描述，检查名称能否区分相邻任务。既有技能保留原名。[查看示例](docs/release-v1.2.6.md) · [验收状态](tests/release-v1.2.6.md)
+
 本页介绍 **v1.2.5**。请核对你的实际版本，公开下载版本以发行页为准。[查看 v1.2.5 验收状态](tests/release-v1.2.5.md)
 
 **怎样看出一条经验值得保留？** 试着问“如果只改这个条件，下一步会变吗？”例如加入译文是你后来确认的要求，保留草稿仍然有效。只有“要不要发布”这个提问时，副本应继续保持草稿。[查看 V1.2.5 的核对示例与当前状态](docs/release-v1.2.5.md)

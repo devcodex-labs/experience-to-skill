@@ -1,13 +1,13 @@
-name: Publish Experience to Skill v1.2.5
+name: Publish Experience to Skill v1.2.6
 on:
   push:
     branches: [main]
-    paths: [.github/workflows/publish.yml, tests/release-v1.2.5.md]
+    paths: [.github/workflows/publish.yml, tests/release-v1.2.6.md]
 
 permissions: {}
 jobs:
   publish:
-    if: github.repository == 'devcodex-labs/experience-to-skill' && startsWith(github.event.head_commit.message, 'Release Experience to Skill v1.2.5')
+    if: github.repository == 'devcodex-labs/experience-to-skill' && startsWith(github.event.head_commit.message, 'Release Experience to Skill v1.2.6')
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -22,19 +22,19 @@ jobs:
           from pathlib import Path
           from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
           root = Path('plugin')
-          with ZipFile('experience-to-skill-1.2.5.zip', 'x') as archive:
+          with ZipFile('experience-to-skill-1.2.6.zip', 'x') as archive:
               for f in sorted(root.rglob('*')):
                   if f.is_symlink():
                       raise ValueError(f)
                   if not f.is_file():
                       continue
-                  entry = ZipInfo(f.relative_to(root).as_posix(), (2026, 12, 30, 0, 0, 0))
+                  entry = ZipInfo(f.relative_to(root).as_posix(), (2027, 1, 1, 0, 0, 0))
                   entry.create_system = 3
                   entry.external_attr = 0o100644 << 16
                   archive.writestr(entry, f.read_bytes(), compress_type=ZIP_DEFLATED, compresslevel=6)
           PY
-          file=experience-to-skill-1.2.5.zip
-          echo "5a3f29fdac2885ad732004fd1664ab74332d56d0953b2e5aa9aa2709b4016c0a  $file" > "$file.sha256"
+          file=experience-to-skill-1.2.6.zip
+          echo "1a529e06619b087fb181864854d5c79be2b47ae29ba5fc7d8e6cccb2168d0cac  $file" > "$file.sha256"
           sha256sum --check "$file.sha256"
           ETS_RELEASE_ZIP="$PWD/$file" python3 -B -m unittest discover -s tests
           python3 -B tests/check_release.py "$file"
@@ -43,12 +43,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          tag=v1.2.5
-          file=experience-to-skill-1.2.5.zip
+          tag=v1.2.6
+          file=experience-to-skill-1.2.6.zip
           test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
           test "$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$tag" --jq 'length')" = 0
           gh release create "$tag" --target "$GITHUB_SHA" --title "Experience to Skill $tag" \
-            --notes-file docs/release-v1.2.5.md "$file" "$file.sha256" LICENSE
+            --notes-file docs/release-v1.2.6.md "$file" "$file.sha256" LICENSE
           test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" --jq .object.sha)" = "$GITHUB_SHA"
           mkdir -p "$RUNNER_TEMP/verified"
           gh release download "$tag" -D "$RUNNER_TEMP/verified"

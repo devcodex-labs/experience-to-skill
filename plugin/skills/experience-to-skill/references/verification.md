@@ -1,5 +1,13 @@
 # Verification, evidence and release boundaries
 
+## Name-only review
+
+For new skills and authorized discovery changes, use a natural request and a paraphrase in the user's language, a nearby task and an explicit opt-out. Define the intended choice for each first. Hide descriptions, labels, examples and instructions. Compare only the candidate and adjacent skill names. Record the choice, ambiguity or skip for each case. Both positive requests should point to the candidate, the nearby task to its own skill or none, and the opt-out to none. A tie is unresolved. If no relevant alternative is available, record that limit.
+
+Reveal descriptions and check the opening phrase and the exclusion against the same cases. Then compare the selected instructions with the intended result. If only the description resolves a tie, record the name ambiguity. Keep existing identifiers stable and propose only the smallest permitted correction. Do not block unrelated edits on a pre-existing naming issue.
+
+This is a design review. For live trials, separate explicit selection from natural use. Record successful instruction loading, mentions in the response and task quality separately. Require a successful read or host load event tied to the target version and turn to confirm loading. A directory lookup or a claim in the answer is insufficient. Without reliable evidence report unknown. Compare quality against the expected decision and safety boundaries even when loading is unknown.
+
 ## Fidelity before packaging and on read-back
 
 Trace the confirmed authorized rule to its exact proposed section and observable test. Keep the domain goal, evidence-based judgment, preconditions, concrete method, exception, authorization and observable outcome. General wording that omits the discriminating decision fails this check. Avoid restricted material, hypotheses presented as fact and copied work history. Reassess contradictions or changed methods with the user. After native save, use the actual read-back text, release and reference set for the same check. If a critical rule is lost, stop before saving when possible. If already written, record the exact saved effect and failure, and seek authorization for the smallest fix or forward recovery. Keep previously validated cases and legitimate manual edits.

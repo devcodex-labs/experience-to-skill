@@ -1,4 +1,4 @@
-"""Offline v1.2.5 release preflight. Independent review of evidence is still required."""
+"""Offline v1.2.6 release preflight. Independent review of evidence is still required."""
 from hashlib import sha256
 from pathlib import Path
 import re
@@ -6,7 +6,7 @@ import sys
 from zipfile import ZipFile, BadZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
-RECORD = ROOT / "tests/release-v1.2.5.md"
+RECORD = ROOT / "tests/release-v1.2.6.md"
 START_PAGES = ("README.md", "README.en.md")
 REQUIRED = ("首次使用与复用", "真实复盘设置", "首轮运行", "独立复核", "G04 变更边界", "G04 跨轮处理", "G04 授权与撤权", "G06 通知权限", "同版复核")
 EXPERIMENTAL = ("G04 长期无人值守", "G06 静默与送达")

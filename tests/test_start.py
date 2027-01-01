@@ -262,7 +262,8 @@ class StarterTests(unittest.TestCase):
     def test_first_use_links(self):
         for name in ["README.md", "README.en.md", "docs/guide.zh-CN.md", "docs/guide.en.md",
                      "docs/start-v1.2.4.md", "docs/release-v1.2.4.md",
-                     "docs/release-v1.2.5.md", "tests/release-v1.2.5.md"]:
+                     "docs/release-v1.2.5.md", "tests/release-v1.2.5.md",
+                     "docs/release-v1.2.6.md", "tests/release-v1.2.6.md"]:
             src = ROOT / name
             for target in re.findall(r"\]\(([^()]+)\)", src.read_text(encoding="utf8")):
                 prefix = "https://github.com/devcodex-labs/experience-to-skill/blob/main/"
